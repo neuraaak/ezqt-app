@@ -24,6 +24,7 @@ from ...resources import (
 )
 from ...utils.runtime_paths import get_bin_path
 from .icons import Icons as _PackageIcons
+from .iconsets import IconNotFoundError, get_icon
 from .images import Images as _PackageImages
 
 Icons = _PackageIcons
@@ -143,4 +144,12 @@ def load_runtime_rc() -> None:
 # ///////////////////////////////////////////////////////////////
 # PUBLIC API
 # ///////////////////////////////////////////////////////////////
-__all__ = ["Icons", "Images", "AppIcons", "AppImages", "load_runtime_rc"]
+__all__ = [
+    "Icons",
+    "Images",
+    "AppIcons",
+    "AppImages",
+    "IconNotFoundError",
+    "get_icon",
+    "load_runtime_rc",
+]
