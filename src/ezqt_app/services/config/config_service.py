@@ -71,12 +71,21 @@ class _SettingsPanelOptionSchema(BaseModel):
     unit: str | None = None
 
 
+class _IconsSectionSchema(BaseModel):
+    """Validation schema for the ``icons`` section in app config."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    embed: list[str] | None = None
+
+
 class _AppConfigSchema(BaseModel):
     """Validation schema for ``app.config.yaml`` payload."""
 
     model_config = ConfigDict(extra="forbid")
 
     app: _AppSectionSchema | None = None
+    icons: _IconsSectionSchema | None = None
     settings_panel: dict[str, _SettingsPanelOptionSchema] | None = None
 
 

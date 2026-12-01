@@ -18,12 +18,21 @@ import subprocess  # nosec B404
 from contextvars import ContextVar
 from html import escape as html_escape
 from pathlib import Path
+from typing import Any
+
+# Third-party imports
+import yaml
 
 # Local imports
 from ...domain.errors import (
     InvalidOverwritePolicyError,
     MissingPackageResourceError,
     ResourceCompilationError,
+)
+from ...shared.resources.iconsets import (
+    EMBEDDED_ICONS_FILE,
+    IconNotFoundError,
+    find_icon,
 )
 from ...utils.printer import get_printer
 from ...utils.runtime_paths import APP_PATH
@@ -61,6 +70,7 @@ class FileService:
         "missing_theme": "resources.missing_theme",
         "missing_translations": "resources.missing_translations",
         "qrc_compilation_failed": "resources.qrc_compilation_failed",
+        "unknown_icon": "resources.unknown_icon",
     }
 
     def __init__(
@@ -438,6 +448,7 @@ class FileService:
             already up to date.
         """
         self.make_assets_binaries()
+        self.make_embedded_iconsets()
         if not force and not self.assets_are_stale():
             self.printer.verbose_msg("[Initializer] Compiled assets are up to date.")
             return False
@@ -586,6 +597,59 @@ class FileService:
                 )
             else:
                 self.printer.verbose_msg(f"[Initializer] Generated {out_name} (empty).")
+
+    def _embedded_icon_names(self) -> list[str]:
+        """Return the ``icons.embed`` list of ``bin/config/app.config.yaml``."""
+        config_file = self._bin / "config" / "app.config.yaml"
+        if not config_file.exists():
+            return []
+        config = yaml.safe_load(config_file.read_text(encoding="utf-8")) or {}
+        icons = config.get("icons") if isinstance(config, dict) else None
+        names = icons.get("embed") if isinstance(icons, dict) else None
+        return sorted({str(n) for n in names}) if isinstance(names, list) else []
+
+    def make_embedded_iconsets(self) -> None:
+        """Copy the icons listed in ``icons.embed`` into ``bin/app_iconsets.json``.
+
+        The icons are read from ``bin/iconsets/`` and from the sets bundled
+        with ezqt_app.  With the embedded file, a frozen application needs
+        neither of them.  The file is removed when the list is empty, and
+        rewritten only when its content changes.
+
+        Raises:
+            ResourceCompilationError: If a listed icon cannot be found.
+        """
+        target = self._bin / EMBEDDED_ICONS_FILE
+        names = self._embedded_icon_names()
+        if not names:
+            if target.exists():
+                target.unlink()
+                self.printer.action(f"[Initializer] Removed {EMBEDDED_ICONS_FILE}.")
+            return
+
+        sets: dict[str, dict[str, Any]] = {}
+        for name in names:
+            try:
+                body, width, height = find_icon(
+                    name, include_embedded=False, bin_path=self._bin
+                )
+            except (ValueError, IconNotFoundError) as e:
+                raise ResourceCompilationError(
+                    code=self._error_code("unknown_icon"),
+                    message=f"icons.embed: {e}",
+                    context={"icon": name},
+                ) from e
+            prefix, _, icon = name.partition(":")
+            icon_set = sets.setdefault(prefix, {"prefix": prefix, "icons": {}})
+            icon_set["icons"][icon] = {"body": body, "width": width, "height": height}
+
+        content = json.dumps(sets, ensure_ascii=False, indent=1, sort_keys=True)
+        if target.exists() and target.read_text(encoding="utf-8") == content:
+            return
+        target.write_text(content, encoding="utf-8")
+        self.printer.action(
+            f"[Initializer] Generated {EMBEDDED_ICONS_FILE} ({len(names)} icons)."
+        )
 
     def make_main_from_template(self, main_template: Path | None = None) -> None:
         """Copy the ``main.py`` project template into ``base_path``."""

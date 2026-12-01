@@ -13,6 +13,7 @@ from __future__ import annotations
 from .base import DomainError, EzQtError
 from .bootstrap import BootstrapError, InitAlreadyInitializedError, InitStepError
 from .resources import (
+    IconSetDownloadError,
     InvalidOverwritePolicyError,
     MissingPackageResourceError,
     ResourceCompilationError,
@@ -32,4 +33,5 @@ __all__ = [
     "MissingPackageResourceError",
     "ResourceCompilationError",
     "InvalidOverwritePolicyError",
+    "IconSetDownloadError",
 ]

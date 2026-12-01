@@ -14,7 +14,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ezqt-app"
-version = "6.1.0"
+version = "6.2.0"
 description = "Lightweight framework based on PySide6 to quickly build modern desktop applications, with integrated resource, theme, and reusable component management."
 readme = "README.md"
 requires-python = ">=3.13"
@@ -163,6 +163,7 @@ docs-build = { sequence = [
 docs-coverage = "pytest --cov=src/ezqt_app --cov-report=html --cov-report=xml -q"
 graph = "python .scripts/dev/generate_architecture_graph.py"
 assets = "python .scripts/dev/generate_assets_catalog.py"
+iconsets = "python .scripts/dev/update_bundled_iconsets.py"
 version = "python .scripts/dev/update_version.py"
 read-version = '''python -c "import tomllib, pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version'])"'''
 build = "uv build"

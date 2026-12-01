@@ -211,7 +211,7 @@ class EzQt_App(QMainWindow):
 
         Args:
             name: Label for the menu and page.
-            icon: Icon name or path.
+            icon: Icon path, or icon set name such as ``"lucide:house"``.
 
         Returns:
             QWidget: The created page widget.

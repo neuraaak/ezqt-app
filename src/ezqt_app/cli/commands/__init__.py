@@ -18,6 +18,7 @@ from __future__ import annotations
 from ._assets import build_assets_command, watch_assets_command
 from ._create_qm_files import main as convert_qm
 from ._docs import docs_command
+from ._icons import icons_app
 from ._info import info_command
 from ._runner import ProjectRunner
 
@@ -30,6 +31,7 @@ __all__ = [
     "watch_assets_command",
     "convert_qm",
     "docs_command",
+    "icons_app",
     "info_command",
     "ProjectRunner",
 ]

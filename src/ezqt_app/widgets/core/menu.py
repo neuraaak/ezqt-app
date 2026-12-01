@@ -21,7 +21,8 @@ from PySide6.QtWidgets import QFrame, QVBoxLayout, QWidget
 # Local imports
 from ...services.settings import get_settings_service
 from ...services.ui import Fonts, SizePolicy
-from ...shared.resources import Icons
+from ...shared.resources import Icons, get_icon
+from ...shared.resources.iconsets import is_icon_name
 
 
 # ///////////////////////////////////////////////////////////////
@@ -195,13 +196,19 @@ class Menu(QFrame):
             self.sync_all_menu_states(False)
 
     def add_menu(self, name: str, icon: QIcon | str | None = None):
-        """Add a menu item to the container."""
+        """Add a menu item to the container.
+
+        ``icon`` is a ``QIcon``, a file or resource path, or an icon set name
+        such as ``"lucide:house"``.
+        """
         # Lazy import to avoid circular imports
         from ezqt_widgets import ThemeIcon
 
         from ...widgets.extended.menu_button import MenuButton
 
         current_theme = get_settings_service().gui.THEME
+        if is_icon_name(icon):
+            icon = get_icon(str(icon))
 
         menu = MenuButton(
             parent=self.top_menu,
