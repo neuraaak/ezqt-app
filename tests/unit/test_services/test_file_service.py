@@ -169,6 +169,77 @@ class TestFileServiceResources:
         content = qrc.read_text(encoding="utf-8")
         assert "fonts/fonts.txt" in content
 
+    def test_should_escape_xml_special_characters_in_qrc(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        icons = tmp_path / "bin" / "icons"
+        icons.mkdir(parents=True)
+        (icons / "a&b.png").write_bytes(b"x")
+
+        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
+        service.make_qrc()
+
+        content = (tmp_path / "bin" / "resources.qrc").read_text(encoding="utf-8")
+        assert "<file>icons/a&amp;b.png</file>" in content
+
+    @staticmethod
+    def _build_fake_assets(bin_path: Path) -> FileService:
+        """Write one icon and the files a successful build produces."""
+        icons = bin_path / "icons"
+        icons.mkdir(parents=True)
+        (icons / "home.png").write_bytes(b"x")
+        service = FileService(base_path=bin_path.parent, bin_path=bin_path)
+        service.make_qrc()
+        for name in ("resources_rc.py", "app_icons.py", "app_images.py"):
+            (bin_path / name).write_text("", encoding="utf-8")
+        return service
+
+    def test_should_report_assets_stale_when_never_built(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
+        assert service.assets_are_stale() is True
+
+    def test_should_report_assets_up_to_date_after_build(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        service = self._build_fake_assets(tmp_path / "bin")
+        assert service.assets_are_stale() is False
+
+    def test_should_report_assets_stale_when_source_is_added(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        service = self._build_fake_assets(tmp_path / "bin")
+        (tmp_path / "bin" / "images").mkdir()
+        (tmp_path / "bin" / "images" / "logo.png").write_bytes(b"x")
+        assert service.assets_are_stale() is True
+
+    def test_should_report_assets_stale_when_source_is_removed(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        service = self._build_fake_assets(tmp_path / "bin")
+        (tmp_path / "bin" / "icons" / "home.png").unlink()
+        assert service.assets_are_stale() is True
+
+    def test_should_report_assets_stale_when_source_is_modified(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        import os
+
+        service = self._build_fake_assets(tmp_path / "bin")
+        icon = tmp_path / "bin" / "icons" / "home.png"
+        built_at = (tmp_path / "bin" / "resources_rc.py").stat().st_mtime
+        os.utime(icon, (built_at + 10, built_at + 10))
+        assert service.assets_are_stale() is True
+
+    def test_should_change_snapshot_when_source_changes(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        service = self._build_fake_assets(tmp_path / "bin")
+        before = service.source_snapshot()
+        (tmp_path / "bin" / "icons" / "home.png").write_bytes(b"longer")
+        assert service.source_snapshot() != before
+
     def test_should_warn_when_make_rc_py_called_without_qrc(
         self, tmp_path: Path, mocked_printer
     ) -> None:

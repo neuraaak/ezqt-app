@@ -14,6 +14,7 @@ from __future__ import annotations
 import shutil
 import subprocess  # nosec B404
 from contextvars import ContextVar
+from html import escape as html_escape
 from pathlib import Path
 
 # Local imports
@@ -340,32 +341,78 @@ class FileService:
             self.printer.error(f"Error copying translation files: {e}")
             return False
 
-    def make_qrc(self) -> bool:
-        """Generate a ``resources.qrc`` file from the ``bin/`` directory contents."""
+    # Folders of bin/ embedded in resources.qrc.
+    _QRC_SOURCE_DIRS: tuple[str, ...] = ("fonts", "images", "icons", "themes")
+
+    # Files generated from the QRC sources by build_assets().
+    _GENERATED_FILES: tuple[str, ...] = (
+        "resources_rc.py",
+        "app_icons.py",
+        "app_images.py",
+    )
+
+    def _qrc_source_files(self) -> list[Path]:
+        """Return the files embedded in ``resources.qrc``, in a stable order."""
+        files: list[Path] = []
+        for dir_name in self._QRC_SOURCE_DIRS:
+            directory = self._bin / dir_name
+            if directory.exists():
+                files.extend(sorted(p for p in directory.rglob("*") if p.is_file()))
+        return files
+
+    def _qrc_content(self) -> str:
+        """Return the ``resources.qrc`` content for the current ``bin/`` sources."""
         qrc_content = [
             '<?xml version="1.0" encoding="UTF-8"?>',
             "<RCC>",
             '    <qresource prefix="/">',
         ]
-
-        def _add_qresource(directory: Path) -> None:
-            if directory.exists():
-                for file_path in directory.rglob("*"):
-                    if file_path.is_file():
-                        relative_path = file_path.relative_to(self._bin).as_posix()
-                        qrc_content.append(f"        <file>{relative_path}</file>")
-
-        _add_qresource(self._bin / "fonts")
-        _add_qresource(self._bin / "images")
-        _add_qresource(self._bin / "icons")
-        _add_qresource(self._bin / "themes")
-
+        for file_path in self._qrc_source_files():
+            relative_path = html_escape(
+                file_path.relative_to(self._bin).as_posix(), quote=False
+            )
+            qrc_content.append(f"        <file>{relative_path}</file>")
         qrc_content.extend(["    </qresource>", "</RCC>"])
+        return "\n".join(qrc_content)
 
+    def source_snapshot(self) -> dict[Path, tuple[float, int]]:
+        """Return ``(mtime, size)`` for every QRC source file.
+
+        Two snapshots differ when a source file is added, removed or modified.
+        """
+        snapshot: dict[Path, tuple[float, int]] = {}
+        for file_path in self._qrc_source_files():
+            try:
+                stat = file_path.stat()
+            except OSError:
+                continue
+            snapshot[file_path] = (stat.st_mtime, stat.st_size)
+        return snapshot
+
+    def assets_are_stale(self) -> bool:
+        """Return whether the compiled assets must be rebuilt.
+
+        They are stale when a generated file is missing, when a source file
+        was added or removed since the last build, or when a source file is
+        newer than ``resources_rc.py``.
+        """
+        generated = [self._bin / name for name in self._GENERATED_FILES]
+        qrc_file = self._bin / "resources.qrc"
+        if not qrc_file.exists() or not all(p.exists() for p in generated):
+            return True
+
+        if qrc_file.read_text(encoding="utf-8") != self._qrc_content():
+            return True
+
+        built_at = min(p.stat().st_mtime for p in generated)
+        return any(mtime > built_at for mtime, _ in self.source_snapshot().values())
+
+    def make_qrc(self) -> bool:
+        """Generate a ``resources.qrc`` file from the ``bin/`` directory contents."""
         qrc_file_path = self._bin / "resources.qrc"
         # resources.qrc is a derived build artifact: always refresh it.
         with open(qrc_file_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(qrc_content))
+            f.write(self._qrc_content())
 
         self._qrc_file = str(qrc_file_path)
         self.printer.action("[Initializer] Generated QRC file from bin folder content.")
