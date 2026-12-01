@@ -19,7 +19,7 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 # Third-party imports
-import click
+import typer
 from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
@@ -35,7 +35,6 @@ from ._runner import ProjectRunner
 # ///////////////////////////////////////////////////////////////
 
 
-@click.command(name="info", help="Display package information")
 def info_command() -> None:
     """Display package information.
 
@@ -128,7 +127,7 @@ def info_command() -> None:
 
             deps_table.add_row("PySide6", getattr(PySide6, "__version__", "unknown"))
             deps_table.add_row("rich", getattr(rich, "__version__", "unknown"))
-            deps_table.add_row("click", _get_version("click"))
+            deps_table.add_row("typer", _get_version("typer"))
             deps_table.add_row("PyYAML", _get_version("PyYAML"))
 
             console.print("\n")
@@ -136,7 +135,6 @@ def info_command() -> None:
         except (ImportError, OSError, RuntimeError, ValueError) as e:
             console.print(f"[bold red]Error:[/bold red] {e}")
 
-    except click.ClickException:
-        raise
     except (OSError, RuntimeError, ValueError, TypeError, AttributeError) as e:
-        raise click.ClickException(str(e)) from e
+        typer.echo(f"Error: {e}", err=True)
+        raise typer.Exit(1) from e

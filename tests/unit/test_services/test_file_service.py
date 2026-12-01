@@ -73,6 +73,25 @@ class TestFileServiceBasics:
         service = FileService(base_path=tmp_path, overwrite_policy="ask")
         assert service._should_write(target) is False
 
+    @pytest.mark.parametrize("answer", [True, False])
+    def test_should_prompt_when_policy_is_ask_and_cli_is_interactive(
+        self, tmp_path: Path, mocked_printer, monkeypatch, answer: bool
+    ) -> None:
+        import typer
+
+        from ezqt_app.services.application.file_service import INTERACTIVE_PROMPTS
+
+        target = tmp_path / "already.txt"
+        target.write_text("x", encoding="utf-8")
+        monkeypatch.setattr(typer, "confirm", lambda *_args, **_kwargs: answer)
+
+        service = FileService(base_path=tmp_path, overwrite_policy="ask")
+        token = INTERACTIVE_PROMPTS.set(True)
+        try:
+            assert service._should_write(target) is answer
+        finally:
+            INTERACTIVE_PROMPTS.reset(token)
+
 
 class TestFileServiceCopies:
     """Tests for YAML/QSS/TS copy workflows."""

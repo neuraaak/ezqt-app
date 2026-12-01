@@ -1,0 +1,171 @@
+# ///////////////////////////////////////////////////////////////
+# TESTS.INTEGRATION.TEST_CLI - CLI contract tests
+# Project: ezqt_app
+# ///////////////////////////////////////////////////////////////
+
+"""CLI contracts for typed options, failures and interactive prompts."""
+
+from __future__ import annotations
+
+# ///////////////////////////////////////////////////////////////
+# IMPORTS
+# ///////////////////////////////////////////////////////////////
+# Standard library imports
+import importlib
+from typing import Any
+
+# Third-party imports
+import pytest
+from typer.testing import CliRunner
+
+# Local imports
+from ezqt_app import __version__
+from ezqt_app.cli import main as cli_main
+from ezqt_app.cli.commands import _docs
+from ezqt_app.cli.main import cli
+from ezqt_app.services.application.file_service import INTERACTIVE_PROMPTS
+
+# ///////////////////////////////////////////////////////////////
+# TESTS
+# ///////////////////////////////////////////////////////////////
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        [],
+        ["--help"],
+        ["-h"],
+        ["init", "--help"],
+        ["convert", "--help"],
+        ["create", "--help"],
+        ["docs", "--help"],
+        ["info", "--help"],
+    ],
+)
+def test_help(args: list[str]) -> None:
+    result = CliRunner().invoke(cli, args)
+    assert result.exit_code == 0, result.output
+    assert "Usage" in result.output
+
+
+@pytest.mark.parametrize("option", ["--version", "-v"])
+def test_version(option: str) -> None:
+    result = CliRunner().invoke(cli, [option])
+    assert result.exit_code == 0
+    assert __version__ in result.output
+    assert "Welcome" not in result.output
+
+
+@pytest.mark.parametrize("args", [["version"], ["init", "--unknown"]])
+def test_usage_error(args: list[str]) -> None:
+    assert CliRunner().invoke(cli, args).exit_code == 2
+
+
+@pytest.mark.parametrize("opened", [True, False])
+def test_docs(opened: bool, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(_docs.webbrowser, "open", lambda *_args, **_kwargs: opened)
+    result = CliRunner().invoke(cli, ["docs"])
+    assert result.exit_code == 0
+    assert _docs.DOCS_URL in result.output
+
+
+def test_docs_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail(*_args: Any, **_kwargs: Any) -> bool:
+        raise OSError("browser unavailable")
+
+    monkeypatch.setattr(_docs.webbrowser, "open", fail)
+    result = CliRunner().invoke(cli, ["docs"])
+    assert result.exit_code == 1
+    assert "browser unavailable" in result.output
+    assert "Traceback" not in result.output
+
+
+@pytest.mark.parametrize(
+    ("args", "policy_name", "generate_main"),
+    [
+        (["init"], "ASK", True),
+        (["init", "--force", "--no-main"], "FORCE", False),
+    ],
+)
+@pytest.mark.parametrize("success", [True, False])
+def test_init(
+    args: list[str],
+    policy_name: str,
+    generate_main: bool,
+    success: bool,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[dict[str, Any]] = []
+
+    def bootstrap(**kwargs: Any) -> dict[str, bool]:
+        calls.append({**kwargs, "interactive": INTERACTIVE_PROMPTS.get()})
+        return {"success": success}
+
+    monkeypatch.setattr(cli_main, "bootstrap_init", bootstrap)
+    result = CliRunner().invoke(cli, args)
+    assert result.exit_code == (0 if success else 1), result.output
+    assert len(calls) == 1
+    assert calls[0]["overwrite_policy"].name == policy_name
+    assert calls[0]["generate_main"] is generate_main
+    # Prompts are enabled only while the command runs.
+    assert calls[0]["interactive"] is True
+    assert INTERACTIVE_PROMPTS.get() is False
+
+
+def test_init_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail(**_kwargs: Any) -> dict[str, bool]:
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(cli_main, "bootstrap_init", fail)
+    result = CliRunner().invoke(cli, ["init"])
+    assert result.exit_code == 1
+    assert "boom" in result.output
+    assert INTERACTIVE_PROMPTS.get() is False
+
+
+@pytest.mark.parametrize("success", [True, False])
+def test_create(success: bool, monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[tuple[str | None, str | None]] = []
+
+    def create(_self: Any, template: str | None, name: str | None) -> bool:
+        calls.append((template, name))
+        return success
+
+    monkeypatch.setattr(cli_main.ProjectRunner, "create_project_template", create)
+    result = CliRunner().invoke(cli, ["create", "-t", "advanced", "-n", "demo"])
+    assert result.exit_code == (0 if success else 1), result.output
+    assert calls == [("advanced", "demo")]
+
+
+def test_convert_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail() -> None:
+        raise OSError("missing lrelease")
+
+    monkeypatch.setattr(cli_main, "convert_qm", fail)
+    result = CliRunner().invoke(cli, ["convert"])
+    assert result.exit_code == 1
+    assert "missing lrelease" in result.output
+
+
+def test_main_handles_runtime_errors(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    module = importlib.import_module("ezqt_app.cli.main")
+
+    def fail() -> None:
+        raise FileNotFoundError("project not found")
+
+    monkeypatch.setattr(module, "cli", fail)
+    with pytest.raises(SystemExit) as exc:
+        module.main()
+    assert exc.value.code == 1
+    assert "project not found" in capsys.readouterr().out
+
+
+def test_info(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    result = CliRunner().invoke(cli, ["info"])
+    assert result.exit_code == 0, result.output
+    assert __version__ in result.output
+    assert "not_initialized" in result.output
