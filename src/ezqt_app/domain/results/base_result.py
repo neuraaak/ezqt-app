@@ -11,18 +11,15 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 from dataclasses import dataclass
-from typing import Generic, TypeVar
 
 from .result_error import ResultError
-
-T = TypeVar("T")
 
 
 # ///////////////////////////////////////////////////////////////
 # DATACLASSES
 # ///////////////////////////////////////////////////////////////
 @dataclass(slots=True)
-class BaseResult(Generic[T]):
+class BaseResult[T]:
     """Typed generic operation result."""
 
     success: bool
