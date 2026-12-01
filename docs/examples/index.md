@@ -75,18 +75,8 @@ icon_path = AppIcons.my_icon   # ":/icons/my-icon.png"
 logo_path = AppImages.my_logo  # ":/images/my-logo.png"
 ```
 
-!!! warning "Assets not built yet"
-    If the assets were never built, a top-level import of `AppIcons` or
-    `AppImages` captures `None` on the first run, before `init()` builds them.
-    Run `ezqt-app build-assets` first, or access symbols through the module
-    object:
-
-    ```python
-    from ezqt_app.shared import resources
-
-    init()
-    icon_path = resources.AppIcons.my_icon  # always resolves to the live value
-    ```
+The accessors can be imported at the top of any module: their attributes are
+resolved on access, from the files `init()` (or `build-assets`) generated.
 
 ## 💡 Change language at runtime
 

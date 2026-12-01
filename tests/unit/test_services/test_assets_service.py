@@ -19,34 +19,19 @@ from ezqt_app.services.application.assets_service import AssetsService
 class TestAssetsService:
     """Tests for AssetsService orchestration methods."""
 
-    def test_should_build_assets_when_they_are_stale(self) -> None:
+    def test_should_delegate_build_to_file_service(self, tmp_path: Path) -> None:
         with patch("ezqt_app.services.application.assets_service.FileService") as maker:
-            maker.return_value.assets_are_stale.return_value = True
+            maker.return_value.build_assets.return_value = True
 
-            assert AssetsService.build_assets() is True
+            assert (
+                AssetsService.build_assets(
+                    base_path=tmp_path, bin_path=tmp_path / "bin", force=True
+                )
+                is True
+            )
 
-        maker.return_value.make_assets_binaries.assert_called_once()
-        maker.return_value.make_qrc.assert_called_once()
-        maker.return_value.make_rc_py.assert_called_once()
-        maker.return_value.make_app_icons_py.assert_called_once()
-
-    def test_should_skip_build_when_assets_are_up_to_date(self) -> None:
-        with patch("ezqt_app.services.application.assets_service.FileService") as maker:
-            maker.return_value.assets_are_stale.return_value = False
-
-            assert AssetsService.build_assets() is False
-
-        maker.return_value.make_qrc.assert_not_called()
-        maker.return_value.make_rc_py.assert_not_called()
-        maker.return_value.make_app_icons_py.assert_not_called()
-
-    def test_should_rebuild_up_to_date_assets_when_forced(self) -> None:
-        with patch("ezqt_app.services.application.assets_service.FileService") as maker:
-            maker.return_value.assets_are_stale.return_value = False
-
-            assert AssetsService.build_assets(force=True) is True
-
-        maker.return_value.make_rc_py.assert_called_once()
+        maker.assert_called_once_with(base_path=tmp_path, bin_path=tmp_path / "bin")
+        maker.return_value.build_assets.assert_called_once_with(force=True)
 
     def test_should_build_only_stale_assets_at_init(self, tmp_path: Path) -> None:
         with patch.object(AssetsService, "build_assets") as build:
@@ -66,7 +51,7 @@ class TestAssetsService:
             ) as get_resource,
         ):
             get_resource.side_effect = [
-                Path("pkg/config/app.config.yaml"),
+                Path("pkg/config"),
                 Path("pkg/themes"),
                 Path("pkg/translations"),
             ]
@@ -75,7 +60,7 @@ class TestAssetsService:
 
         get_resource.assert_has_calls(
             [
-                call("resources/config/app.config.yaml"),
+                call("resources/config"),
                 call("resources/themes"),
                 call("resources/translations"),
             ]

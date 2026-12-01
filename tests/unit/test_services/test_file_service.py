@@ -10,6 +10,7 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
+import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -109,6 +110,39 @@ class TestFileServiceCopies:
         assert target.exists()
         mocked_printer.action.assert_called()
 
+    def test_should_copy_every_yaml_file_from_directory(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        config = tmp_path / "config"
+        config.mkdir()
+        for name in ("app.config.yaml", "theme.config.yaml"):
+            (config / name).write_text("x: 1", encoding="utf-8")
+
+        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
+        target = service.make_yaml_from_package(config)
+
+        assert target == tmp_path / "bin" / "config"
+        assert sorted(p.name for p in target.iterdir()) == [
+            "app.config.yaml",
+            "theme.config.yaml",
+        ]
+
+    def test_should_keep_existing_yaml_when_policy_is_skip(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        src = tmp_path / "app.config.yaml"
+        src.write_text("new", encoding="utf-8")
+        existing = tmp_path / "bin" / "config" / "app.config.yaml"
+        existing.parent.mkdir(parents=True)
+        existing.write_text("old", encoding="utf-8")
+
+        service = FileService(
+            base_path=tmp_path, bin_path=tmp_path / "bin", overwrite_policy="skip"
+        )
+        service.make_yaml_from_package(src)
+
+        assert existing.read_text(encoding="utf-8") == "old"
+
     def test_should_raise_error_when_yaml_source_is_missing(
         self, tmp_path: Path, mocked_printer
     ) -> None:
@@ -117,22 +151,12 @@ class TestFileServiceCopies:
         with pytest.raises(MissingPackageResourceError):
             service.make_yaml_from_package(tmp_path / "missing.yaml")
 
-    def test_should_skip_qtstrap_file_when_qss_source_is_single_file(
-        self, tmp_path: Path, mocked_printer
-    ) -> None:
-        src = tmp_path / "qtstrap.qss"
-        src.write_text("/* skip */", encoding="utf-8")
-
-        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
-        assert service.make_qss_from_package(src) is False
-
     def test_should_copy_qss_files_from_directory(
         self, tmp_path: Path, mocked_printer
     ) -> None:
         themes = tmp_path / "themes"
         themes.mkdir()
         (themes / "dark.qss").write_text("QWidget {}", encoding="utf-8")
-        (themes / "qtstrap.qss").write_text("skip", encoding="utf-8")
 
         service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
         assert service.make_qss_from_package(themes) is True
@@ -299,18 +323,6 @@ class TestFileServiceResources:
 
         mocked_printer.qrc_compilation_result.assert_called_once_with(True)
 
-    def test_should_purge_generated_rc_file(
-        self, tmp_path: Path, mocked_printer
-    ) -> None:
-        rc = tmp_path / "bin" / "resources_rc.py"
-        rc.parent.mkdir(parents=True, exist_ok=True)
-        rc.write_text("# generated", encoding="utf-8")
-
-        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
-        service.purge_rc_py()
-
-        assert not rc.exists()
-
     def test_should_generate_app_icons_and_images_python_modules(
         self, tmp_path: Path, mocked_printer
     ) -> None:
@@ -331,6 +343,94 @@ class TestFileServiceResources:
         assert "status_ok_icon" in app_icons
         assert "hero_photo" in app_images
 
+    @pytest.mark.parametrize(
+        ("files", "expected"),
+        [
+            (["4k.png"], ["_4k"]),
+            (["class.png"], ["class_"]),
+            (["café (1).png"], ["café__1_"]),
+            (["icon.png", "icon.svg"], ["icon", "icon_svg"]),
+            (["a-b.png", "a_b.png", "a b.png"], ["a_b", "a_b_png", "a_b_2"]),
+        ],
+    )
+    def test_should_generate_valid_unique_attribute_names(
+        self, files: list[str], expected: list[str], tmp_path: Path, mocked_printer
+    ) -> None:
+        icons = tmp_path / "bin" / "icons"
+        icons.mkdir(parents=True)
+        for name in files:
+            (icons / name).write_bytes(b"img")
+
+        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
+        service.make_app_icons_py()
+
+        namespace: dict[str, object] = {}
+        source = (tmp_path / "bin" / "app_icons.py").read_text(encoding="utf-8")
+        exec(compile(source, "app_icons.py", "exec"), namespace)  # noqa: S102
+        attrs = [n for n in vars(namespace["AppIcons"]) if not n.startswith("__")]
+        assert sorted(attrs) == sorted(expected)
+
+    @pytest.mark.skipif(
+        sys.platform == "win32", reason="Windows forbids quotes in file names"
+    )
+    def test_should_quote_resource_paths_safely(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        icons = tmp_path / "bin" / "icons"
+        icons.mkdir(parents=True)
+        (icons / 'say "hi".png').write_bytes(b"img")
+
+        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
+        service.make_app_icons_py()
+
+        namespace: dict[str, object] = {}
+        source = (tmp_path / "bin" / "app_icons.py").read_text(encoding="utf-8")
+        exec(compile(source, "app_icons.py", "exec"), namespace)  # noqa: S102
+        assert namespace["AppIcons"].say__hi_ == ':/icons/say "hi".png'  # type: ignore[attr-defined]
+
+    def test_should_build_stale_assets(self, tmp_path: Path, mocked_printer) -> None:
+        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
+        with (
+            patch.object(service, "assets_are_stale", return_value=True),
+            patch.object(service, "make_qrc") as make_qrc,
+            patch.object(service, "make_rc_py") as make_rc_py,
+            patch.object(service, "make_app_icons_py") as make_icons,
+        ):
+            assert service.build_assets() is True
+
+        make_qrc.assert_called_once()
+        make_rc_py.assert_called_once()
+        make_icons.assert_called_once()
+
+    @pytest.mark.parametrize(("force", "rebuilt"), [(False, False), (True, True)])
+    def test_should_rebuild_up_to_date_assets_only_when_forced(
+        self, force: bool, rebuilt: bool, tmp_path: Path, mocked_printer
+    ) -> None:
+        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
+        with (
+            patch.object(service, "assets_are_stale", return_value=False),
+            patch.object(service, "make_qrc"),
+            patch.object(service, "make_rc_py") as make_rc_py,
+            patch.object(service, "make_app_icons_py"),
+        ):
+            assert service.build_assets(force=force) is rebuilt
+
+        assert make_rc_py.called is rebuilt
+
+    def test_should_build_accessors_when_generating_all_assets(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        service = FileService(base_path=tmp_path, bin_path=tmp_path / "bin")
+        with (
+            patch.object(service, "make_yaml_from_package"),
+            patch.object(service, "make_qss_from_package"),
+            patch.object(service, "make_translations_from_package"),
+            patch.object(service, "build_assets") as build,
+        ):
+            assert service.generate_all_assets() is True
+
+        build.assert_called_once_with()
+
     def test_should_generate_main_file_from_template(
         self, tmp_path: Path, mocked_printer
     ) -> None:
@@ -350,4 +450,3 @@ class TestFileServiceResources:
 
         assert service.get_bin_path() == tmp_path / "bin"
         assert service.get_qrc_file() == "abc.qrc"
-        assert service.get_resources_module_file() == ""

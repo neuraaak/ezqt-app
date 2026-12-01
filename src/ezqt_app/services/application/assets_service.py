@@ -47,16 +47,9 @@ class AssetsService:
             ``True`` when the assets were rebuilt, ``False`` when they were
             already up to date.
         """
-        maker = FileService(base_path=base_path, bin_path=bin_path)
-        maker.make_assets_binaries()
-        if not force and not maker.assets_are_stale():
-            maker.printer.verbose_msg("[Initializer] Compiled assets are up to date.")
-            return False
-
-        maker.make_qrc()
-        maker.make_rc_py()
-        maker.make_app_icons_py()
-        return True
+        return FileService(base_path=base_path, bin_path=bin_path).build_assets(
+            force=force
+        )
 
     @staticmethod
     def check_assets_requirements(
@@ -81,7 +74,7 @@ class AssetsService:
         bin_path: Path | None = None,
         overwrite_policy: str = "ask",
     ) -> None:
-        """Copy YAML, QSS theme and translation files into ``cwd/bin/``.
+        """Copy YAML config, QSS theme and translation files into ``bin/``.
 
         Parameters
         ----------
@@ -96,8 +89,8 @@ class AssetsService:
         )
 
         if mk_config:
-            yaml_package = get_package_resource("resources/config/app.config.yaml")
-            maker.make_yaml_from_package(yaml_package)
+            config_package = get_package_resource("resources/config")
+            maker.make_yaml_from_package(config_package)
 
         if mk_theme:
             theme_package = get_package_resource("resources/themes")

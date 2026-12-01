@@ -86,12 +86,6 @@ class InitializationSequence:
             required=True,
         )
         self.add_step(
-            name="Copy Configurations",
-            description="Copy package configuration files to project bin/config directory",
-            function=lambda: AppService.copy_package_configs_to_project(),
-            required=False,
-        )
-        self.add_step(
             name="Generate Files",
             description="Generate required configuration and resource files",
             function=lambda: AppService.make_required_files(

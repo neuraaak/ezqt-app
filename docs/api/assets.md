@@ -69,22 +69,23 @@ The catalog below is generated from resource registries and includes:
 
 ## 🧩 Runtime generated assets (AppIcons/AppImages)
 
-Source of truth after `init()`: generated files in `bin/app_icons.py` and `bin/app_images.py`.
+Source of truth: the files `ezqt-app build-assets` (or `init()`) generates in
+`bin/app_icons.py` and `bin/app_images.py`.
 
 ```python
 from ezqt_app import init
-from ezqt_app.shared import resources
+from ezqt_app.shared.resources import AppIcons, AppImages
 
 init()
 
 # Runtime assets from your project bin/icons and bin/images
-icon_path = resources.AppIcons.my_custom_icon
-image_path = resources.AppImages.my_custom_image
+icon_path = AppIcons.my_custom_icon
+image_path = AppImages.my_custom_image
 ```
 
 !!! note "Import timing"
-    `AppIcons` and `AppImages` are populated by `init()`. For reliability,
-    access them through the module object (`resources.AppIcons`) after bootstrap.
+    The accessors can be imported anywhere: their attributes are resolved on
+    access. See [Qt resources pipeline](../guides/resources.md).
 
 ## 🔗 Related
 
