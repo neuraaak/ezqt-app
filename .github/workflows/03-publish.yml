@@ -1,0 +1,181 @@
+name: 03 · Publish
+
+# Build + package on every mode; upload to PyPI only when `tag_action` is
+# `create` (a real release). Gating is keyed on the `tag_action` INPUT, never on
+# github.event_name: in a reusable workflow the event is inherited from the
+# caller (`push`), so an `event_name == 'workflow_call'` check never matches —
+# and an `event_name == 'workflow_dispatch'` escape hatch would let a manual run
+# from an arbitrary ref fire the irreversible PyPI upload. A manual dispatch
+# therefore defaults to `preview` and must opt in explicitly.
+#
+# A dispatch has no upstream CI gate (02-tag-sync runs 01-ci before calling us),
+# so the gate-equivalent step runs under `event_name == 'workflow_dispatch'` —
+# the one place that signal is the right one, since a workflow_call inherits the
+# caller's event and never matches.
+#
+# The FILENAME is what PyPI's Trusted Publisher matches: renaming this file
+# breaks OIDC until the publisher is re-registered.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_action:
+        description: "create = publish to PyPI (irreversible) | preview = build only"
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - create
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      tag_action:
+        required: false
+        type: string
+        default: preview # create | preview
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  PACKAGE_NAME: ezqt-app
+  QT_QPA_PLATFORM: offscreen
+
+jobs:
+  validate:
+    name: Validate & build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - run: uv sync --frozen --no-build --group dev
+
+      # The caller's input must agree with pyproject.toml, or the artifact would
+      # be published under a number that is not the one the tag points at.
+      - name: Resolve version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version || '' }}
+        run: |
+          FILE_VERSION=$(uv run --frozen --no-build poe -q read-version)
+          VERSION="${INPUT_VERSION:-$FILE_VERSION}"
+          if [ -z "$VERSION" ]; then
+            echo "::error::No version found in pyproject.toml"
+            exit 1
+          fi
+          if [ "$VERSION" != "$FILE_VERSION" ]; then
+            echo "::error::Version mismatch: input $VERSION vs pyproject.toml $FILE_VERSION"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version: $VERSION"
+
+      - name: Install Qt runtime libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libegl1 libopengl0 libgl1 libxkbcommon0 libdbus-1-3
+
+      # Gate-equivalent for a manual dispatch only: on the cascade path 01-ci
+      # already proved this exact commit, so re-running it would be waste.
+      - name: Verify the dispatch gate passes
+        if: github.event_name == 'workflow_dispatch'
+        run: uv run --frozen --no-build poe check
+
+      - name: Build package
+        run: uv run --frozen --no-build poe build
+
+      - name: Verify package metadata
+        run: uv run --frozen --no-build twine check dist/*
+
+      - name: Verify package contents
+        run: |
+          python - <<'PY'
+          import glob
+          import zipfile
+
+          wheels = glob.glob("dist/*.whl")
+          if not wheels:
+            raise SystemExit("No wheel found in dist/")
+
+          with zipfile.ZipFile(wheels[0]) as zf:
+            if zf.testzip() is not None:
+                raise SystemExit("Wheel integrity check failed")
+            names = zf.namelist()
+
+          if not any(name.startswith("ezqt_app/") for name in names):
+            raise SystemExit("Wheel does not contain ezqt_app package")
+
+          required = {
+              "ezqt_app/py.typed",
+              "ezqt_app/resources/base_resources_rc.py",
+              "ezqt_app/resources/config/app.config.yaml",
+              "ezqt_app/resources/themes/global.qss",
+              "ezqt_app/resources/templates/main.py.template",
+          }
+          if not required.issubset(names):
+              raise SystemExit(f"Wheel is missing: {sorted(required.difference(names))}")
+          print("Wheel integrity check passed")
+          PY
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+
+  publish:
+    name: Publish (PyPI)
+    needs: validate
+    if: inputs.tag_action == 'create'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    environment:
+      name: pypi
+      url: https://pypi.org/project/${{ env.PACKAGE_NAME }}/${{ needs.validate.outputs.version }}/
+
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish (OIDC)
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          verbose: true
+          # Replay-safe: 02-tag-sync creates the tag before this job runs, so a
+          # release whose upload failed is recovered by dispatching 03 again.
+          # Without this, the replay would 409 on the already-present version.
+          skip-existing: true
+          # Attestations disabled: when called as a reusable workflow from
+          # 02-tag-sync.yml, the OIDC token's Build Config URI reflects the
+          # caller rather than this workflow, causing PyPI Trusted Publisher
+          # verification to fail.
+          # Exit condition: re-enable once PyPI matches the called workflow's
+          # job_workflow_ref rather than the caller's.
+          attestations: false
+
+      - name: Summary
+        run: |
+          echo "## 📦 Published to PyPI" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Package**: ${{ env.PACKAGE_NAME }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Version**: ${{ needs.validate.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **URL**: https://pypi.org/project/${{ env.PACKAGE_NAME }}/${{ needs.validate.outputs.version }}/" >> "$GITHUB_STEP_SUMMARY"
