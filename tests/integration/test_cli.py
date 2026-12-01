@@ -26,9 +26,9 @@ from typer.testing import CliRunner
 # Local imports
 from ezqt_app import __version__
 from ezqt_app.cli import main as cli_main
-from ezqt_app.cli.commands import _assets, _docs
+from ezqt_app.cli.commands import _assets, _docs, _icons
 from ezqt_app.cli.main import cli
-from ezqt_app.domain.errors import ResourceCompilationError
+from ezqt_app.domain.errors import IconSetDownloadError, ResourceCompilationError
 from ezqt_app.services.application.file_service import INTERACTIVE_PROMPTS
 
 # ///////////////////////////////////////////////////////////////
@@ -49,6 +49,9 @@ from ezqt_app.services.application.file_service import INTERACTIVE_PROMPTS
         ["info", "--help"],
         ["build-assets", "--help"],
         ["watch-assets", "--help"],
+        ["icons", "--help"],
+        ["icons", "add", "--help"],
+        ["icons", "list", "--help"],
     ],
 )
 def test_help(args: list[str]) -> None:
@@ -301,3 +304,46 @@ def test_watch_assets_rebuilds_on_change(
     assert builds == [False, True]
     assert "Change detected" in result.output
     assert "Stopped watching" in result.output
+
+
+def test_icons_add(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from ezqt_app.services.application.iconset_service import IconSetInfo
+
+    added: list[tuple[str, Path]] = []
+
+    def fake_add(prefix: str, bin_path: Path) -> IconSetInfo:
+        added.append((prefix, bin_path))
+        if prefix == "nope":
+            raise IconSetDownloadError(code="x", message="Icon set 'nope' missing")
+        return IconSetInfo(prefix, "Demo", "1.0.0", 3, "MIT", bin_path / "demo.json")
+
+    monkeypatch.setattr(_icons.IconSetService, "add", staticmethod(fake_add))
+    bin_path = tmp_path / "bin"
+    result = CliRunner().invoke(
+        cli, ["icons", "add", "demo", "nope", "--bin-path", str(bin_path)]
+    )
+
+    assert result.exit_code == 1
+    assert "Added Demo" in result.output
+    assert "Icon set 'nope' missing" in result.output
+    assert added == [("demo", bin_path.resolve()), ("nope", bin_path.resolve())]
+
+
+def test_icons_list(tmp_path: Path) -> None:
+    folder = tmp_path / "bin" / "iconsets"
+    folder.mkdir(parents=True)
+    (folder / "mdi.json").write_text("{}", encoding="utf-8")
+    (folder / "mdi.info.json").write_text(
+        '{"name": "Material Design Icons", "total": 7000, '
+        '"license": {"spdx": "Apache-2.0"}}',
+        encoding="utf-8",
+    )
+    result = CliRunner().invoke(
+        cli, ["icons", "list", "--bin-path", str(tmp_path / "bin")]
+    )
+
+    assert result.exit_code == 0, result.output
+    assert "mdi" in result.output
+    assert "Apache-2.0" in result.output
+    assert "lucide" in result.output
+    assert "bundled" in result.output

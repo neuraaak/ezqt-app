@@ -31,3 +31,7 @@ class ResourceCompilationError(ResourceError):
 
 class InvalidOverwritePolicyError(ResourceError):
     """Raised when overwrite policy is not recognized."""
+
+
+class IconSetDownloadError(ResourceError):
+    """Raised when an icon set cannot be downloaded or is invalid."""

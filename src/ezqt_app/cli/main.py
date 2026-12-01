@@ -39,6 +39,7 @@ from .commands import (
     build_assets_command,
     convert_qm,
     docs_command,
+    icons_app,
     info_command,
     watch_assets_command,
 )
@@ -126,6 +127,7 @@ cli.command("build-assets", help="Compile the project assets in bin/")(
 cli.command("watch-assets", help="Rebuild the project assets when they change")(
     watch_assets_command
 )
+cli.add_typer(icons_app, name="icons")
 
 
 # ///////////////////////////////////////////////////////////////
