@@ -12,6 +12,9 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
 import importlib
+import os
+import subprocess
+import sys
 from typing import Any
 
 # Third-party imports
@@ -169,3 +172,14 @@ def test_info(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert result.exit_code == 0, result.output
     assert __version__ in result.output
     assert "not_initialized" in result.output
+
+
+def test_redirected_output_supports_windows_encoding() -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "ezqt_app.cli.main", "--help"],
+        env={**os.environ, "PYTHONIOENCODING": "cp1252:strict"},
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert b"Usage" in result.stdout
