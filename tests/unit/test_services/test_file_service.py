@@ -450,3 +450,62 @@ class TestFileServiceResources:
 
         assert service.get_bin_path() == tmp_path / "bin"
         assert service.get_qrc_file() == "abc.qrc"
+
+
+class TestFileServiceEmbeddedIcons:
+    """Tests for the icons.embed step of build_assets()."""
+
+    @staticmethod
+    def _configure(bin_path: Path, embed: str) -> None:
+        config_dir = bin_path / "config"
+        config_dir.mkdir(parents=True, exist_ok=True)
+        (config_dir / "app.config.yaml").write_text(
+            f"icons:\n  embed: {embed}\n", encoding="utf-8"
+        )
+
+    def test_should_embed_listed_icons(self, tmp_path: Path, mocked_printer) -> None:
+        import json
+
+        bin_path = tmp_path / "bin"
+        self._configure(bin_path, '["lucide:house", "lucide:house", "lucide:x"]')
+        FileService(base_path=tmp_path, bin_path=bin_path).make_embedded_iconsets()
+
+        embedded = json.loads((bin_path / "app_iconsets.json").read_text())
+        assert sorted(embedded["lucide"]["icons"]) == ["house", "x"]
+        assert embedded["lucide"]["icons"]["house"]["width"] == 24
+        mocked_printer.action.assert_called_once()
+
+    def test_should_not_rewrite_unchanged_file(
+        self, tmp_path: Path, mocked_printer
+    ) -> None:
+        bin_path = tmp_path / "bin"
+        self._configure(bin_path, '["lucide:house"]')
+        service = FileService(base_path=tmp_path, bin_path=bin_path)
+        service.make_embedded_iconsets()
+        service.make_embedded_iconsets()
+        assert mocked_printer.action.call_count == 1
+
+    @pytest.mark.parametrize("embed", ["[]", "null"])
+    def test_should_remove_file_when_list_is_empty(
+        self, embed: str, tmp_path: Path, mocked_printer
+    ) -> None:
+        bin_path = tmp_path / "bin"
+        self._configure(bin_path, embed)
+        (bin_path / "app_iconsets.json").write_text("{}", encoding="utf-8")
+        FileService(base_path=tmp_path, bin_path=bin_path).make_embedded_iconsets()
+        assert not (bin_path / "app_iconsets.json").exists()
+
+    def test_should_ignore_missing_config(self, tmp_path: Path, mocked_printer) -> None:
+        bin_path = tmp_path / "bin"
+        FileService(base_path=tmp_path, bin_path=bin_path).make_embedded_iconsets()
+        assert not (bin_path / "app_iconsets.json").exists()
+
+    @pytest.mark.parametrize("name", ["lucide:no-such-icon", "nope:house", "house"])
+    def test_should_fail_on_unknown_icon(
+        self, name: str, tmp_path: Path, mocked_printer
+    ) -> None:
+        bin_path = tmp_path / "bin"
+        self._configure(bin_path, f'["{name}"]')
+        with pytest.raises(ResourceCompilationError) as error:
+            FileService(base_path=tmp_path, bin_path=bin_path).make_embedded_iconsets()
+        assert error.value.code == "resources.unknown_icon"
