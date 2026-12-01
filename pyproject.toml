@@ -136,6 +136,8 @@ packages = ["src/ezqt_app"]
 
 [tool.hatch.build.targets.sdist]
 exclude = [
+    # Local agent state
+    ".remember",
     # Dev tooling & scripts
     ".scripts",
     ".hooks",
