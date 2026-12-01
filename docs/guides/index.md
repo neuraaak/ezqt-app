@@ -11,6 +11,7 @@ goal and assumes you have already completed [Getting Started](../getting-started
 | [Logging integration](how-to-integrate-logging.md) | Configure ezplog hooks for ezqt_app library logs            | Intermediate |
 | [QSS style guide](style-guide.md)                  | Visual customization with Qt stylesheets                    | Beginner     |
 | [Qt resources pipeline](resources.md)              | Asset generation, `AppIcons`/`AppImages`, custom `bin_path` | Intermediate |
+| [Icon sets](icon-sets.md)                          | Lucide, Material and other icon sets loaded on demand       | Beginner     |
 | [Development guide](development.md)                | Development workflow, tooling, and contribution setup       | Intermediate |
 | [Testing guide](testing.md)                        | Test suite scopes, fixtures, markers, and coverage          | Advanced     |
 

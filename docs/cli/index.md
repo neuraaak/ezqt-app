@@ -28,6 +28,8 @@ ezqt-app [OPTIONS] COMMAND [ARGS]...
 | [`info`](#ezqt-info)                 | Show whether the current project is initialized           |
 | [`build-assets`](#ezqt-build-assets) | Compile the project assets in `bin/`                      |
 | [`watch-assets`](#ezqt-watch-assets) | Rebuild the project assets when they change               |
+| [`icons add`](#ezqt-icons-add)       | Download Iconify icon sets into `bin/iconsets/`           |
+| [`icons list`](#ezqt-icons-list)     | List the icon sets available to the project               |
 
 <a id="ezqt-init"></a>
 
@@ -110,6 +112,9 @@ into `bin/resources.qrc`, `bin/resources_rc.py`, `bin/app_icons.py` and
 `bin/app_images.py`. Nothing is rebuilt when these files are already up to
 date. Requires `pyside6-rcc` on `PATH`.
 
+It also copies the icons listed in `icons.embed` of `app.config.yaml` into
+`bin/app_iconsets.json` (see [Icon sets](../guides/icon-sets.md)).
+
 ```bash
 ezqt-app build-assets [OPTIONS]
 ```
@@ -136,6 +141,35 @@ ezqt-app watch-assets [OPTIONS]
 | `--bin-path` | `-b`  | Assets directory (default: `./bin`)                |
 | `--interval` | `-i`  | Seconds between two change checks (default: `0.5`) |
 
+<a id="ezqt-icons-add"></a>
+
+## 🔧 `ezqt-app icons add`
+
+Download one or more icon sets from Iconify (npm packages
+`@iconify-json/<set>`) into `bin/iconsets/<set>.json`, with their author and
+license in `bin/iconsets/<set>.info.json`. Browse the sets at
+<https://icon-sets.iconify.design/>. Needs network access; the application
+itself then works offline.
+
+```bash
+ezqt-app icons add SET... [OPTIONS]
+```
+
+| Option       | Short | Description                         |
+| :----------- | :---- | :---------------------------------- |
+| `--bin-path` | `-b`  | Assets directory (default: `./bin`) |
+
+<a id="ezqt-icons-list"></a>
+
+## 🔧 `ezqt-app icons list`
+
+List the sets of `bin/iconsets/` and the sets bundled with ezqt_app (Lucide),
+with their license.
+
+```bash
+ezqt-app icons list [OPTIONS]
+```
+
 ## 🧪 Examples
 
 ```bash
@@ -157,6 +191,9 @@ ezqt-app convert
 # Compile the assets once, or keep them compiled while you work
 ezqt-app build-assets
 ezqt-app watch-assets
+
+# Add Material Symbols and Material Design Icons to the project
+ezqt-app icons add material-symbols mdi
 
 # Check the project status
 ezqt-app info

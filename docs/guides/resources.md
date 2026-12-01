@@ -31,6 +31,7 @@ directory given with `--bin-path`):
 | `bin/resources_rc.py` | Compiled Qt resource module — registers `:/icons/` and `:/images/` with the Qt resource system |
 | `bin/app_icons.py`    | Auto-generated class `AppIcons` — one attribute per file in `bin/icons/`                       |
 | `bin/app_images.py`   | Auto-generated class `AppImages` — one attribute per file in `bin/images/`                     |
+| `bin/app_iconsets.json` | Icons listed in `icons.embed` of `app.config.yaml` — see [Icon sets](icon-sets.md)           |
 
 While you work, `ezqt-app watch-assets` rebuilds them each time one of these
 files is added, removed or modified.
@@ -178,5 +179,6 @@ is invoked by `init()`, and on the first attribute access of an accessor.
 
 - [Getting Started](../getting-started.md) — bootstrap and install
 - [Asset catalog](../api/assets.md) — full embedded icons/images listing
+- [Icon sets](icon-sets.md) — Lucide, Material and other Iconify sets
 - [API Reference — Application Layer](../api/reference/application.md) — `InitOptions`, `InitService`
 - [Examples](../examples/index.md) — working code snippets

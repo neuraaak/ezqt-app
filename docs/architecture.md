@@ -27,10 +27,13 @@ graph TD
     utils["utils/"]
     widgets["widgets/"]
 
+    cli --> domain
     cli --> services
+    cli --> shared
     cli --> utils
     domain --> shared
     services --> domain
+    services --> shared
     services --> utils
     shared --> utils
     widgets --> services
@@ -52,10 +55,10 @@ graph TD
 
 | Layer | Imports from |
 |-------|--------------|
-| `cli` | `services`, `utils` |
+| `cli` | `domain`, `services`, `shared`, `utils` |
 | `domain` | `shared` |
 | `resources` | — |
-| `services` | `domain`, `utils` |
+| `services` | `domain`, `shared`, `utils` |
 | `shared` | `utils` |
 | `utils` | — |
 | `widgets` | `services`, `shared`, `utils` |
