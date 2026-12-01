@@ -19,27 +19,27 @@ from ezqt_app.services.application.assets_service import AssetsService
 class TestAssetsService:
     """Tests for AssetsService orchestration methods."""
 
-    def test_should_compile_rc_and_icons_when_qrc_generation_succeeds(self) -> None:
+    def test_should_delegate_build_to_file_service(self, tmp_path: Path) -> None:
         with patch("ezqt_app.services.application.assets_service.FileService") as maker:
-            maker.return_value.make_qrc.return_value = True
+            maker.return_value.build_assets.return_value = True
 
-            AssetsService.check_assets_requirements()
+            assert (
+                AssetsService.build_assets(
+                    base_path=tmp_path, bin_path=tmp_path / "bin", force=True
+                )
+                is True
+            )
 
-        maker.return_value.make_assets_binaries.assert_called_once()
-        maker.return_value.make_qrc.assert_called_once()
-        maker.return_value.make_rc_py.assert_called_once()
-        maker.return_value.make_app_icons_py.assert_called_once()
-        maker.return_value.purge_rc_py.assert_not_called()
+        maker.assert_called_once_with(base_path=tmp_path, bin_path=tmp_path / "bin")
+        maker.return_value.build_assets.assert_called_once_with(force=True)
 
-    def test_should_purge_rc_when_qrc_generation_fails(self) -> None:
-        with patch("ezqt_app.services.application.assets_service.FileService") as maker:
-            maker.return_value.make_qrc.return_value = False
+    def test_should_build_only_stale_assets_at_init(self, tmp_path: Path) -> None:
+        with patch.object(AssetsService, "build_assets") as build:
+            AssetsService.check_assets_requirements(
+                base_path=tmp_path, bin_path=tmp_path / "bin"
+            )
 
-            AssetsService.check_assets_requirements()
-
-        maker.return_value.make_rc_py.assert_not_called()
-        maker.return_value.make_app_icons_py.assert_not_called()
-        maker.return_value.purge_rc_py.assert_called_once()
+        build.assert_called_once_with(base_path=tmp_path, bin_path=tmp_path / "bin")
 
     def test_should_copy_all_required_files_when_flags_are_enabled(
         self, tmp_path: Path
@@ -51,7 +51,7 @@ class TestAssetsService:
             ) as get_resource,
         ):
             get_resource.side_effect = [
-                Path("pkg/config/app.config.yaml"),
+                Path("pkg/config"),
                 Path("pkg/themes"),
                 Path("pkg/translations"),
             ]
@@ -60,7 +60,7 @@ class TestAssetsService:
 
         get_resource.assert_has_calls(
             [
-                call("resources/config/app.config.yaml"),
+                call("resources/config"),
                 call("resources/themes"),
                 call("resources/translations"),
             ]

@@ -29,24 +29,41 @@ class AssetsService:
     """
 
     @staticmethod
+    def build_assets(
+        base_path: Path | None = None,
+        bin_path: Path | None = None,
+        force: bool = False,
+    ) -> bool:
+        """Compile ``bin/`` sources into the QRC, RC and accessor modules.
+
+        Parameters
+        ----------
+        force:
+            Rebuild even when the compiled assets are up to date.
+
+        Returns
+        -------
+        bool
+            ``True`` when the assets were rebuilt, ``False`` when they were
+            already up to date.
+        """
+        return FileService(base_path=base_path, bin_path=bin_path).build_assets(
+            force=force
+        )
+
+    @staticmethod
     def check_assets_requirements(
         base_path: Path | None = None,
         bin_path: Path | None = None,
-        overwrite_policy: str = "ask",
+        overwrite_policy: str = "ask",  # noqa: ARG004
     ) -> None:
-        """Generate asset binaries, QRC and RC files at APP_PATH."""
-        maker = FileService(
-            base_path=base_path,
-            bin_path=bin_path,
-            overwrite_policy=overwrite_policy,
-        )
-        maker.make_assets_binaries()
-        res = maker.make_qrc()
-        if res:
-            maker.make_rc_py()
-            maker.make_app_icons_py()
-        else:
-            maker.purge_rc_py()
+        """Build the compiled assets at init time when missing or stale.
+
+        Running ``ezqt-app build-assets`` (or ``watch-assets``) before
+        launching the application keeps them up to date, so this step only
+        acts as a fallback.
+        """
+        AssetsService.build_assets(base_path=base_path, bin_path=bin_path)
 
     @staticmethod
     def make_required_files(
@@ -57,7 +74,7 @@ class AssetsService:
         bin_path: Path | None = None,
         overwrite_policy: str = "ask",
     ) -> None:
-        """Copy YAML, QSS theme and translation files into ``cwd/bin/``.
+        """Copy YAML config, QSS theme and translation files into ``bin/``.
 
         Parameters
         ----------
@@ -72,8 +89,8 @@ class AssetsService:
         )
 
         if mk_config:
-            yaml_package = get_package_resource("resources/config/app.config.yaml")
-            maker.make_yaml_from_package(yaml_package)
+            config_package = get_package_resource("resources/config")
+            maker.make_yaml_from_package(config_package)
 
         if mk_theme:
             theme_package = get_package_resource("resources/themes")

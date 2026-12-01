@@ -11,9 +11,12 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
+import json
+import keyword
 import shutil
 import subprocess  # nosec B404
 from contextvars import ContextVar
+from html import escape as html_escape
 from pathlib import Path
 
 # Local imports
@@ -70,7 +73,6 @@ class FileService:
         self.base_path: Path = base_path or APP_PATH
         self._bin: Path = bin_path or (self.base_path / "bin")
         self._qrc_file: str = ""
-        self._resources_module_file: str = ""
         self._overwrite_policy = overwrite_policy.lower().strip()
         if self._overwrite_policy not in {"ask", "skip", "force"}:
             raise InvalidOverwritePolicyError(
@@ -135,7 +137,6 @@ class FileService:
     ) -> bool:
         """Create directories and generate all assets."""
         try:
-            self.make_assets_binaries()
             self.generate_all_assets(
                 mk_theme=mk_theme,
                 mk_config=mk_config,
@@ -154,7 +155,7 @@ class FileService:
         mk_translations: bool = True,
         build_resources: bool = True,
     ) -> bool:
-        """Generate all required assets (YAML, QSS, translations, QRC, RC)."""
+        """Generate all required assets (YAML, QSS, translations, compiled assets)."""
         try:
             self.make_assets_binaries()
             if mk_config:
@@ -163,8 +164,8 @@ class FileService:
                 self.make_qss_from_package()
             if mk_translations:
                 self.make_translations_from_package()
-            if build_resources and self.make_qrc():
-                self.make_rc_py()
+            if build_resources:
+                self.build_assets()
             return True
         except Exception as e:
             self.printer.error(f"Error generating assets: {e}")
@@ -199,25 +200,51 @@ class FileService:
             if verbose:
                 self.printer.list_items([d.name for d in created_paths])
 
-    def make_yaml_from_package(self, yaml_package: Path | None = None) -> Path | None:
-        """Copy the package ``app.config.yaml`` into ``bin/config/``."""
+    def make_yaml_from_package(self, yaml_package: Path | None = None) -> Path:
+        """Copy package YAML configuration files into ``bin/config/``.
+
+        Parameters
+        ----------
+        yaml_package:
+            A YAML file, or a directory whose ``*.yaml`` files are all copied.
+            Defaults to the package ``resources/config`` directory.
+
+        Returns
+        -------
+        Path
+            The ``bin/config`` directory.
+        """
         if yaml_package is None:
-            yaml_package = _PKG_ROOT / "resources" / "config" / "app.config.yaml"
+            yaml_package = _PKG_ROOT / "resources" / "config"
 
         if not yaml_package.exists():
             raise MissingPackageResourceError(
                 code=self._error_code("missing_yaml"),
-                message=f"YAML file not found at {yaml_package}",
+                message=f"YAML resource not found at {yaml_package}",
                 context={"resource": str(yaml_package)},
             )
 
-        target_path = self._bin / "config" / "app.config.yaml"
-        target_path.parent.mkdir(parents=True, exist_ok=True)
-        if not self._should_write(target_path):
-            return target_path
-        shutil.copy2(yaml_package, target_path)
-        self.printer.action("[Initializer] Generated YAML config file.")
-        return target_path
+        sources = (
+            sorted(yaml_package.glob("*.yaml"))
+            if yaml_package.is_dir()
+            else [yaml_package]
+        )
+        target_dir = self._bin / "config"
+        target_dir.mkdir(parents=True, exist_ok=True)
+
+        copied = 0
+        for source in sources:
+            target_path = target_dir / source.name
+            if not self._should_write(target_path):
+                continue
+            shutil.copy2(source, target_path)
+            copied += 1
+
+        if copied:
+            self.printer.action(
+                f"[Initializer] Generated YAML config files ({copied})."
+            )
+        return target_dir
 
     def make_qss_from_package(self, theme_package: Path | None = None) -> bool:
         """Copy QSS theme files from the package into ``bin/themes/``."""
@@ -237,11 +264,6 @@ class FileService:
             target_path.mkdir(parents=True, exist_ok=True)
 
             if theme_package.is_file():
-                if theme_package.name == "qtstrap.qss":
-                    self.printer.verbose_msg(
-                        f"Skipping unnecessary theme file: {theme_package.name}"
-                    )
-                    return False
                 try:
                     target_file = target_path / theme_package.name
                     if not self._should_write(target_file):
@@ -257,11 +279,6 @@ class FileService:
             else:
                 copied_files = []
                 for theme_file in theme_package.glob("*.qss"):
-                    if theme_file.name == "qtstrap.qss":
-                        self.printer.verbose_msg(
-                            f"Skipping unnecessary theme file: {theme_file.name}"
-                        )
-                        continue
                     try:
                         target_file = target_path / theme_file.name
                         if not self._should_write(target_file):
@@ -340,32 +357,102 @@ class FileService:
             self.printer.error(f"Error copying translation files: {e}")
             return False
 
-    def make_qrc(self) -> bool:
-        """Generate a ``resources.qrc`` file from the ``bin/`` directory contents."""
+    # Folders of bin/ embedded in resources.qrc.
+    _QRC_SOURCE_DIRS: tuple[str, ...] = ("fonts", "images", "icons", "themes")
+
+    # Files generated from the QRC sources by build_assets().
+    _GENERATED_FILES: tuple[str, ...] = (
+        "resources_rc.py",
+        "app_icons.py",
+        "app_images.py",
+    )
+
+    def _qrc_source_files(self) -> list[Path]:
+        """Return the files embedded in ``resources.qrc``, in a stable order."""
+        files: list[Path] = []
+        for dir_name in self._QRC_SOURCE_DIRS:
+            directory = self._bin / dir_name
+            if directory.exists():
+                files.extend(sorted(p for p in directory.rglob("*") if p.is_file()))
+        return files
+
+    def _qrc_content(self) -> str:
+        """Return the ``resources.qrc`` content for the current ``bin/`` sources."""
         qrc_content = [
             '<?xml version="1.0" encoding="UTF-8"?>',
             "<RCC>",
             '    <qresource prefix="/">',
         ]
-
-        def _add_qresource(directory: Path) -> None:
-            if directory.exists():
-                for file_path in directory.rglob("*"):
-                    if file_path.is_file():
-                        relative_path = file_path.relative_to(self._bin).as_posix()
-                        qrc_content.append(f"        <file>{relative_path}</file>")
-
-        _add_qresource(self._bin / "fonts")
-        _add_qresource(self._bin / "images")
-        _add_qresource(self._bin / "icons")
-        _add_qresource(self._bin / "themes")
-
+        for file_path in self._qrc_source_files():
+            relative_path = html_escape(
+                file_path.relative_to(self._bin).as_posix(), quote=False
+            )
+            qrc_content.append(f"        <file>{relative_path}</file>")
         qrc_content.extend(["    </qresource>", "</RCC>"])
+        return "\n".join(qrc_content)
 
+    def source_snapshot(self) -> dict[Path, tuple[float, int]]:
+        """Return ``(mtime, size)`` for every QRC source file.
+
+        Two snapshots differ when a source file is added, removed or modified.
+        """
+        snapshot: dict[Path, tuple[float, int]] = {}
+        for file_path in self._qrc_source_files():
+            try:
+                stat = file_path.stat()
+            except OSError:
+                continue
+            snapshot[file_path] = (stat.st_mtime, stat.st_size)
+        return snapshot
+
+    def assets_are_stale(self) -> bool:
+        """Return whether the compiled assets must be rebuilt.
+
+        They are stale when a generated file is missing, when a source file
+        was added or removed since the last build, or when a source file is
+        newer than ``resources_rc.py``.
+        """
+        generated = [self._bin / name for name in self._GENERATED_FILES]
+        qrc_file = self._bin / "resources.qrc"
+        if not qrc_file.exists() or not all(p.exists() for p in generated):
+            return True
+
+        if qrc_file.read_text(encoding="utf-8") != self._qrc_content():
+            return True
+
+        built_at = min(p.stat().st_mtime for p in generated)
+        return any(mtime > built_at for mtime, _ in self.source_snapshot().values())
+
+    def build_assets(self, force: bool = False) -> bool:
+        """Compile ``bin/`` sources into the QRC, RC and accessor modules.
+
+        Parameters
+        ----------
+        force:
+            Rebuild even when the compiled assets are up to date.
+
+        Returns
+        -------
+        bool
+            ``True`` when the assets were rebuilt, ``False`` when they were
+            already up to date.
+        """
+        self.make_assets_binaries()
+        if not force and not self.assets_are_stale():
+            self.printer.verbose_msg("[Initializer] Compiled assets are up to date.")
+            return False
+
+        self.make_qrc()
+        self.make_rc_py()
+        self.make_app_icons_py()
+        return True
+
+    def make_qrc(self) -> bool:
+        """Generate a ``resources.qrc`` file from the ``bin/`` directory contents."""
         qrc_file_path = self._bin / "resources.qrc"
         # resources.qrc is a derived build artifact: always refresh it.
         with open(qrc_file_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(qrc_content))
+            f.write(self._qrc_content())
 
         self._qrc_file = str(qrc_file_path)
         self.printer.action("[Initializer] Generated QRC file from bin folder content.")
@@ -414,12 +501,39 @@ class FileService:
                 context={"tool": "pyside6-rcc", "qrc_file": self._qrc_file},
             ) from e
 
-    def purge_rc_py(self) -> None:
-        """Remove the generated ``resources_rc.py`` file."""
-        rc_py_path = self._bin / "resources_rc.py"
-        if rc_py_path.exists():
-            rc_py_path.unlink()
-            self.printer.warning("[Initializer] Purged resources_rc.py file.")
+    @staticmethod
+    def _identifier(text: str) -> str:
+        """Replace every character not allowed in a Python identifier by ``_``."""
+        return "".join(c if f"_{c}".isidentifier() else "_" for c in text)
+
+    @staticmethod
+    def _accessor_name(relative_path: Path, used: set[str]) -> str:
+        """Return a valid, unused Python attribute name for a resource file.
+
+        ``icons/sub/my-icon.png`` gives ``sub_my_icon``. Characters that are
+        not valid in an identifier become ``_``; a leading digit or a Python
+        keyword gets a ``_`` added. When the name is already used (e.g.
+        ``icon.png`` and ``icon.svg``), the extension is appended, then a
+        counter.
+        """
+        parts = [*relative_path.parent.parts, relative_path.stem]
+        name = FileService._identifier("_".join(parts)) or "_"
+        if name[0].isdigit():
+            name = f"_{name}"
+        if keyword.iskeyword(name):
+            name = f"{name}_"
+
+        if name in used:
+            suffix = FileService._identifier(relative_path.suffix.lstrip("."))
+            candidate = f"{name}_{suffix}" if suffix else name
+            counter = 2
+            while candidate in used:
+                candidate = f"{name}_{counter}"
+                counter += 1
+            name = candidate
+
+        used.add(name)
+        return name
 
     def make_app_icons_py(self) -> None:
         """Generate typed accessor modules for user-compiled icon and image resources.
@@ -428,7 +542,8 @@ class FileService:
         ``bin/app_images.py`` (``AppImages`` class) from the files present in
         ``bin/icons/`` and ``bin/images/`` respectively.  Each file becomes a
         class attribute whose value is the corresponding Qt resource path
-        (e.g. ``:/icons/my_icon.png``).
+        (e.g. ``:/icons/my_icon.png``).  See :meth:`_accessor_name` for how
+        file names map to attribute names.
         """
         image_exts = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".svg", ".ico", ".webp"}
 
@@ -440,17 +555,13 @@ class FileService:
             if not source_dir.exists():
                 continue
 
+            used: set[str] = set()
             attrs: list[tuple[str, str]] = []
             for file_path in sorted(source_dir.rglob("*")):
                 if file_path.is_file() and file_path.suffix.lower() in image_exts:
-                    rel = file_path.relative_to(source_dir).as_posix()
-                    parts = list(file_path.relative_to(source_dir).parts)
-                    parts[-1] = Path(parts[-1]).stem
-                    attr = "_".join(
-                        p.replace("-", "_").replace(".", "_").replace(" ", "_")
-                        for p in parts
-                    )
-                    attrs.append((attr, f"{prefix}/{rel}"))
+                    relative = file_path.relative_to(source_dir)
+                    attr = self._accessor_name(relative, used)
+                    attrs.append((attr, f"{prefix}/{relative.as_posix()}"))
 
             lines = [
                 "# Auto-generated by ezqt_app — do not edit manually.",
@@ -460,7 +571,7 @@ class FileService:
             ]
             if attrs:
                 for attr, qt_path in attrs:
-                    lines.append(f'    {attr}: str = "{qt_path}"')
+                    lines.append(f"    {attr}: str = {json.dumps(qt_path)}")
             else:
                 lines.append("    pass")
             lines.append("")
@@ -503,7 +614,3 @@ class FileService:
     def get_qrc_file(self) -> str:
         """Return the generated QRC file path."""
         return self._qrc_file
-
-    def get_resources_module_file(self) -> str:
-        """Return the generated resources module file path."""
-        return self._resources_module_file

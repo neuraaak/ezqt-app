@@ -14,7 +14,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ezqt-app"
-version = "6.0.0"
+version = "6.1.0"
 description = "Lightweight framework based on PySide6 to quickly build modern desktop applications, with integrated resource, theme, and reusable component management."
 readme = "README.md"
 requires-python = ">=3.13"
@@ -454,7 +454,7 @@ omit = [
     "examples/*",
     "_temp/*",
     # Fichier auto-généré par Qt Resource Compiler (données binaires, pas de logique utilisateur)
-    "*/shared/resources/base_resources.py",
+    "*/resources/base_resources_rc.py",
 ]
 
 [tool.coverage.report]

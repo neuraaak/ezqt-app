@@ -36,9 +36,11 @@ from .._version import __version__
 from ._console import console
 from .commands import (
     ProjectRunner,
+    build_assets_command,
     convert_qm,
     docs_command,
     info_command,
+    watch_assets_command,
 )
 
 # ///////////////////////////////////////////////////////////////
@@ -118,6 +120,12 @@ def _error(message: str) -> None:
 # Register commands and groups
 cli.command("docs", help="Open the online documentation")(docs_command)
 cli.command("info", help="Show the current project status")(info_command)
+cli.command("build-assets", help="Compile the project assets in bin/")(
+    build_assets_command
+)
+cli.command("watch-assets", help="Rebuild the project assets when they change")(
+    watch_assets_command
+)
 
 
 # ///////////////////////////////////////////////////////////////

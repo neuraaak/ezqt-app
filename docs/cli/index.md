@@ -19,13 +19,15 @@ ezqt-app [OPTIONS] COMMAND [ARGS]...
 
 ## 📋 Commands
 
-| Command                    | Description                                               |
-| :------------------------- | :-------------------------------------------------------- |
-| [`init`](#ezqt-init)       | Initialize project assets and configuration               |
-| [`create`](#ezqt-create)   | Create a new project from a template                      |
-| [`convert`](#ezqt-convert) | Convert translation `.ts` files to Qt binary `.qm` format |
-| [`docs`](#ezqt-docs)       | Open the online documentation                             |
-| [`info`](#ezqt-info)       | Show whether the current project is initialized           |
+| Command                              | Description                                               |
+| :----------------------------------- | :-------------------------------------------------------- |
+| [`init`](#ezqt-init)                 | Initialize project assets and configuration               |
+| [`create`](#ezqt-create)             | Create a new project from a template                      |
+| [`convert`](#ezqt-convert)           | Convert translation `.ts` files to Qt binary `.qm` format |
+| [`docs`](#ezqt-docs)                 | Open the online documentation                             |
+| [`info`](#ezqt-info)                 | Show whether the current project is initialized           |
+| [`build-assets`](#ezqt-build-assets) | Compile the project assets in `bin/`                      |
+| [`watch-assets`](#ezqt-watch-assets) | Rebuild the project assets when they change               |
 
 <a id="ezqt-init"></a>
 
@@ -99,6 +101,41 @@ ezqt-app info
 
 No options.
 
+<a id="ezqt-build-assets"></a>
+
+## 🔧 `ezqt-app build-assets`
+
+Compile the files in `bin/fonts`, `bin/icons`, `bin/images` and `bin/themes`
+into `bin/resources.qrc`, `bin/resources_rc.py`, `bin/app_icons.py` and
+`bin/app_images.py`. Nothing is rebuilt when these files are already up to
+date. Requires `pyside6-rcc` on `PATH`.
+
+```bash
+ezqt-app build-assets [OPTIONS]
+```
+
+| Option       | Short | Description                               |
+| :----------- | :---- | :---------------------------------------- |
+| `--bin-path` | `-b`  | Assets directory (default: `./bin`)       |
+| `--force`    | `-f`  | Rebuild even if the assets are up to date |
+
+<a id="ezqt-watch-assets"></a>
+
+## 🔧 `ezqt-app watch-assets`
+
+Build the assets, then rebuild them each time a file is added, removed or
+modified in `bin/fonts`, `bin/icons`, `bin/images` or `bin/themes`. Stop it
+with `Ctrl+C`. Restart the application to pick up a new build.
+
+```bash
+ezqt-app watch-assets [OPTIONS]
+```
+
+| Option       | Short | Description                                        |
+| :----------- | :---- | :------------------------------------------------- |
+| `--bin-path` | `-b`  | Assets directory (default: `./bin`)                |
+| `--interval` | `-i`  | Seconds between two change checks (default: `0.5`) |
+
 ## 🧪 Examples
 
 ```bash
@@ -116,6 +153,10 @@ ezqt-app docs
 
 # Convert translation files
 ezqt-app convert
+
+# Compile the assets once, or keep them compiled while you work
+ezqt-app build-assets
+ezqt-app watch-assets
 
 # Check the project status
 ezqt-app info

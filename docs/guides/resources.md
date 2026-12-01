@@ -19,20 +19,31 @@ close_icon = Icons.icon_close
 app_logo = Images.logo_placeholder
 ```
 
-## ⚙️ What `init()` generates
+## ⚙️ Building the assets
 
-When you call `init()`, the bootstrap sequence compiles Qt resources and writes
-three Python modules into `bin/` (or your custom `bin_path`):
+`ezqt-app build-assets` compiles the files in `bin/fonts`, `bin/icons`,
+`bin/images` and `bin/themes` and writes these files into `bin/` (or the
+directory given with `--bin-path`):
 
 | File                  | Purpose                                                                                        |
 | :-------------------- | :--------------------------------------------------------------------------------------------- |
+| `bin/resources.qrc`   | Qt resource list of the files above                                                            |
 | `bin/resources_rc.py` | Compiled Qt resource module — registers `:/icons/` and `:/images/` with the Qt resource system |
-| `bin/app_icons.py`    | Auto-generated class `AppIcons` — one attribute per icon                                       |
-| `bin/app_images.py`   | Auto-generated class `AppImages` — one attribute per image                                     |
+| `bin/app_icons.py`    | Auto-generated class `AppIcons` — one attribute per file in `bin/icons/`                       |
+| `bin/app_images.py`   | Auto-generated class `AppImages` — one attribute per file in `bin/images/`                     |
 
-These files are generated from the `.qrc` source bundled with the package and
-from any custom assets you add to `bin/themes/`. They are created or overwritten
-each time `init()` runs with the resource build step enabled (the default).
+While you work, `ezqt-app watch-assets` rebuilds them each time one of these
+files is added, removed or modified.
+
+Build the assets **before** launching the application: the application then
+starts without compiling anything, and `pyside6-rcc` is not needed at run time.
+`init()` remains a fallback: it builds the assets only when they are missing or
+out of date, and never rebuilds up-to-date assets.
+
+!!! note "Built-in icons"
+    The package icons (`Icons.cil_home`, …) are not copied into `bin/icons/`.
+    Use `Icons` and `Images` for them; `AppIcons` and `AppImages` only list
+    your own files.
 
 ## 🔗 Resource path format
 
@@ -50,58 +61,46 @@ All Qt resource paths use a single prefix segment:
 
 ## 🖼️ Using AppIcons and AppImages
 
-`AppIcons` and `AppImages` are module-level variables exported from
-`ezqt_app.shared.resources`. They are `None` at import time and populated
-by `init()` via `load_runtime_rc()`.
+`AppIcons` and `AppImages` are exported from `ezqt_app.shared.resources`.
+They stand in for the classes generated in `bin/app_icons.py` and
+`bin/app_images.py`: these files are loaded on the first attribute access,
+from the bin directory set by `init()`. Nothing from `bin/` runs at import
+time, so you can import the accessors at the top of any module, even before
+`init()` runs and on the very first run.
 
-### Correct import pattern
-
-Always call `init()` before accessing these symbols:
+With `bin/icons/my-icon.png` and `bin/images/my-logo.png`:
 
 ```python
 from ezqt_app import init
 from ezqt_app.shared.resources import AppIcons, AppImages
 
-init()  # populates AppIcons and AppImages
+init()
 
-icon_path = AppIcons.cil_home          # ":/icons/cil-home.png"
-logo_path = AppImages.logo_placeholder # ":/images/logo-placeholder.jpg"
+icon_path = AppIcons.my_icon   # ":/icons/my-icon.png"
+logo_path = AppImages.my_logo  # ":/images/my-logo.png"
 ```
 
-### When the import happens before `init()`
+Reading an attribute before `init()` (for example in a module-level constant)
+works when the assets were already built. Otherwise it raises an
+`AttributeError` that points to `ezqt-app build-assets`.
 
-If you import `AppIcons` at the top of a module that is loaded before `init()`
-runs, you capture the initial `None` value:
+### Attribute names
 
-```python
-# top_level_module.py — loaded before init() is called
-from ezqt_app.shared.resources import AppIcons  # AppIcons is None here
+Each file becomes one attribute, named after its path relative to
+`bin/icons/` or `bin/images/`, without the extension:
 
-init()  # too late — AppIcons in this module is still None
-print(AppIcons.cil_home)  # AttributeError: 'NoneType' object has no attribute 'cil_home'
-```
+| File                      | Attribute          |
+| :------------------------ | :----------------- |
+| `my-icon.png`             | `my_icon`          |
+| `status/ok.png`           | `status_ok`        |
+| `4k.png`                  | `_4k`              |
+| `class.png`               | `class_`           |
+| `icon.png` and `icon.svg` | `icon`, `icon_svg` |
 
-Use one of these safe patterns instead:
-
-=== "Module-level attribute access (safest)"
-
-    ```python
-    from ezqt_app.shared import resources
-
-    init()
-    icon_path = resources.AppIcons.cil_home  # resolved at access time, always live
-    ```
-
-=== "Import after `init()`"
-
-    ```python
-    from ezqt_app import init
-
-    init()
-
-    from ezqt_app.shared.resources import AppIcons  # safe — init() already ran
-    icon_path = AppIcons.cil_home
-    ```
+Characters not allowed in a Python name become `_`. A name that starts with a
+digit gets a leading `_`, and a Python keyword gets a trailing `_`. When two
+files give the same name, the extension is added to the second one, then a
+number.
 
 ## 📁 What is no longer in the QRC
 
@@ -148,7 +147,7 @@ with `project_root`.
 
 ## ⚠️ ResourceCompilationError
 
-If `pyside6-rcc` is not available on `PATH` when `init()` runs,
+If `pyside6-rcc` is not available on `PATH` when the assets are built,
 a `ResourceCompilationError` is raised immediately instead of silently
 producing an empty or broken resource module:
 
@@ -163,18 +162,17 @@ Getting Started for the fix.
 
 ## 🔍 How `load_runtime_rc()` works
 
-The bootstrap sequence calls `load_runtime_rc()` after QRC compilation. This
-function:
+The bootstrap sequence calls `load_runtime_rc()` after its asset build step.
+This function:
 
-1. Reloads `bin/resources_rc.py` into `sys.modules`, registering all Qt
-   resources with the Qt resource system.
-2. Loads `bin/app_icons.py` and assigns its `AppIcons` class to
-   `ezqt_app.shared.resources.AppIcons`.
-3. Loads `bin/app_images.py` and assigns its `AppImages` class to
-   `ezqt_app.shared.resources.AppImages`.
+1. Loads `bin/resources_rc.py`, registering all Qt resources with the Qt
+   resource system.
+2. Points `AppIcons` at the class generated in `bin/app_icons.py`.
+3. Points `AppImages` at the class generated in `bin/app_images.py`.
 
-You do not need to call `load_runtime_rc()` manually — it is invoked
-automatically as part of `init()`.
+Each file is compiled again on every call, so a rebuilt file is never served
+from a stale cache. You do not need to call `load_runtime_rc()` manually: it
+is invoked by `init()`, and on the first attribute access of an accessor.
 
 ## ➡️ See also
 

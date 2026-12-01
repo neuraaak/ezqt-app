@@ -13,8 +13,10 @@ from __future__ import annotations
 # Standard library imports
 import importlib
 import os
+import shutil
 import subprocess
 import sys
+from pathlib import Path
 from typing import Any
 
 # Third-party imports
@@ -24,8 +26,9 @@ from typer.testing import CliRunner
 # Local imports
 from ezqt_app import __version__
 from ezqt_app.cli import main as cli_main
-from ezqt_app.cli.commands import _docs
+from ezqt_app.cli.commands import _assets, _docs
 from ezqt_app.cli.main import cli
+from ezqt_app.domain.errors import ResourceCompilationError
 from ezqt_app.services.application.file_service import INTERACTIVE_PROMPTS
 
 # ///////////////////////////////////////////////////////////////
@@ -44,6 +47,8 @@ from ezqt_app.services.application.file_service import INTERACTIVE_PROMPTS
         ["create", "--help"],
         ["docs", "--help"],
         ["info", "--help"],
+        ["build-assets", "--help"],
+        ["watch-assets", "--help"],
     ],
 )
 def test_help(args: list[str]) -> None:
@@ -195,3 +200,104 @@ def test_redirected_output_supports_windows_encoding() -> None:
     )
     assert result.returncode == 0, result.stderr
     assert b"Usage" in result.stdout
+
+
+@pytest.mark.parametrize(
+    ("args", "rebuilt", "force", "message"),
+    [
+        (["build-assets"], True, False, "Assets built"),
+        (["build-assets"], False, False, "up to date"),
+        (["build-assets", "--force"], True, True, "Assets built"),
+    ],
+)
+def test_build_assets(
+    args: list[str],
+    rebuilt: bool,
+    force: bool,
+    message: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[dict[str, Any]] = []
+
+    def build(**kwargs: Any) -> bool:
+        calls.append(kwargs)
+        return rebuilt
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(_assets.AssetsService, "build_assets", build)
+    result = CliRunner().invoke(cli, args)
+    assert result.exit_code == 0, result.output
+    assert message in result.output
+    assert calls == [
+        {
+            "base_path": tmp_path.resolve(),
+            "bin_path": tmp_path.resolve() / "bin",
+            "force": force,
+        }
+    ]
+
+
+def test_build_assets_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail(**_kwargs: Any) -> bool:
+        raise ResourceCompilationError(
+            code="resources.qrc_compilation_failed",
+            message="QRC compilation failed",
+            context={"stderr": "bad file"},
+        )
+
+    monkeypatch.setattr(_assets.AssetsService, "build_assets", fail)
+    result = CliRunner().invoke(cli, ["build-assets"])
+    assert result.exit_code == 1
+    assert "QRC compilation failed" in result.output
+    assert "bad file" in result.output
+
+
+@pytest.mark.skipif(shutil.which("pyside6-rcc") is None, reason="needs pyside6-rcc")
+def test_build_assets_compiles_project(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    icons = tmp_path / "bin" / "icons"
+    icons.mkdir(parents=True)
+    source = Path(_assets.__file__).parents[2] / "resources" / "icons" / "cil-home.png"
+    shutil.copy(source, icons / "my-icon.png")
+    monkeypatch.chdir(tmp_path)
+
+    result = CliRunner().invoke(cli, ["build-assets"])
+    assert result.exit_code == 0, result.output
+    assert (tmp_path / "bin" / "resources_rc.py").exists()
+    assert "my_icon" in (tmp_path / "bin" / "app_icons.py").read_text(encoding="utf-8")
+
+    result = CliRunner().invoke(cli, ["build-assets"])
+    assert "up to date" in result.output
+
+
+def test_watch_assets_rebuilds_on_change(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    icons = tmp_path / "bin" / "icons"
+    icons.mkdir(parents=True)
+    builds: list[bool] = []
+    ticks = 0
+
+    def build(**kwargs: Any) -> bool:
+        builds.append(kwargs["force"])
+        return True
+
+    def sleep(_seconds: float) -> None:
+        nonlocal ticks
+        ticks += 1
+        if ticks == 2:
+            (icons / "new.png").write_bytes(b"x")
+        if ticks == 5:
+            raise KeyboardInterrupt
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(_assets.AssetsService, "build_assets", build)
+    monkeypatch.setattr(_assets.time, "sleep", sleep)
+    result = CliRunner().invoke(cli, ["watch-assets"])
+    assert result.exit_code == 0, result.output
+    # Initial build, then one forced rebuild for the new icon.
+    assert builds == [False, True]
+    assert "Change detected" in result.output
+    assert "Stopped watching" in result.output

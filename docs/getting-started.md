@@ -64,6 +64,11 @@ ezqt-app init
 The bootstrap step creates a `bin/` directory containing compiled Qt resources,
 a default theme, and configuration files. You should see a summary of generated files.
 
+When you add your own files to `bin/icons/`, `bin/images/`, `bin/fonts/` or
+`bin/themes/`, rebuild the assets with `ezqt-app build-assets`, or keep
+`ezqt-app watch-assets` running while you work. See the
+[Qt resources pipeline](guides/resources.md).
+
 !!! warning "Strict config validation"
     Runtime and save-time configuration parsing now uses strict schema validation.
     Unknown keys in validated sections can trigger validation errors instead of being

@@ -10,11 +10,10 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
-import importlib.util
 import sys
 from pathlib import Path
 from types import ModuleType
-from typing import Any  # noqa: F401  # pyright: ignore[reportUnusedImport]
+from typing import Any
 
 # Third-party imports
 from ezplog.lib_mode import get_logger
@@ -30,35 +29,81 @@ from .images import Images as _PackageImages
 Icons = _PackageIcons
 Images = _PackageImages
 
-# Typed accessors for user-compiled resources — populated by load_runtime_rc().
-# Typed as Any: attributes are generated dynamically from bin/app_icons.py.
-#
-# WARNING — import pattern:
-#   Always access via the module, not via a direct import, to ensure the
-#   reference stays live after load_runtime_rc() reassigns the variable:
-#
-#     ✅  from ezqt_app.shared import resources; resources.AppIcons.my_icon
-#     ✅  from ezqt_app.shared.resources import AppIcons  (only after init())
-#     ❌  from ezqt_app.shared.resources import AppIcons  (at module top-level,
-#          before init() — captures None and never updates)
-AppIcons: Any = None
-AppImages: Any = None
-
 _LOGGER = get_logger(__name__)
 
 
+# ///////////////////////////////////////////////////////////////
+# CLASSES
+# ///////////////////////////////////////////////////////////////
+class _RuntimeAccessor:
+    """Stand-in for a class generated in ``bin/`` (``AppIcons``, ``AppImages``).
+
+    The generated module is loaded on the first attribute access, from the bin
+    directory active at that moment, so the accessor can be imported at the top
+    of any module, before ``init()`` runs.  Nothing from ``bin/`` is executed at
+    import time.
+    """
+
+    __slots__ = ("_class_name", "_file_name", "_target")
+
+    def __init__(self, class_name: str, file_name: str) -> None:
+        self._class_name = class_name
+        self._file_name = file_name
+        self._target: type | None = None
+
+    def _resolve(self) -> type:
+        if self._target is None and not _runtime_loaded:
+            load_runtime_rc()
+        if self._target is None:
+            raise AttributeError(
+                f"{self._class_name} is not available: "
+                f"{get_bin_path() / self._file_name} was not found. "
+                "Run `ezqt-app build-assets` or call init() first."
+            )
+        return self._target
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("__") and name.endswith("__"):
+            raise AttributeError(name)
+        return getattr(self._resolve(), name)
+
+    def __dir__(self) -> list[str]:
+        try:
+            return [n for n in dir(self._resolve()) if not n.startswith("__")]
+        except AttributeError:
+            return []
+
+    def __repr__(self) -> str:
+        state = "loaded" if self._target is not None else "not loaded"
+        return f"<{self._class_name} accessor ({state})>"
+
+
+# Typed accessors for user-compiled resources, generated in bin/ by
+# ``ezqt-app build-assets`` (or init()).  Typed as Any: their attributes are
+# the generated ones.  Safe to import anywhere; attributes resolve on access.
+AppIcons: Any = _RuntimeAccessor("AppIcons", "app_icons.py")
+AppImages: Any = _RuntimeAccessor("AppImages", "app_images.py")
+
+_runtime_loaded = False
+
+
+# ///////////////////////////////////////////////////////////////
+# FUNCTIONS
+# ///////////////////////////////////////////////////////////////
 def _load_module_from_file(module_name: str, file_path: Path) -> ModuleType | None:
-    """Import a Python module directly from file when it exists."""
+    """Import a Python module directly from file when it exists.
+
+    The source is compiled on every call, without bytecode cache, so a file
+    rebuilt within the same second as the previous load is never served stale.
+    """
     if not file_path.exists() or not file_path.is_file():
         return None
 
-    spec = importlib.util.spec_from_file_location(module_name, file_path)
-    if spec is None or spec.loader is None:
-        return None
-
-    module = importlib.util.module_from_spec(spec)
+    module = ModuleType(module_name)
+    module.__file__ = str(file_path)
     try:
-        spec.loader.exec_module(module)
+        code = compile(file_path.read_bytes(), str(file_path), "exec")
+        exec(code, module.__dict__)  # noqa: S102  # nosec B102
     except Exception as e:
         _LOGGER.warning(
             "Failed to load runtime module %s from %s: %s", module_name, file_path, e
@@ -69,67 +114,30 @@ def _load_module_from_file(module_name: str, file_path: Path) -> ModuleType | No
     return module
 
 
-# Best-effort loads at import time: succeed when the files already exist from
-# a previous init() run, silently skipped otherwise.
-_load_module_from_file(
-    "ezqt_app._runtime_resources_rc", get_bin_path() / "resources_rc.py"
-)
-_icons_mod = _load_module_from_file(
-    "ezqt_app._runtime_app_icons", get_bin_path() / "app_icons.py"
-)
-if _icons_mod is not None:
-    AppIcons = getattr(_icons_mod, "AppIcons", None)
-
-_images_mod = _load_module_from_file(
-    "ezqt_app._runtime_app_images", get_bin_path() / "app_images.py"
-)
-if _images_mod is not None:
-    AppImages = getattr(_images_mod, "AppImages", None)
-
-
 def load_runtime_rc() -> None:
-    """Load (or reload) the project ``resources_rc.py`` generated by init().
+    """Load (or reload) the compiled resources from the active bin directory.
 
-    Also loads ``bin/app_icons.py`` and ``bin/app_images.py`` into
-    :data:`AppIcons` and :data:`AppImages` when present.
-
-    Called by the bootstrap sequence after QRC compilation so that user assets
-    are registered even when init() runs for the first time (i.e. when the
-    files did not exist at import time).
-
-    Note:
-        This function reassigns the module-level :data:`AppIcons` and
-        :data:`AppImages` variables.  Code that imported these symbols
-        *before* ``init()`` was called holds a stale ``None`` reference.
-        Access them via the module after ``init()`` to get the live value::
-
-            # Correct — resolved at access time
-            from ezqt_app.shared import resources
-            icon_path = resources.AppIcons.my_icon
-
-            # Also correct when called after init()
-            from ezqt_app.shared.resources import AppIcons
-            icon_path = AppIcons.my_icon
+    Registers ``resources_rc.py`` with the Qt resource system and points
+    :data:`AppIcons` and :data:`AppImages` at the classes of ``app_icons.py``
+    and ``app_images.py``.  Called by ``init()`` after its asset build step,
+    and on the first attribute access of an accessor otherwise.
     """
-    global AppIcons, AppImages  # noqa: PLW0603
+    global _runtime_loaded  # noqa: PLW0603
+    _runtime_loaded = True
+    bin_path = get_bin_path()
 
-    module_name = "ezqt_app._runtime_resources_rc"
-    sys.modules.pop(module_name, None)
-    _load_module_from_file(module_name, get_bin_path() / "resources_rc.py")
-
-    sys.modules.pop("ezqt_app._runtime_app_icons", None)
-    icons_mod = _load_module_from_file(
-        "ezqt_app._runtime_app_icons", get_bin_path() / "app_icons.py"
+    sys.modules.pop("ezqt_app._runtime_resources_rc", None)
+    _load_module_from_file(
+        "ezqt_app._runtime_resources_rc", bin_path / "resources_rc.py"
     )
-    if icons_mod is not None:
-        AppIcons = getattr(icons_mod, "AppIcons", None)
 
-    sys.modules.pop("ezqt_app._runtime_app_images", None)
-    images_mod = _load_module_from_file(
-        "ezqt_app._runtime_app_images", get_bin_path() / "app_images.py"
-    )
-    if images_mod is not None:
-        AppImages = getattr(images_mod, "AppImages", None)
+    for accessor in (AppIcons, AppImages):
+        module_name = f"ezqt_app._runtime_{accessor._file_name.removesuffix('.py')}"
+        sys.modules.pop(module_name, None)
+        module = _load_module_from_file(module_name, bin_path / accessor._file_name)
+        accessor._target = (
+            getattr(module, accessor._class_name, None) if module is not None else None
+        )
 
 
 # ///////////////////////////////////////////////////////////////
