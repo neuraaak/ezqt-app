@@ -4,7 +4,7 @@
 # ///////////////////////////////////////////////////////////////
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 # ///////////////////////////////////////////////////////////////
@@ -14,20 +14,19 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ezqt-app"
-version = "5.6.2"
+version = "6.0.0"
 description = "Lightweight framework based on PySide6 to quickly build modern desktop applications, with integrated resource, theme, and reusable component management."
 readme = "README.md"
-requires-python = ">=3.11"
-license = { text = "MIT" }
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Neuraaak" }]
 maintainers = [{ name = "Neuraaak" }]
 keywords = ["qt", "pyside6", "application", "framework"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.14",
     "Operating System :: OS Independent",
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -44,49 +43,25 @@ classifiers = [
 dependencies = [
     "PySide6>=6.7.3,<7.0.0",
     "requests>=2.32.4",
-    "click>=8.2.1",
+    "typer>=0.29.3", # Typed commands and Rich help
+    "rich>=13.0.0",
+    "InquirerPy>=0.3.4",
     "PyYAML>=6.0",
     "ruamel.yaml>=0.18.6",
     "colorama>=0.4.6",
-    "ezqt-widgets>=2.0.0",
-    "ezplog>=2.0.0",
+    "ezqt-widgets>=2.8.0,<3.0.0",
+    "ezplog>=2.4.0,<3.0.0",
     "langdetect>=1.0.0",
     "defusedxml>=0.7.1",
     "pydantic>=2.8.0",
 ]
 
 # ///////////////////////////////////////////////////////////////
-# 🛠️ OPTIONAL DEPENDENCIES
+# 🛠️ DEVELOPMENT DEPENDENCY GROUPS
 # Development tools, testing, and build dependencies
 # ///////////////////////////////////////////////////////////////
 
-[project.optional-dependencies]
-dev = [
-    # Development tools
-    "ruff>=0.1.0",
-    "ty>=0.0.13",
-    "pyright>=1.1.0",
-    "pre-commit>=3.0.0",
-    "import-linter>=2.0.0",
-    "grimp>=2.3.0",
-    #mypy-types
-    "typing_extensions>=4.0.0",
-    "types-requests",
-    "types-PyYAML",
-
-    # Security
-    "bandit>=1.7.0",
-
-    # Tests
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "pytest-mock>=3.10.0",
-    "pytest-xdist>=3.0.0",
-
-    # Build and distribution
-    "build>=1.0.0",
-    "twine>=7.0.0",
-]
+[dependency-groups]
 test = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
@@ -103,6 +78,37 @@ docs = [
     "mike>=2.0.0",
     "pymdown-extensions>=10.7",
     "git-cliff>=2.7.0",
+    "grimp>=2.3.0",
+
+    # Task runner: 04-docs runs `poe docs-coverage|imports|graph|assets` and
+    # syncs only `docs` + `test`, so poethepoet must be reachable from this group.
+    "poethepoet>=0.32",
+]
+dev = [
+    # Tests (single source of truth, no duplication)
+    { include-group = "test" },
+
+    # Documentation (single source of truth, no duplication)
+    { include-group = "docs" },
+
+    # Development tools
+    "types-requests",
+    "types-PyYAML",
+    "ruff>=0.1.0",
+    "ty>=0.0.13",
+    "pyright>=1.1.0",
+    "pre-commit>=3.0.0",
+
+    # Task runner
+    "poethepoet>=0.32",
+
+    # Security
+    "bandit>=1.7.0",
+    "pip-audit>=2.7.0",
+
+    # Build
+    "build>=1.0.0",
+    "twine>=7.0.0",
 ]
 
 # ///////////////////////////////////////////////////////////////
@@ -123,7 +129,58 @@ PyPI = "https://pypi.org/project/ezqt-app/"
 # ///////////////////////////////////////////////////////////////
 
 [project.scripts]
-ezqt-app = "ezqt_app.cli.main:cli"
+ezqt-app = "ezqt_app.cli.main:main"
+
+# ///////////////////////////////////////////////////////////////
+# ⚡ POE TASKS
+# Developer commands: run with `uv run poe <task>`
+# ///////////////////////////////////////////////////////////////
+
+# uv run selects the environment; tasks must retain that Python version.
+[tool.poe]
+executor = { type = "simple" }
+
+[tool.poe.tasks]
+lint = "ruff check src tests"
+lint-fix = "ruff check --fix src tests"
+format = "ruff format src tests"
+format-check = "ruff format --check src tests"
+security = { help = "Run Bandit and audit locked dependencies", sequence = [
+    "bandit -c pyproject.toml -r src",
+    "pip-audit",
+], default_item_type = "cmd" }
+
+test = "pytest"
+test-ci = "pytest --cov-fail-under=70"
+test-unit = "pytest tests/unit"
+test-fast = "pytest -n auto -m 'not slow'"
+docs = "mkdocs serve"
+docs-build = { sequence = [
+    { ref = "graph" },
+    { ref = "assets" },
+    { cmd = "mkdocs build --strict" },
+] }
+docs-coverage = "pytest --cov=src/ezqt_app --cov-report=html --cov-report=xml -q"
+graph = "python .scripts/dev/generate_architecture_graph.py"
+assets = "python .scripts/dev/generate_assets_catalog.py"
+version = "python .scripts/dev/update_version.py"
+read-version = '''python -c "import tomllib, pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version'])"'''
+build = "uv build"
+
+[tool.poe.tasks.imports]
+help = "Check import-linter layer contracts"
+cmd = "lint-imports"
+env = { PYTHONPATH = "src" }
+
+[tool.poe.tasks.typecheck]
+help = "Run pyright then ty"
+sequence = ["pyright", "ty check"]
+default_item_type = "cmd"
+
+[tool.poe.tasks.check]
+help = "Full local quality gate (mirrors CI)"
+sequence = ["format-check", "lint", "typecheck", "imports", "test"]
+default_item_type = "ref"
 
 # ///////////////////////////////////////////////////////////////
 # 📦 HATCHLING CONFIGURATION
@@ -135,7 +192,21 @@ packages = ["src/ezqt_app"]
 
 [tool.hatch.build.targets.sdist]
 exclude = [
+    # Local agent state
+    ".remember",
+    ".claude",
+    ".agents",
+    ".codex",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".clinerules",
     # Dev tooling & scripts
+    ".github",
+    ".vscode",
+    ".cspell.json",
+    ".markdownlint.yaml",
+    ".python-version",
     ".scripts",
     ".hooks",
     ".pre-commit-config.yaml",
@@ -181,7 +252,7 @@ exclude = [
 
 # Ruff: All-in-one linter with comprehensive rule sets
 [tool.ruff]
-target-version = "py311"
+target-version = "py313"
 line-length = 88
 
 [tool.ruff.lint]
@@ -229,7 +300,7 @@ line-ending = "auto"
 
 # Ty: Type checking with minimal configuration
 [tool.ty.environment]
-python-version = "3.11"
+python-version = "3.13"
 root = ["src", "src/ezqt_app"]
 
 [tool.ty.src]
@@ -256,7 +327,7 @@ no-matching-overload = "ignore"
 
 # Pyright: Comprehensive type checking with detailed reporting
 [tool.pyright]
-pythonVersion = "3.11"
+pythonVersion = "3.13"
 typeCheckingMode = "basic"
 include = ["src/ezqt_app"]
 extraPaths = ["src"]
@@ -303,9 +374,7 @@ reportInconsistentConstructor = true
 
 [tool.importlinter]
 root_packages = ["ezqt_app"]
-# Note: import-linter 2.x ne supporte pas source_paths (feature pending PR #323).
-# Le package doit être installé en mode editable (pip install -e .)
-# ou lancer avec PYTHONPATH=src lint-imports
+# import-linter needs an editable install or PYTHONPATH=src; poe imports sets it.
 
 [[tool.importlinter.contracts]]
 name = "layer dependency flow"
@@ -334,7 +403,6 @@ addopts = [
     "--cov-report=term-missing",
     "--cov-report=html",
     "--cov-report=xml",
-    "--cov-fail-under=70",
     "--tb=short",
     "--color=yes",
     "--durations=10",
@@ -385,8 +453,6 @@ omit = [
     "docs/*",
     "examples/*",
     "_temp/*",
-    # CLI entry points: tested via e2e/smoke tests, not unit tests
-    "src/ezqt_app/cli/*",
     # Fichier auto-généré par Qt Resource Compiler (données binaires, pas de logique utilisateur)
     "*/shared/resources/base_resources.py",
 ]
@@ -408,7 +474,6 @@ exclude_lines = [
 ]
 show_missing = true
 precision = 2
-fail_under = 70
 
 [tool.coverage.html]
 directory = "htmlcov"

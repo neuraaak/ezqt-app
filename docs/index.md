@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/ezqt-app?style=flat&logo=python&logoColor=white)](https://pypi.org/project/ezqt-app/)
 [![PyPI status](https://img.shields.io/pypi/status/ezqt-app?style=flat&logo=pypi&logoColor=white)](https://pypi.org/project/ezqt-app/)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat&logo=github&logoColor=white)](https://github.com/neuraaak/ezqt-app/blob/main/LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/ezqt-app/publish-pypi.yml?style=flat&label=publish&logo=githubactions&logoColor=white)](https://github.com/neuraaak/ezqt-app/actions/workflows/publish-pypi.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/ezqt-app/01-ci.yml?style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/neuraaak/ezqt-app/actions/workflows/01-ci.yml)
 [![Docs](https://img.shields.io/badge/docs-Github%20Pages-blue?style=flat&logo=materialformkdocs&logoColor=white)](https://neuraaak.github.io/ezqt-app/)
 [![uv](https://img.shields.io/badge/package%20manager-uv-DE5FE9?style=flat&logo=uv&logoColor=white)](https://github.com/astral-sh/uv)
 [![linter](https://img.shields.io/badge/linter-ruff-orange?style=flat&logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
@@ -98,20 +98,20 @@ For detailed documentation, see [API Reference](https://neuraaak.github.io/ezqt-
 | Metric      | Value                         |
 | :---------- | :---------------------------- |
 | Test types  | Unit, Integration, Robustness |
-| Runner      | `tests/run_tests.py`          |
+| Runner      | `uv run poe test`             |
 | Output mode | Real-time streamed output     |
 
 ```bash
-python tests/run_tests.py --type unit
-python tests/run_tests.py --type integration
-python tests/run_tests.py --type robustness
+uv run poe test
+uv run poe test-unit
+uv run poe test-ci
 ```
 
 See the [Testing Guide](https://neuraaak.github.io/ezqt-app/guides/testing/) for complete details.
 
 ## 📋 Requirements
 
-- **Python** >= 3.11
+- **Python** >= 3.13
 - **PySide6** >= 6.7.3
 - **PyYAML / ruamel.yaml** — configuration management
 

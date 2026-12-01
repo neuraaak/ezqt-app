@@ -1,209 +1,52 @@
-# Development guide
+# How to set up a development environment
 
-Complete guide for setting up the development environment and contributing to **ezqt_app**.
-
-## 🔧 Prerequisites
-
-- **Python** 3.11 or higher
-- **PySide6** 6.x
-- **Git** for version control
-
-## 📝 Setup
-
-Install the package in editable mode with all development dependencies:
-
-=== "uv"
-
-    ```bash
-    git clone https://github.com/neuraaak/ezqt-app.git
-    cd ezqt_app
-    uv sync
-    ```
-
-=== "pip"
-
-    ```bash
-    git clone https://github.com/neuraaak/ezqt-app.git
-    cd ezqt_app
-    pip install -e ".[dev]"
-    ```
-
-Install pre-commit hooks:
-
-=== "uv"
-
-    ```bash
-    uv add pre-commit
-    pre-commit install
-    ```
-
-=== "pip"
-
-    ```bash
-    pip install pre-commit
-    pre-commit install
-    ```
-
-## ⚙️ Development tools
-
-### Formatting and linting
-
-=== "Ruff"
-
-    ```bash
-    ruff format src tests
-    ruff check src tests
-    ```
-
-=== "Type checking"
-
-    ```bash
-    # pyright is configured in pyproject.toml
-    pyright src
-
-    # ty (Astral type checker)
-    ty check src
-    ```
-
-### Running tests
-
-=== "By scope"
-
-    ```bash
-    python tests/run_tests.py --type unit
-    python tests/run_tests.py --type integration
-    python tests/run_tests.py --type robustness
-    python tests/run_tests.py --type all
-    ```
-
-=== "With coverage"
-
-    ```bash
-    python tests/run_tests.py --coverage
-    ```
-
-=== "pytest directly"
-
-    ```bash
-    pytest tests/unit/ -v
-    pytest tests/integration/ -v
-    ```
-
-## 📋 Code standards
-
-- Formatting and linting: Ruff
-- Type hints required on all public API symbols
-- Google-style docstrings for all public functions and classes
-- Section markers used consistently across project modules:
-
-```python
-# ///////////////////////////////////////////////////////////////
-# SECTION NAME
-# ///////////////////////////////////////////////////////////////
-```
-
-## 🔁 Pre-commit hooks
-
-Pre-commit runs automatically on `git commit` and checks:
-
-- Formatting and linting (Ruff)
-- Import organization
-- File hygiene (trailing whitespace, end-of-file newline, etc.)
-
-To run manually against all files:
+Use Python 3.14 for development and retain compatibility with Python 3.13.
+Install uv and Git, then run:
 
 ```bash
-pre-commit run --all-files
+git clone https://github.com/neuraaak/ezqt-app.git
+cd ezqt-app
+uv sync --frozen --group dev
+uv run pre-commit install
+uv run poe check
 ```
 
-## 🏗️ Architecture notes
+Dependencies and Poe tasks live in `pyproject.toml`. Development groups include
+the test and documentation groups; they are not published as package extras.
 
-The codebase follows a hexagonal migration approach:
+## Daily commands
 
-| Layer    | Path        | Role                                    |
-| :------- | :---------- | :-------------------------------------- |
-| Domain   | `domain/`   | Contracts (protocols) and domain models |
-| Services | `services/` | Adapters and orchestration              |
-| Widgets  | `widgets/`  | Presentation layer                      |
-| Kernel   | `kernel/`   | Legacy/infra layer (being reduced)      |
+| Command               | Purpose                                                            |
+| --------------------- | ------------------------------------------------------------------ |
+| `uv run poe check`    | Format check, lint, both type checkers, import contracts and tests |
+| `uv run poe format`   | Format source and tests                                            |
+| `uv run poe lint-fix` | Apply lint fixes                                                   |
+| `uv run poe security` | Bandit and dependency vulnerability audit                          |
+| `uv run poe test-ci`  | Full tests with a 70% coverage gate                                |
+| `uv run poe version`  | Synchronize `_version.py` from `pyproject.toml`                    |
+| `uv run poe build`    | Build wheel and source distribution                                |
 
-Bootstrap entry points:
+Comments, Google-style docstrings, CLI help and documentation are written in
+English. Python modules retain the section markers and import grouping used
+throughout the source tree.
 
-- Python API: `ezqt_app.main.init(...)`
-- CLI: `ezqt init`
-
-See `src/ezqt_app/services/bootstrap/` for the initialization sequence.
-
-## 📁 Project structure
-
-```text
-src/ezqt_app/
-├── domain/
-├── services/
-├── widgets/
-├── utils/
-└── cli/
-
-tests/
-docs/
-```
-
-## 🔁 Recommended workflow
-
-### Before starting
-
-=== "uv"
-
-    ```bash
-    uv sync
-    pre-commit install
-    ```
-
-=== "pip"
-
-    ```bash
-    pip install -e ".[dev]"
-    pre-commit install
-    ```
-
-### During development
+## Documentation
 
 ```bash
-ruff format src tests
-ruff check src tests
-pytest tests/unit/ -v
+uv run poe docs-coverage
+uv run poe docs-build
+uv run poe docs
 ```
 
-### Before pushing
+The coverage report is a documentation input. `docs-build` refreshes the
+architecture graph and the assets catalog, then builds the site in strict mode.
+Release history is generated from commits by the documentation workflow;
+reference pages describe the current API and commands.
 
-```bash
-python tests/run_tests.py --type all
-python tests/run_tests.py --coverage
-```
+## CI and release
 
-## 💻 Built-in CLI
+The numbered workflows run the same Poe tasks and test Python 3.13 and 3.14.
+Release tags are immutable. Configure the PyPI trusted publisher for
+`03-publish.yml` and the `pypi` environment before publishing.
 
-The project exposes a CLI via `ezqt`:
-
-```bash
-ezqt info
-ezqt init --verbose
-ezqt docs --serve
-```
-
-See [CLI Reference](../cli/index.md) for the full command reference.
-
-## Troubleshooting
-
-| Issue                 | Solution                                                 |
-| :-------------------- | :------------------------------------------------------- |
-| CLI command not found | Reinstall editable package: `pip install -e ".[dev]"`    |
-| Qt import errors      | Verify PySide6 environment: `python -c "import PySide6"` |
-| Missing config files  | Run `ezqt init` in project root                          |
-
-## ➡️ Related
-
-- [Testing guide](testing.md) — test suite scopes and fixtures
-- [API reference](../api/index.md) — complete service documentation
-- [CLI reference](../cli/index.md) — command-line interface
-- [QSS style guide](style-guide.md) — visual customization
+See [Testing](testing.md) and the [API reference](../api/index.md).

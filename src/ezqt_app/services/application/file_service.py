@@ -13,6 +13,7 @@ from __future__ import annotations
 # Standard library imports
 import shutil
 import subprocess  # nosec B404
+from contextvars import ContextVar
 from pathlib import Path
 
 # Local imports
@@ -28,6 +29,12 @@ from ...utils.runtime_paths import APP_PATH
 # Resolves correctly whether the package is installed (site-packages) or run
 # in-place from the src/ layout.
 _PKG_ROOT: Path = Path(__file__).parent.parent.parent
+
+# Set by the CLI while a command runs, so that the "ask" overwrite policy
+# prompts only in an interactive command-line session.
+INTERACTIVE_PROMPTS: ContextVar[bool] = ContextVar(
+    "ezqt_app_interactive_prompts", default=False
+)
 
 
 # ///////////////////////////////////////////////////////////////
@@ -103,10 +110,10 @@ class FileService:
 
         # Default "ask": prompt interactively, otherwise skip for safety.
         try:
-            import click
+            if INTERACTIVE_PROMPTS.get():
+                import typer
 
-            if click.get_current_context(silent=True) is not None:
-                return bool(click.confirm(f"Overwrite {target_path}?", default=False))
+                return bool(typer.confirm(f"Overwrite {target_path}?", default=False))
         except Exception as e:
             self.printer.verbose_msg(
                 f"Could not prompt for overwrite decision ({target_path}): {e}"

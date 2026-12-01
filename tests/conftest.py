@@ -14,6 +14,7 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
+import os
 import shutil
 import sys
 import uuid
@@ -23,6 +24,9 @@ from pathlib import Path
 import pytest
 from PySide6.QtCore import QTimer, Signal
 from PySide6.QtWidgets import QApplication
+
+# Keep local tests and CI independent of a graphical desktop.
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 
 @pytest.fixture(scope="session")

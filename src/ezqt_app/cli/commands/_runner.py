@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 # Third-party imports
-import click
+import typer
 
 # Local imports
 from ezqt_app.utils.diagnostics import warn_tech
@@ -92,12 +92,12 @@ class ProjectRunner:
             project_name = "my_ezqt_app"
 
         if self.verbose:
-            click.echo(f"Creating {template_type} template: {project_name}")
+            typer.echo(f"Creating {template_type} template: {project_name}")
 
         try:
             project_dir = self.project_root / project_name
             if project_dir.exists():
-                if not click.confirm(
+                if not typer.confirm(
                     f"Directory {project_name} already exists. Overwrite?"
                 ):
                     return False
@@ -116,11 +116,11 @@ class ProjectRunner:
                 if template_type == "advanced":
                     self._create_advanced_template(project_name)
 
-                click.echo(f"Project '{project_name}' created successfully!")
-                click.echo(f"Location: {project_dir.absolute()}")
-                click.echo("\nNext steps:")
-                click.echo(f"  cd {project_name}")
-                click.echo("  python main.py")
+                typer.echo(f"Project '{project_name}' created successfully!")
+                typer.echo(f"Location: {project_dir.absolute()}")
+                typer.echo("\nNext steps:")
+                typer.echo(f"  cd {project_name}")
+                typer.echo("  python main.py")
 
                 return True
 
@@ -134,13 +134,13 @@ class ProjectRunner:
                 error=e,
             )
             if self.verbose:
-                click.echo(f"Error creating template: {e}")
+                typer.echo(f"Error creating template: {e}")
             return False
 
     def _create_basic_template(self, project_name: str) -> None:
         """Create basic project template."""
         if self.verbose:
-            click.echo("Creating basic template...")
+            typer.echo("Creating basic template...")
 
         (Path.cwd() / "assets").mkdir(exist_ok=True)
         (Path.cwd() / "assets" / "icons").mkdir(exist_ok=True)
@@ -251,7 +251,7 @@ For more information, visit the [EzQt_App documentation](https://github.com/neur
     def _create_advanced_template(self, project_name: str) -> None:
         """Create advanced project template with additional features."""
         if self.verbose:
-            click.echo("Creating advanced template...")
+            typer.echo("Creating advanced template...")
 
         (Path.cwd() / "src").mkdir(exist_ok=True)
         (Path.cwd() / "src" / "widgets").mkdir(exist_ok=True)
@@ -436,13 +436,13 @@ def test_custom_widget_button_click():
             "advanced": "Advanced project with custom widgets and utilities",
         }
 
-        click.echo("Available project templates:")
-        click.echo("=" * 50)
+        typer.echo("Available project templates:")
+        typer.echo("=" * 50)
 
         for template, description in templates.items():
-            click.echo(f"  {template:<12} - {description}")
+            typer.echo(f"  {template:<12} - {description}")
 
-        click.echo("\nUsage: ezqt create --template <template> --name <project_name>")
+        typer.echo("\nUsage: ezqt create --template <template> --name <project_name>")
 
 
 # ///////////////////////////////////////////////////////////////

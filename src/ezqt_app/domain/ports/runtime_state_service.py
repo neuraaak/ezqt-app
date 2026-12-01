@@ -28,9 +28,11 @@ class RuntimeStateServiceProtocol(Protocol):
 
     def is_debug_mode(self) -> bool:
         """Return debug mode status."""
+        ...
 
     def is_verbose_mode(self) -> bool:
         """Return verbose mode status."""
+        ...
 
     def mark_app_initialized(self) -> None:
         """Mark application as initialized."""
@@ -40,18 +42,22 @@ class RuntimeStateServiceProtocol(Protocol):
 
     def is_app_initialized(self) -> bool:
         """Return app initialized status."""
+        ...
 
     def is_app_running(self) -> bool:
         """Return app running status."""
+        ...
 
     def get_global_state(self) -> bool:
         """Return legacy window global state."""
+        ...
 
     def set_global_state(self, state: bool) -> None:
         """Set legacy window global state."""
 
     def get_global_title_bar(self) -> bool:
         """Return legacy title bar status."""
+        ...
 
     def set_global_title_bar(self, enabled: bool) -> None:
         """Set legacy title bar status."""

@@ -4,7 +4,7 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/ezqt-app?style=flat&logo=python&logoColor=white)](https://pypi.org/project/ezqt-app/)
 [![PyPI status](https://img.shields.io/pypi/status/ezqt-app?style=flat&logo=pypi&logoColor=white)](https://pypi.org/project/ezqt-app/)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat&logo=github&logoColor=white)](https://github.com/neuraaak/ezqt-app/blob/main/LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/ezqt-app/publish-pypi.yml?style=flat&label=publish&logo=githubactions&logoColor=white)](https://github.com/neuraaak/ezqt-app/actions/workflows/publish-pypi.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/ezqt-app/01-ci.yml?style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/neuraaak/ezqt-app/actions/workflows/01-ci.yml)
 [![Docs](https://img.shields.io/badge/docs-Github%20Pages-blue?style=flat&logo=materialformkdocs&logoColor=white)](https://neuraaak.github.io/ezqt-app/)
 [![uv](https://img.shields.io/badge/package%20manager-uv-DE5FE9?style=flat&logo=uv&logoColor=white)](https://github.com/astral-sh/uv)
 [![linter](https://img.shields.io/badge/linter-ruff-orange?style=flat&logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
@@ -56,7 +56,7 @@ sys.exit(app.exec())
 - Hexagonal architecture: domain contracts, service adapters, and clean boundaries
 - Translation stack: .ts loading + .qm lifecycle, EzTranslator interceptor, non-blocking auto-translation
 - Built-in CLI: commands for project init/create, docs, info, and translation conversion
-- Typed codebase: Python 3.11+ with strict linting/typing toolchain
+- Typed codebase: Python 3.13+ with strict linting/typing toolchain
 
 ## 📚 Documentation
 
@@ -70,11 +70,12 @@ sys.exit(app.exec())
 ## 🖥️ CLI commands
 
 ```bash
-ezqt init [--force] [--verbose] [--no-main]
-ezqt create [--template basic|advanced] [--name my_app] [--verbose]
-ezqt convert
-ezqt docs [--serve] [--port 8000]
-ezqt info
+ezqt-app init [--force] [--verbose] [--no-main]
+ezqt-app create [--template basic|advanced] [--name my_app] [--verbose]
+ezqt-app convert
+ezqt-app docs
+ezqt-app info
+ezqt-app --version
 ```
 
 See the full [CLI reference](https://neuraaak.github.io/ezqt-app/cli/).
@@ -83,24 +84,26 @@ See the full [CLI reference](https://neuraaak.github.io/ezqt-app/cli/).
 
 ```bash
 # Install development dependencies
-pip install -e ".[dev]"
+uv sync --group dev
 
 # Run tests
-pytest tests/
+uv run poe test
 
-# By marker
-pytest tests/ -m unit
-pytest tests/ -m integration
+# Unit tests only
+uv run poe test-unit
 
-# Coverage report
-pytest tests/ --cov=src/ezqt_app --cov-report=html
+# With the coverage gate
+uv run poe test-ci
+
+# Full quality gate
+uv run poe check
 ```
 
 See the [testing guide](https://neuraaak.github.io/ezqt-app/guides/testing/).
 
 ## 📋 Requirements
 
-- Python >= 3.11
+- Python >= 3.13 (3.13 and 3.14 are tested)
 - PySide6 >= 6.7.3, < 7.0.0
 
 ## ⚖️ License

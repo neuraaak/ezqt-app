@@ -1,12 +1,13 @@
 # CLI reference
 
-`ezqt` is the command-line interface for **EzQt App**. It exposes project
-initialization, documentation serving, and utility commands.
+`ezqt-app` is the command-line interface for **EzQt App**. It exposes project
+initialization, template creation, translation conversion and utility commands.
+It is built with [Typer](https://typer.tiangolo.com/).
 
 ## 💻 Usage
 
 ```bash
-ezqt [OPTIONS] COMMAND [ARGS]...
+ezqt-app [OPTIONS] COMMAND [ARGS]...
 ```
 
 ## ⚙️ Global options
@@ -23,17 +24,17 @@ ezqt [OPTIONS] COMMAND [ARGS]...
 | [`init`](#ezqt-init)       | Initialize project assets and configuration               |
 | [`create`](#ezqt-create)   | Create a new project from a template                      |
 | [`convert`](#ezqt-convert) | Convert translation `.ts` files to Qt binary `.qm` format |
-| [`docs`](#ezqt-docs)       | Serve the documentation locally                           |
-| [`info`](#ezqt-info)       | Display package and runtime information                   |
+| [`docs`](#ezqt-docs)       | Open the online documentation                             |
+| [`info`](#ezqt-info)       | Show whether the current project is initialized           |
 
 <a id="ezqt-init"></a>
 
-## 🔧 `ezqt init`
+## 🔧 `ezqt-app init`
 
 Initialize project assets and configuration.
 
 ```bash
-ezqt init [OPTIONS]
+ezqt-app init [OPTIONS]
 ```
 
 | Option      | Short | Description                       |
@@ -44,12 +45,12 @@ ezqt init [OPTIONS]
 
 <a id="ezqt-create"></a>
 
-## 🔧 `ezqt create`
+## 🔧 `ezqt-app create`
 
 Create a new project from a template.
 
 ```bash
-ezqt create [OPTIONS]
+ezqt-app create [OPTIONS]
 ```
 
 | Option       | Short | Description    |
@@ -60,81 +61,72 @@ ezqt create [OPTIONS]
 
 <a id="ezqt-convert"></a>
 
-## 🔧 `ezqt convert`
+## 🔧 `ezqt-app convert`
 
 Convert translation `.ts` files to Qt binary `.qm` format.
 
 ```bash
-ezqt convert
+ezqt-app convert
 ```
 
 No options.
 
 <a id="ezqt-docs"></a>
 
-## 🔧 `ezqt docs`
+## 🔧 `ezqt-app docs`
 
-Serve the documentation locally.
-
-```bash
-ezqt docs [OPTIONS]
-```
-
-| Option    | Short | Description                   |
-| :-------- | :---- | :---------------------------- |
-| `--serve` | `-s`  | Start local dev server        |
-| `--port`  | `-p`  | Port number (default: `8000`) |
-
-<a id="ezqt-info"></a>
-
-## 🔧 `ezqt info`
-
-Display package and runtime information.
+Open the online documentation in the default browser. When no browser can be
+opened, the URL is printed instead.
 
 ```bash
-ezqt info
+ezqt-app docs
 ```
 
 No options.
 
-## ⚙️ Environment variables
+<a id="ezqt-info"></a>
 
-| Variable            | Description                                     |
-| :------------------ | :---------------------------------------------- |
-| `EZQT_VERBOSE`      | Enable verbose mode by default for all commands |
-| `EZQT_PROJECT_ROOT` | Override the project root directory detection   |
-| `EZQT_THEME_DIR`    | Custom path to the themes directory             |
-| `EZQT_NO_COLOR`     | Disable colored CLI output                      |
+## 🔧 `ezqt-app info`
+
+Show whether the current directory is an initialized EzQt_App project: overall
+status (`initialized`, `partial` or `not_initialized`) and the presence of
+`bin/`, `bin/resources.qrc`, `bin/config/app.config.yaml`, `main.py`, `assets/`
+and `tests/`.
+
+```bash
+ezqt-app info
+```
+
+No options.
 
 ## 🧪 Examples
 
 ```bash
 # Initialize a new project
-ezqt init --verbose
+ezqt-app init --verbose
 
 # Bootstrap with force overwrite
-ezqt init --force --no-main
+ezqt-app init --force --no-main
 
 # Create a project from the basic template
-ezqt create --template basic --name my_app
+ezqt-app create --template basic --name my_app
 
-# Serve documentation on a custom port
-ezqt docs --serve --port 8080
+# Open the online documentation
+ezqt-app docs
 
 # Convert translation files
-ezqt convert
+ezqt-app convert
 
-# Display runtime info
-ezqt info
+# Check the project status
+ezqt-app info
 ```
 
 ## Troubleshooting
 
 | Issue                      | Solution                                                           |
 | :------------------------- | :----------------------------------------------------------------- |
-| `ezqt` not found           | Reinstall package in active environment: `pip install -e ".[dev]"` |
+| `ezqt-app` not found       | Reinstall the package in the active environment: `uv sync`         |
 | Init fails in wrong folder | Run command from project root                                      |
-| Docs serve fails on port   | Use another `--port` value                                         |
 
 ??? note "CLI source"
     CLI implementation: `src/ezqt_app/cli/main.py`

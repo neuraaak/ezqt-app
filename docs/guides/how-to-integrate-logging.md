@@ -4,7 +4,7 @@ Configure one logging policy for applications using ezqt_app.
 
 ## 🔧 Prerequisites
 
-- Python 3.11+
+- Python 3.13+
 - ezqt-app and ezplog installed
 - A single application entrypoint where logging is configured once
 
