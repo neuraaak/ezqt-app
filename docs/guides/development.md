@@ -13,7 +13,6 @@ uv run poe check
 
 Dependencies and Poe tasks live in `pyproject.toml`. Development groups include
 the test and documentation groups; they are not published as package extras.
-The requirements files mirror these declarations for pip-based installations.
 
 ## Daily commands
 

@@ -123,7 +123,6 @@ and compatibility before doing so.
 
 - Runtime dependencies live in `[project.dependencies]`; development tools use
   PEP 735 groups, with `dev` including `test` and `docs`.
-- Keep `requirements.in` and `requirements-dev.in` aligned with those declarations.
 - Reuse existing dependencies and helpers before adding another dependency.
 - Services must not import a CLI framework at module level; the CLI enables
   interactive prompts through `INTERACTIVE_PROMPTS` while a command runs.
