@@ -58,29 +58,34 @@ sys.exit(app.exec())
 
 ## 💡 Access app icons and images after bootstrap
 
-`AppIcons` and `AppImages` are populated by `init()`. Always import them after
-`init()` has run:
+`AppIcons` and `AppImages` list your own files from `bin/icons/` and
+`bin/images/`. Build them before launching the application:
+
+```bash
+ezqt-app build-assets   # or: ezqt-app watch-assets
+```
 
 ```python
 from ezqt_app import init
 from ezqt_app.shared.resources import AppIcons, AppImages
 
-init()  # generates bin/app_icons.py and bin/app_images.py
+init()
 
-icon_path = AppIcons.cil_home           # ":/icons/cil-home.png"
-logo_path = AppImages.logo_placeholder  # ":/images/logo-placeholder.jpg"
+icon_path = AppIcons.my_icon   # ":/icons/my-icon.png"
+logo_path = AppImages.my_logo  # ":/images/my-logo.png"
 ```
 
-!!! warning "Import order matters"
-    Importing `AppIcons` or `AppImages` at module top-level **before** `init()` runs
-    captures `None` — the variable is never updated. Always call `init()` first, or
-    access symbols through the module object:
+!!! warning "Assets not built yet"
+    If the assets were never built, a top-level import of `AppIcons` or
+    `AppImages` captures `None` on the first run, before `init()` builds them.
+    Run `ezqt-app build-assets` first, or access symbols through the module
+    object:
 
     ```python
     from ezqt_app.shared import resources
 
     init()
-    icon_path = resources.AppIcons.cil_home  # always resolves to the live value
+    icon_path = resources.AppIcons.my_icon  # always resolves to the live value
     ```
 
 ## 💡 Change language at runtime

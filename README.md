@@ -75,6 +75,8 @@ ezqt-app create [--template basic|advanced] [--name my_app] [--verbose]
 ezqt-app convert
 ezqt-app docs
 ezqt-app info
+ezqt-app build-assets [--bin-path bin] [--force]
+ezqt-app watch-assets [--bin-path bin] [--interval 0.5]
 ezqt-app --version
 ```
 

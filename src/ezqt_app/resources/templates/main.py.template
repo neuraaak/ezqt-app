@@ -34,7 +34,7 @@ def add_things_to_my_app(window: EzQt_App) -> None:
     """
     # Import resources after init() so AppIcons/AppImages are populated.
     # Icons  — built-in package icons (always available).
-    # AppIcons — auto-generated from bin/icons/ after the first init().
+    # AppIcons — auto-generated from bin/icons/ by `ezqt-app build-assets`.
     from ezqt_app.shared.resources import AppIcons, Icons  # noqa: F401
 
     # add_menu() returns the page container QWidget.
@@ -51,7 +51,9 @@ def add_things_to_my_app(window: EzQt_App) -> None:
 # ///////////////////////////////////////////////////////////////
 
 if __name__ == "__main__":
-    # Generates/refreshes runtime assets (bin/, resources_rc, etc.) when needed.
+    # Builds the runtime assets (bin/resources_rc.py, ...) only when they are
+    # missing or out of date. Run `ezqt-app build-assets` (or `watch-assets`)
+    # beforehand to keep them up to date.
     # Pass bin_path to use a custom directory instead of the default bin/.
     init()
 
