@@ -25,7 +25,7 @@ ezqt-app [OPTIONS] COMMAND [ARGS]...
 | [`create`](#ezqt-create)   | Create a new project from a template                      |
 | [`convert`](#ezqt-convert) | Convert translation `.ts` files to Qt binary `.qm` format |
 | [`docs`](#ezqt-docs)       | Open the online documentation                             |
-| [`info`](#ezqt-info)       | Display package and runtime information                   |
+| [`info`](#ezqt-info)       | Show whether the current project is initialized           |
 
 <a id="ezqt-init"></a>
 
@@ -88,7 +88,10 @@ No options.
 
 ## 🔧 `ezqt-app info`
 
-Display package and runtime information.
+Show whether the current directory is an initialized EzQt_App project: overall
+status (`initialized`, `partial` or `not_initialized`) and the presence of
+`bin/`, `bin/resources.qrc`, `bin/config/app.config.yaml`, `main.py`, `assets/`
+and `tests/`.
 
 ```bash
 ezqt-app info
@@ -114,7 +117,7 @@ ezqt-app docs
 # Convert translation files
 ezqt-app convert
 
-# Display runtime info
+# Check the project status
 ezqt-app info
 ```
 

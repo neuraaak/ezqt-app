@@ -170,8 +170,20 @@ def test_info(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     result = CliRunner().invoke(cli, ["info"])
     assert result.exit_code == 0, result.output
-    assert __version__ in result.output
     assert "not_initialized" in result.output
+    assert "ezqt-app init" in result.output
+
+
+def test_info_initialized(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "bin").mkdir()
+    (tmp_path / "bin" / "resources.qrc").write_text("", encoding="utf-8")
+    (tmp_path / "main.py").write_text("", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    result = CliRunner().invoke(cli, ["info"])
+    assert result.exit_code == 0, result.output
+    assert "initialized" in result.output
+    assert "not_initialized" not in result.output
+    assert "ezqt-app init" not in result.output
 
 
 def test_redirected_output_supports_windows_encoding() -> None:

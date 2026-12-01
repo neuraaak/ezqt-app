@@ -117,7 +117,7 @@ def _error(message: str) -> None:
 
 # Register commands and groups
 cli.command("docs", help="Open the online documentation")(docs_command)
-cli.command("info", help="Display package information")(info_command)
+cli.command("info", help="Show the current project status")(info_command)
 
 
 # ///////////////////////////////////////////////////////////////
