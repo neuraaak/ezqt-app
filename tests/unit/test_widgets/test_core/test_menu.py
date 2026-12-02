@@ -193,7 +193,7 @@ class TestMenu:
 
         # Check toggle button properties
         assert menu.toggle_button.objectName() == "toggle_button"
-        assert menu.toggle_button.icon is not None
+        assert not menu.toggle_button.icon().isNull()
         assert menu.toggle_button.icon_size == QSize(20, 20)
 
     def test_should_expose_clicked_signal_on_toggle_button_when_instantiated(
