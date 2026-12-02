@@ -106,7 +106,7 @@ See the [testing guide](https://neuraaak.github.io/ezqt-app/guides/testing/).
 ## 📋 Requirements
 
 - Python >= 3.13 (3.13 and 3.14 are tested)
-- PySide6 >= 6.7.3, < 7.0.0
+- PySide6 >= 6.11, < 7
 
 ## ⚖️ License
 

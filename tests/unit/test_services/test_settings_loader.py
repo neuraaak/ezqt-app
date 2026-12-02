@@ -160,6 +160,28 @@ class TestSettingsLoader:
         dbg.assert_called_once_with(False)
         printer.config_display.assert_called_once()
 
+    def test_should_accept_the_app_config_yaml_shipped_with_the_package(self) -> None:
+        import ezqt_app
+
+        shipped = (
+            Path(ezqt_app.__file__).parent / "resources" / "config" / "app.config.yaml"
+        )
+
+        with (
+            patch(
+                "ezqt_app.services.application.settings_loader.get_settings_service",
+                return_value=MagicMock(),
+            ),
+            patch(
+                "ezqt_app.services.application.settings_loader.get_printer",
+                return_value=MagicMock(),
+            ),
+            patch("ezqt_app.services.application.settings_loader.set_global_debug"),
+        ):
+            result = SettingsLoader.load_app_settings(yaml_file=shipped)
+
+        assert result["name"]
+
     def test_should_load_from_explicit_yaml_file_when_path_is_given(
         self, tmp_path: Path
     ) -> None:

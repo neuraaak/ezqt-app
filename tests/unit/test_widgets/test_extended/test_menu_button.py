@@ -31,7 +31,7 @@ class TestMenuButton:
 
         # Check basic properties
         assert button.property("type") == "MenuButton"
-        assert button.text == "Test Button"
+        assert button.text() == "Test Button"
         assert button._is_extended is False  # Should start shrunk
         assert button.shrink_size == 60
         assert button.icon_size == QSize(20, 20)
@@ -59,15 +59,15 @@ class TestMenuButton:
         button = MenuButton(shrink_size=shrink_size, icon_size=QSize(icon_width, 20))
         assert button._icon_x_position == expected_pos
 
-    def test_should_update_text_label_when_text_property_is_set(self, qt_application):
-        """Test text property and signal."""
+    def test_should_update_text_label_when_set_text_is_called(self, qt_application):
+        """Test setText() and the textChanged signal."""
         button = MenuButton()
 
         # Connect to signal
         received_text = []
         button.textChanged.connect(lambda t: received_text.append(t))
 
-        button.text = "New Navigation"
+        button.setText("New Navigation")
         assert button._text_label.text() == "New Navigation"
         assert "New Navigation" in received_text
 

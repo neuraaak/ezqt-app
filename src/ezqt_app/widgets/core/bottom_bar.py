@@ -215,7 +215,7 @@ class BottomBar(QFrame):
             # Make label clickable if email is provided
             if email:
                 self._credits_label.setCursor(Qt.CursorShape.PointingHandCursor)
-                self._credits_label.mousePressEvent = lambda _event: self._open_email(  # type: ignore
+                self._credits_label.mousePressEvent = lambda _event: self._open_email(
                     email
                 )
                 self._credits_label.setStyleSheet(

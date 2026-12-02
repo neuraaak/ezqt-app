@@ -11,11 +11,11 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
-from typing import Any
+from typing import Any, override
 
 # Third-party imports
 from PySide6.QtCore import QEasingCurve, QPropertyAnimation, QSize, Qt, Signal
-from PySide6.QtGui import QIcon
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QSizePolicy, QToolButton
 
 # Local imports
@@ -135,9 +135,9 @@ class MenuButton(QToolButton):
         # ////// SET INITIAL VALUES
         self._original_text = text
         if icon:
-            self.icon = icon
+            self.setIcon(icon)
         if text:
-            self.text = text
+            self.setText(text)
 
         # ////// INITIALIZE STATE
         self._update_state_display(animate=False)
@@ -154,43 +154,45 @@ class MenuButton(QToolButton):
     def retranslate_ui(self) -> None:
         """Update button text after a language change."""
         if self._original_text:
-            self.text = self._tr(self._original_text)
+            self.setText(self._tr(self._original_text))
 
     # ///////////////////////////////////////////////////////////////
     # PROPERTY FUNCTIONS
 
-    @property
-    def icon(self) -> QIcon | None:
-        """Get or set the button icon."""
-        return self._current_icon
+    @override
+    def icon(self) -> QIcon:
+        """Get the button icon, or a null ``QIcon`` if none is set."""
+        return self._current_icon if self._current_icon is not None else QIcon()
 
-    @icon.setter
-    def icon(self, value: QIcon | str | None) -> None:
+    @override
+    def setIcon(self, icon: QIcon | QPixmap | str | None) -> None:
         """Set the button icon from various sources."""
-        icon = load_icon_from_source(value)
-        if icon:
-            self._current_icon = icon
-            self._icon_label.setPixmap(icon.pixmap(self._icon_size))
+        loaded = load_icon_from_source(
+            QIcon(icon) if isinstance(icon, QPixmap) else icon
+        )
+        if loaded:
+            self._current_icon = loaded
+            self._icon_label.setPixmap(loaded.pixmap(self._icon_size))
             self._icon_label.setFixedSize(self._icon_size)
             self._icon_x_position = (self._shrink_size - self._icon_size.width()) // 2
-            self.iconChanged.emit(icon)
-        elif value is not None:
+            self.iconChanged.emit(loaded)
+        elif icon is not None:
             warn_tech(
                 code="widgets.menu_button.icon_load_failed",
-                message=f"Could not load icon from source: {value}",
+                message=f"Could not load icon from source: {icon}",
             )
 
-    @property
+    @override
     def text(self) -> str:
-        """Get or set the button text."""
+        """Get the button text."""
         return self._text_label.text()
 
-    @text.setter
-    def text(self, value: str) -> None:
+    @override
+    def setText(self, text: str) -> None:
         """Set the button text."""
-        if value != self._text_label.text():
-            self._text_label.setText(str(value))
-            self.textChanged.emit(str(value))
+        if text != self._text_label.text():
+            self._text_label.setText(str(text))
+            self.textChanged.emit(str(text))
 
     @property
     def icon_size(self) -> QSize:
@@ -269,7 +271,7 @@ class MenuButton(QToolButton):
 
     def clear_text(self) -> None:
         """Clear the button text."""
-        self.text = ""
+        self.setText("")
 
     def toggle_state(self) -> None:
         """Toggle the button state."""
@@ -331,8 +333,10 @@ class MenuButton(QToolButton):
             self._text_label.show()
             self.setMaximumWidth(16777215)
             min_width = self._icon_size.width() + self._spacing + 20
-            if self.text:
-                min_width += self._text_label.fontMetrics().horizontalAdvance(self.text)
+            if self.text():
+                min_width += self._text_label.fontMetrics().horizontalAdvance(
+                    self.text()
+                )
             self.setMinimumWidth(min_width)
             if self._layout:
                 self._layout.setAlignment(
@@ -371,8 +375,10 @@ class MenuButton(QToolButton):
         if self._is_extended:
             icon_width = self._icon_size.width() if self._current_icon else 0
             text_width = 0
-            if self.text:
-                text_width = self._text_label.fontMetrics().horizontalAdvance(self.text)
+            if self.text():
+                text_width = self._text_label.fontMetrics().horizontalAdvance(
+                    self.text()
+                )
             target_width = (
                 self._icon_x_position + icon_width + self._spacing + text_width + 8
             )
@@ -403,8 +409,10 @@ class MenuButton(QToolButton):
         if self._is_extended:
             icon_width = self._icon_size.width() if self._current_icon else 0
             text_width = 0
-            if self.text:
-                text_width = self._text_label.fontMetrics().horizontalAdvance(self.text)
+            if self.text():
+                text_width = self._text_label.fontMetrics().horizontalAdvance(
+                    self.text()
+                )
             total_width = (
                 self._icon_x_position + icon_width + self._spacing + text_width + 8
             )
