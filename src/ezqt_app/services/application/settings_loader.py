@@ -76,12 +76,21 @@ class _RuntimeSettingsPanelSchema(BaseModel):
     save_interval: _RuntimeSettingsPanelOptionSchema | None = None
 
 
+class _RuntimeIconsSchema(BaseModel):
+    """Schema for the icons section, read by ``build-assets``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    embed: list[str] = []
+
+
 class _RuntimeAppConfigSchema(BaseModel):
     """Top-level runtime schema for app configuration payload."""
 
     model_config = ConfigDict(extra="forbid")
 
     app: _RuntimeAppSectionSchema
+    icons: _RuntimeIconsSchema | None = None
     settings_panel: _RuntimeSettingsPanelSchema | None = None
 
 
