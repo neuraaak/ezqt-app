@@ -99,9 +99,6 @@ dev = [
     "pyright>=1.1.408,<2",
     "pre-commit>=4.5,<5",
 
-    # Task runner
-    "poethepoet>=0.49,<0.50",
-
     # Security
     "bandit>=1.9,<2",
     "pip-audit>=2.10,<3",
