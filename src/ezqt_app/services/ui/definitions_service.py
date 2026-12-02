@@ -46,8 +46,7 @@ class UiDefinitionsService:
             window.ui.header_container.set_app_description(app_settings.DESCRIPTION)
         if app_settings.APP_WIDTH and app_settings.APP_HEIGHT:
             window.resize(app_settings.APP_WIDTH, app_settings.APP_HEIGHT)
-        if app_settings.APP_MIN_SIZE:
-            window.setMinimumSize(QSize(*app_settings.APP_MIN_SIZE))
+        window.setMinimumSize(QSize(*app_settings.APP_MIN_SIZE))
 
         if app_settings.ENABLE_CUSTOM_TITLE_BAR:
             window.setWindowFlags(Qt.WindowType.FramelessWindowHint)
