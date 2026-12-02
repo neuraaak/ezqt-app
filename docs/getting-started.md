@@ -311,12 +311,12 @@ All `.qss` files in `bin/themes/` are loaded automatically at runtime in alphabe
     === "uv"
 
         ```bash
-        uv add "PySide6>=6.7.3"
+        uv add "PySide6>=6.11,<7"
         ```
 
     === "pip"
 
         ```bash
         pip install --upgrade pip
-        pip install "PySide6>=6.7.3"
+        pip install "PySide6>=6.11,<7"
         ```

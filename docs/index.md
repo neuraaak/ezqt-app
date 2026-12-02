@@ -112,7 +112,7 @@ See the [Testing Guide](https://neuraaak.github.io/ezqt-app/guides/testing/) for
 ## 📋 Requirements
 
 - **Python** >= 3.13
-- **PySide6** >= 6.7.3
+- **PySide6** >= 6.11, < 7
 - **PyYAML / ruamel.yaml** — configuration management
 
 ## ⚖️ License
