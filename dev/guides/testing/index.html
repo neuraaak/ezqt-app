@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -548,6 +548,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -638,6 +642,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../how-to-integrate-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../resources/" class="md-nav__link">
         
   
@@ -646,6 +678,34 @@
     
   
     Qt Resources Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../icon-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icon Sets
   
 
     
@@ -828,6 +888,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="🧪 Running tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#headless-qt-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Headless Qt tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-python-313-separately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check Python 3.13 separately
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1687,6 +1775,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="🧪 Running tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#headless-qt-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Headless Qt tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-python-313-separately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check Python 3.13 separately
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2087,29 +2203,28 @@ through three complementary scopes.</p>
 <h3 id="directory-organization">Directory organization<a class="headerlink" href="#directory-organization" title="Anchor link to this section">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tests/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── conftest.py                          # Shared fixtures and pytest configuration
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── pytest.ini                           # Markers, coverage, and runner settings
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── run_tests.py                         # Test runner script with CLI options
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── unit/                                # Fast, isolated unit tests
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── test_services/
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   │   ├── test_app_functions.py        # ConfigService tests
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   │   ├── test_app_settings.py         # SettingsService tests
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   │   └── test_translation_manager.py  # TranslationManager tests
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   ├── test_utils/
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   │   └── test_cli.py                  # CLI initialization tests
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   └── test_widgets/
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│       ├── test_core/
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│       │   ├── test_ez_app.py           # EzApplication tests
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│       │   ├── test_header.py           # Header widget tests
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│       │   ├── test_menu.py             # Menu widget tests
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│       │   ├── test_page_container.py   # PageContainer tests
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│       │   └── test_settings_panel.py   # SettingsPanel tests
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│       └── test_extended/
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│           └── test_setting_widgets.py  # Extended setting widget tests
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>└── integration/                         # Cross-component integration tests
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    ├── test_application/
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    │   └── test_app_flow.py             # Full app initialization flow
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    └── test_services/
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>        └── test_translations.py         # Translation workflow integration
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── unit/                                # Fast, isolated unit tests
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── test_services/
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   │   ├── test_app_functions.py        # ConfigService tests
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   │   ├── test_app_settings.py         # SettingsService tests
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   │   └── test_translation_manager.py  # TranslationManager tests
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── test_utils/                      # Utility and translation tooling tests
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   └── test_widgets/
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│       ├── test_core/
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│       │   ├── test_ez_app.py           # EzApplication tests
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│       │   ├── test_header.py           # Header widget tests
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│       │   ├── test_menu.py             # Menu widget tests
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│       │   ├── test_page_container.py   # PageContainer tests
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│       │   └── test_settings_panel.py   # SettingsPanel tests
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│       └── test_extended/
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│           └── test_setting_widgets.py  # Extended setting widget tests
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>├── tooling/                             # Hook validators, release gates, wheel checks
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>└── integration/                         # Cross-component integration tests
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    ├── test_cli.py                      # CLI contracts (Typer CliRunner)
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    ├── test_application/
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    │   └── test_app_flow.py             # Full app initialization flow
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    └── test_services/
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        └── test_translations.py         # Translation workflow integration
 </span></code></pre></div>
 <h3 id="test-statistics">Test statistics<a class="headerlink" href="#test-statistics" title="Anchor link to this section">&para;</a></h3>
 <table>
@@ -2154,46 +2269,33 @@ through three complementary scopes.</p>
 </tbody>
 </table>
 <h2 id="running-tests">🧪 Running tests<a class="headerlink" href="#running-tests" title="Anchor link to this section">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">By scope</label><label for="__tabbed_1_2">With coverage</label><label for="__tabbed_1_3">Fast mode</label><label for="__tabbed_1_4">Parallel mode</label><label for="__tabbed_1_5">pytest directly</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--type<span class="w"> </span>unit
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--type<span class="w"> </span>integration
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--type<span class="w"> </span>robustness
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--type<span class="w"> </span>all
+<p>Install the <a href="../development/">development environment</a>, then run:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>run<span class="w"> </span>poe<span class="w"> </span><span class="nb">test</span><span class="w">        </span><span class="c1"># full suite</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv<span class="w"> </span>run<span class="w"> </span>poe<span class="w"> </span>test-unit<span class="w">   </span><span class="c1"># unit tests only</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>uv<span class="w"> </span>run<span class="w"> </span>poe<span class="w"> </span>test-fast<span class="w">   </span><span class="c1"># parallel, excludes @pytest.mark.slow</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>uv<span class="w"> </span>run<span class="w"> </span>poe<span class="w"> </span>test-ci<span class="w">     </span><span class="c1"># full suite with the 70% coverage gate</span>
 </span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--coverage
+<p><code>test-ci</code> enforces 70% coverage. Partial local runs and documentation coverage
+do not apply that gate. Run pytest directly to target a scope or a marker:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/integration<span class="w"> </span>-v
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>qt<span class="w"> </span>tests/unit/
 </span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Excludes @pytest.mark.slow tests</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--fast
+<h3 id="headless-qt-tests">Headless Qt tests<a class="headerlink" href="#headless-qt-tests" title="Anchor link to this section">&para;</a></h3>
+<p>Tests default to Qt's offscreen platform, so a desktop is not required. Set
+<code>QT_QPA_PLATFORM</code> explicitly to override it when checking a display integration.
+CI installs the Linux Qt runtime libraries before running the suite.</p>
+<h3 id="check-python-313-separately">Check Python 3.13 separately<a class="headerlink" href="#check-python-313-separately" title="Anchor link to this section">&para;</a></h3>
+<p>Keep the main Python 3.14 environment intact by selecting a separate environment.
+For example, in PowerShell:</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">$env:UV_PROJECT_ENVIRONMENT</span> <span class="p">=</span> <span class="s2">".tmp/compat313"</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">uv</span> <span class="n">sync</span> <span class="p">-</span><span class="n">-frozen</span> <span class="p">-</span><span class="n">-python</span> <span class="n">3</span><span class="p">.</span><span class="n">13</span> <span class="p">-</span><span class="n">-group</span> <span class="n">dev</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">uv</span> <span class="n">run</span> <span class="p">-</span><span class="n">-frozen</span> <span class="p">-</span><span class="n">-python</span> <span class="n">3</span><span class="p">.</span><span class="n">13</span> <span class="n">poe</span> <span class="nb">test-ci</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">Remove-Item</span> <span class="n">Env</span><span class="p">:</span><span class="n">UV_PROJECT_ENVIRONMENT</span>
 </span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Requires pytest-xdist</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--parallel
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pytest<span class="w"> </span>tests/unit/<span class="w"> </span>-v
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pytest<span class="w"> </span>tests/integration/<span class="w"> </span>-v
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>pytest<span class="w"> </span>-m<span class="w"> </span>qt<span class="w"> </span>tests/unit/
-</span></code></pre></div>
-</div>
-</div>
-</div>
 <h2 id="coverage">📊 Coverage<a class="headerlink" href="#coverage" title="Anchor link to this section">&para;</a></h2>
-<p>Generate the HTML coverage report:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--coverage
-</span></code></pre></div>
-<p>View terminal details:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pytest<span class="w"> </span>--cov<span class="o">=</span>ezqt_app<span class="w"> </span>--cov-report<span class="o">=</span>term-missing<span class="w"> </span>tests/
-</span></code></pre></div>
-<p>Open the HTML report:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>htmlcov/index.html
+<p>HTML and XML coverage reports are generated by pytest on every run. Open the
+HTML report at:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>htmlcov/index.html
 </span></code></pre></div>
 <h2 id="test-configuration">⚙️ Test configuration<a class="headerlink" href="#test-configuration" title="Anchor link to this section">&para;</a></h2>
 <h3 id="conftestpy-shared-fixtures"><code>conftest.py</code> — shared fixtures<a class="headerlink" href="#conftestpy-shared-fixtures" title="Anchor link to this section">&para;</a></h3>
@@ -2250,7 +2352,7 @@ through three complementary scopes.</p>
 </tbody>
 </table>
 <h3 id="test-markers">Test markers<a class="headerlink" href="#test-markers" title="Anchor link to this section">&para;</a></h3>
-<p>Configured in <code>tests/pytest.ini</code>:</p>
+<p>Configured in <code>pyproject.toml</code> (<code>[tool.pytest.ini_options]</code>):</p>
 <table>
 <thead>
 <tr>
@@ -2282,37 +2384,40 @@ through three complementary scopes.</p>
 </tbody>
 </table>
 <p>Usage examples:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Run only unit tests</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>pytest<span class="w"> </span>-m<span class="w"> </span>unit
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1"># Exclude slow tests</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;not slow&quot;</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="c1"># Run integration and robustness</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;integration or robustness&quot;</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="c1"># Run Qt-dependent tests only</span>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>pytest<span class="w"> </span>-m<span class="w"> </span>qt<span class="w"> </span>tests/unit/
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Run only unit tests</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>pytest<span class="w"> </span>-m<span class="w"> </span>unit
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Exclude slow tests</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not slow"</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># Run integration and robustness</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"integration or robustness"</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># Run Qt-dependent tests only</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>pytest<span class="w"> </span>-m<span class="w"> </span>qt<span class="w"> </span>tests/unit/
 </span></code></pre></div>
 <h2 id="writing-tests">✏️ Writing tests<a class="headerlink" href="#writing-tests" title="Anchor link to this section">&para;</a></h2>
+<p>CLI integration tests use Typer's <code>CliRunner</code> and mock browsers and project
+bootstrap. Tooling tests exercise syntax validators, release decisions and
+wheel checks without publishing or contacting a remote.</p>
 <h3 id="test-isolation">Test isolation<a class="headerlink" href="#test-isolation" title="Anchor link to this section">&para;</a></h3>
 <p>Each test should be self-contained and independent:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_config_loads_defaults</span><span class="p">(</span><span class="n">mock_yaml_config</span><span class="p">):</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">service</span> <span class="o">=</span> <span class="n">ConfigService</span><span class="p">(</span><span class="n">config_path</span><span class="o">=</span><span class="n">mock_yaml_config</span><span class="p">)</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">assert</span> <span class="n">service</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;app.name&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;Test Application&quot;</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_config_loads_defaults</span><span class="p">(</span><span class="n">mock_yaml_config</span><span class="p">):</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="n">service</span> <span class="o">=</span> <span class="n">ConfigService</span><span class="p">(</span><span class="n">config_path</span><span class="o">=</span><span class="n">mock_yaml_config</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="k">assert</span> <span class="n">service</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"app.name"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Test Application"</span>
 </span></code></pre></div>
 <h3 id="fixture-usage">Fixture usage<a class="headerlink" href="#fixture-usage" title="Anchor link to this section">&para;</a></h3>
 <p>Use shared fixtures from <code>conftest.py</code> rather than ad-hoc setup:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_translation_switch</span><span class="p">(</span><span class="n">qt_application</span><span class="p">,</span> <span class="n">mock_translation_files</span><span class="p">):</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">manager</span> <span class="o">=</span> <span class="n">TranslationManager</span><span class="p">()</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">manager</span><span class="o">.</span><span class="n">load_language_by_code</span><span class="p">(</span><span class="s2">&quot;fr&quot;</span><span class="p">)</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="k">assert</span> <span class="n">manager</span><span class="o">.</span><span class="n">get_current_language_code</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;fr&quot;</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_translation_switch</span><span class="p">(</span><span class="n">qt_application</span><span class="p">,</span> <span class="n">mock_translation_files</span><span class="p">):</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">manager</span> <span class="o">=</span> <span class="n">TranslationManager</span><span class="p">()</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">manager</span><span class="o">.</span><span class="n">load_language_by_code</span><span class="p">(</span><span class="s2">"fr"</span><span class="p">)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="k">assert</span> <span class="n">manager</span><span class="o">.</span><span class="n">get_current_language_code</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"fr"</span>
 </span></code></pre></div>
 <h3 id="signal-testing">Signal testing<a class="headerlink" href="#signal-testing" title="Anchor link to this section">&para;</a></h3>
 <p>Use <code>wait_for_signal</code> for async signal assertions:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_language_changed_signal</span><span class="p">(</span><span class="n">qt_application</span><span class="p">,</span> <span class="n">wait_for_signal</span><span class="p">):</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">manager</span> <span class="o">=</span> <span class="n">TranslationManager</span><span class="p">()</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="k">assert</span> <span class="n">wait_for_signal</span><span class="p">(</span><span class="n">manager</span><span class="o">.</span><span class="n">languageChanged</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_language_changed_signal</span><span class="p">(</span><span class="n">qt_application</span><span class="p">,</span> <span class="n">wait_for_signal</span><span class="p">):</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">manager</span> <span class="o">=</span> <span class="n">TranslationManager</span><span class="p">()</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="k">assert</span> <span class="n">wait_for_signal</span><span class="p">(</span><span class="n">manager</span><span class="o">.</span><span class="n">languageChanged</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="best-practices">Best practices<a class="headerlink" href="#best-practices" title="Anchor link to this section">&para;</a></h3>
 <ul>
@@ -2389,10 +2494,10 @@ environment variables, high DPI scaling, <code>themeChanged</code> signal.</p>
 <div class="admonition warning">
 <p class="admonition-title">Qt runtime errors</p>
 <p>Tests requiring a <code>QApplication</code> must use <code>qt_application</code> or be marked <code>@pytest.mark.qt</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">qt</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_widget_renders</span><span class="p">(</span><span class="n">qt_application</span><span class="p">):</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="n">panel</span> <span class="o">=</span> <span class="n">SettingsPanel</span><span class="p">()</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="k">assert</span> <span class="n">panel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">qt</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">test_widget_renders</span><span class="p">(</span><span class="n">qt_application</span><span class="p">):</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">panel</span> <span class="o">=</span> <span class="n">SettingsPanel</span><span class="p">()</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="k">assert</span> <span class="n">panel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 </span></code></pre></div>
 </div>
 <div class="admonition note">
@@ -2414,15 +2519,15 @@ should use the <code>ez_application_cleanup</code> fixture, which calls <code>cr
 </tr>
 <tr>
 <td style="text-align: left;">Marker not recognized</td>
-<td style="text-align: left;">Check marker names in <code>tests/pytest.ini</code></td>
+<td style="text-align: left;">Check marker names in <code>pyproject.toml</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">Missing configs/assets</td>
-<td style="text-align: left;">Re-run <code>ezqt init</code> in project root</td>
+<td style="text-align: left;">Re-run <code>ezqt-app init</code> in project root</td>
 </tr>
 <tr>
 <td style="text-align: left;">Import errors</td>
-<td style="text-align: left;">Reinstall package: <code>pip install -e ".[dev]"</code></td>
+<td style="text-align: left;">Resynchronize: <code>uv sync --group dev</code></td>
 </tr>
 </tbody>
 </table>
@@ -2554,10 +2659,10 @@ should use the <code>ez_application_cleanup</code> fixture, which calls <code>cr
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

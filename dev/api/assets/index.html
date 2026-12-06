@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -546,6 +546,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -633,6 +637,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guides/how-to-integrate-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../guides/resources/" class="md-nav__link">
         
   
@@ -641,6 +673,34 @@
     
   
     Qt Resources Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/icon-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icon Sets
   
 
     
@@ -1458,6 +1518,17 @@
 <li>Python accessor symbol</li>
 <li>Visual preview</li>
 </ul>
+<div id="assets-catalog-search" style="margin: 0.5rem 0 1rem;">
+    <input
+        id="assets-catalog-search-input"
+        type="search"
+        placeholder="Filter assets (file, Qt path, accessor...)"
+        aria-label="Filter assets table"
+        style="width: min(100%, 520px); padding: 0.55rem 0.7rem; border-radius: 0.5rem; border: 1px solid var(--md-default-fg-color--lightest);"
+    />
+    <p id="assets-catalog-search-stats" style="margin: 0.4rem 0 0; font-size: 0.85rem; opacity: 0.8;"></p>
+</div>
+
 <!-- AUTO-GENERATED FILE. DO NOT EDIT MANUALLY. -->
 
 <p>This table is generated from:</p>
@@ -3058,21 +3129,65 @@
 </tr>
 </tbody>
 </table>
+<script>
+(() => {
+    const input = document.getElementById("assets-catalog-search-input");
+    const stats = document.getElementById("assets-catalog-search-stats");
+    if (!input) {
+        return;
+    }
+
+    const allRows = Array.from(
+        document.querySelectorAll("article table tbody tr"),
+    );
+
+    const setStats = (visible, total, query) => {
+        if (!stats) {
+            return;
+        }
+        if (!query) {
+            stats.textContent = `${total} assets`;
+            return;
+        }
+        stats.textContent = `${visible} / ${total} assets match \"${query}\"`;
+    };
+
+    const filterRows = () => {
+        const query = input.value.trim().toLowerCase();
+        let visible = 0;
+        for (const row of allRows) {
+            const text = row.textContent?.toLowerCase() ?? "";
+            const keep = !query || text.includes(query);
+            row.style.display = keep ? "" : "none";
+            if (keep) {
+                visible += 1;
+            }
+        }
+        setStats(visible, allRows.length, query);
+    };
+
+    input.addEventListener("input", filterRows);
+    input.addEventListener("search", filterRows);
+    setStats(allRows.length, allRows.length, "");
+})();
+</script>
+
 <h2 id="runtime-generated-assets-appiconsappimages">🧩 Runtime generated assets (AppIcons/AppImages)<a class="headerlink" href="#runtime-generated-assets-appiconsappimages" title="Anchor link to this section">&para;</a></h2>
-<p>Source of truth after <code>init()</code>: generated files in <code>bin/app_icons.py</code> and <code>bin/app_images.py</code>.</p>
+<p>Source of truth: the files <code>ezqt-app build-assets</code> (or <code>init()</code>) generates in
+<code>bin/app_icons.py</code> and <code>bin/app_images.py</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">init</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.shared</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.shared.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppIcons</span><span class="p">,</span> <span class="n">AppImages</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">init</span><span class="p">()</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Runtime assets from your project bin/icons and bin/images</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">icon_path</span> <span class="o">=</span> <span class="n">resources</span><span class="o">.</span><span class="n">AppIcons</span><span class="o">.</span><span class="n">my_custom_icon</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">image_path</span> <span class="o">=</span> <span class="n">resources</span><span class="o">.</span><span class="n">AppImages</span><span class="o">.</span><span class="n">my_custom_image</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">icon_path</span> <span class="o">=</span> <span class="n">AppIcons</span><span class="o">.</span><span class="n">my_custom_icon</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">image_path</span> <span class="o">=</span> <span class="n">AppImages</span><span class="o">.</span><span class="n">my_custom_image</span>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Import timing</p>
-<p><code>AppIcons</code> and <code>AppImages</code> are populated by <code>init()</code>. For reliability,
-access them through the module object (<code>resources.AppIcons</code>) after bootstrap.</p>
+<p>The accessors can be imported anywhere: their attributes are resolved on
+access. See <a href="../../guides/resources/">Qt resources pipeline</a>.</p>
 </div>
 <h2 id="related">🔗 Related<a class="headerlink" href="#related" title="Anchor link to this section">&para;</a></h2>
 <ul>
@@ -3202,10 +3317,10 @@ access them through the module object (<code>resources.AppIcons</code>) after bo
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

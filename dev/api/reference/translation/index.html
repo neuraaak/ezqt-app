@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -546,6 +546,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -633,6 +637,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../guides/how-to-integrate-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../guides/resources/" class="md-nav__link">
         
   
@@ -641,6 +673,34 @@
     
   
     Qt Resources Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/icon-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icon Sets
   
 
     
@@ -1193,6 +1253,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#translation-signal-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📡 Translation signal integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#eztranslator" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1289,6 +1360,39 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provider-response-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Provider response validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cache-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Cache contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-fallback-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Legacy fallback removed
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1672,6 +1776,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#translation-signal-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📡 Translation signal integration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#eztranslator" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1768,6 +1883,39 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provider-response-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Provider response validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cache-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Cache contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-fallback-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Legacy fallback removed
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2137,7 +2285,66 @@ and automatic widget retranslation on language change.</p>
 
     </div>
 
-</div><h2 id="eztranslator">📦 EzTranslator<a class="headerlink" href="#eztranslator" title="Anchor link to this section">&para;</a></h2>
+</div><h2 id="translation-signal-integration">📡 Translation signal integration<a class="headerlink" href="#translation-signal-integration" title="Anchor link to this section">&para;</a></h2>
+<p><code>TranslationManager</code> exposes runtime signals used by the UI layer:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Signal</th>
+<th style="text-align: left;">Payload</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>languageChanged</code></td>
+<td style="text-align: left;"><code>str</code> (language code)</td>
+<td style="text-align: left;">Notify widgets/services that the active language changed</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>translation_started</code></td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">Notify that async auto-translation queue became active</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>translation_finished</code></td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">Notify that async auto-translation queue drained</td>
+</tr>
+</tbody>
+</table>
+<p><code>AutoTranslator</code> also emits low-level worker signals:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Signal</th>
+<th style="text-align: left;">Payload</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>translation_ready</code></td>
+<td style="text-align: left;"><code>(original, translated)</code></td>
+<td style="text-align: left;">One async translation completed successfully</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>translation_error</code></td>
+<td style="text-align: left;"><code>(original, error)</code></td>
+<td style="text-align: left;">One async translation failed</td>
+</tr>
+</tbody>
+</table>
+<p>Example wiring:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.services.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_translation_manager</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">manager</span> <span class="o">=</span> <span class="n">get_translation_manager</span><span class="p">()</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">manager</span><span class="o">.</span><span class="n">languageChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span> <span class="n">code</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Language -&gt; </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">))</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">manager</span><span class="o">.</span><span class="n">translation_started</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Auto-translation started"</span><span class="p">))</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">manager</span><span class="o">.</span><span class="n">translation_finished</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Auto-translation finished"</span><span class="p">))</span>
+</span></code></pre></div>
+<h2 id="eztranslator">📦 EzTranslator<a class="headerlink" href="#eztranslator" title="Anchor link to this section">&para;</a></h2>
 <p><code>EzTranslator</code> is a <code>QTranslator</code> subclass installed permanently into Qt's translator
 chain. It intercepts every <code>QCoreApplication.translate("EzQt_App", text)</code> call made
 by any widget:</p>
@@ -2237,7 +2444,12 @@ string is found in <code>_ts_translations</code> and returned immediately.</p>
 
 
 <a href="#ezqt_app.services.translation.manager.EzTranslator.translate" class="headerlink" title="Anchor link to this section">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">translate</span><span class="p">(</span><span class="n">context</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">source_text</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">disambiguation</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">translate</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">context</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">source_text</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">disambiguation</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">n</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2424,7 +2636,9 @@ running, no second thread is spawned.</p>
 
 
 <a href="#ezqt_app.services.translation.auto_translator.AutoTranslator.translate" class="headerlink" title="Anchor link to this section">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">translate</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">source_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">target_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">translate</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">text</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">source_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">target_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2449,7 +2663,9 @@ caller receives the result via :attr:<code>translation_ready</code>.</p>
 
 
 <a href="#ezqt_app.services.translation.auto_translator.AutoTranslator.translate_sync" class="headerlink" title="Anchor link to this section">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">translate_sync</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">source_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">target_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">translate_sync</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">text</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">source_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">target_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2471,8 +2687,8 @@ freezing the application UI. For in-app translation use
 <div class="language-text highlight"><pre><span></span><code># Appropriate usage — called from a CLI script, not from a Qt slot:
 translator = get_auto_translator()
 translator.enabled = True
-result = translator.translate_sync(&quot;Hello&quot;, &quot;en&quot;, &quot;fr&quot;)
-print(result)  # &quot;Bonjour&quot;
+result = translator.translate_sync("Hello", "en", "fr")
+print(result)  # "Bonjour"
 </code></pre></div>
 
 
@@ -2584,7 +2800,12 @@ print(result)  # &quot;Bonjour&quot;
 
 
 <a href="#ezqt_app.services.translation.auto_translator.AutoTranslator.save_translation_to_ts" class="headerlink" title="Anchor link to this section">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">save_translation_to_ts</span><span class="p">(</span><span class="n">original</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">translated</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">target_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">ts_file_path</span><span class="p">:</span> <span class="n"><span title="pathlib.Path">Path</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">save_translation_to_ts</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">original</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">translated</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">target_lang</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">ts_file_path</span><span class="p">:</span> <span class="n"><span title="pathlib.Path">Path</span></span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2602,7 +2823,38 @@ print(result)  # &quot;Bonjour&quot;
 
     </div>
 
-</div><h2 id="stringcollector">📦 StringCollector<a class="headerlink" href="#stringcollector" title="Anchor link to this section">&para;</a></h2>
+</div><h2 id="provider-response-validation">⚠️ Provider response validation<a class="headerlink" href="#provider-response-validation" title="Anchor link to this section">&para;</a></h2>
+<p>External HTTP payloads from providers are schema-validated before use.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Provider</th>
+<th style="text-align: left;">Validation mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GoogleTranslateProvider</code></td>
+<td style="text-align: left;">strict payload shape checks</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MyMemoryProvider</code></td>
+<td style="text-align: left;">strict object schema checks</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LibreTranslateProvider</code></td>
+<td style="text-align: left;">strict object schema checks</td>
+</tr>
+</tbody>
+</table>
+<p>Invalid payloads are rejected and logged; translation returns <code>None</code>.</p>
+<h2 id="cache-contract">⚠️ Cache contract<a class="headerlink" href="#cache-contract" title="Anchor link to this section">&para;</a></h2>
+<p><code>translations.json</code> is validated with a strict schema on read and write.
+Malformed entries are removed or rejected instead of being tolerated.</p>
+<h2 id="legacy-fallback-removed">⚠️ Legacy fallback removed<a class="headerlink" href="#legacy-fallback-removed" title="Anchor link to this section">&para;</a></h2>
+<p><code>LibreTranslateProvider</code> no longer auto-falls back to an alternate host when
+the primary host returns an HTTP error.</p>
+<h2 id="stringcollector">📦 StringCollector<a class="headerlink" href="#stringcollector" title="Anchor link to this section">&para;</a></h2>
 
 
 <div class="doc doc-object doc-class">
@@ -2785,10 +3037,10 @@ enabled independently.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

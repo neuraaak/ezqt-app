@@ -15,17 +15,17 @@
         <link rel="canonical" href="https://neuraaak.github.io/ezqt-app/dev/guides/resources/">
       
       
-        <link rel="prev" href="../modular-ui/">
+        <link rel="prev" href="../how-to-integrate-logging/">
       
       
-        <link rel="next" href="../style-guide/">
+        <link rel="next" href="../icon-sets/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -548,6 +548,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -618,6 +622,34 @@
     
   
     Modular UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-integrate-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging Integration
   
 
     
@@ -709,10 +741,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-init-generates" class="md-nav__link">
+  <a href="#building-the-assets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚙️ What init() generates
+        ⚙️ Building the assets
       
     </span>
   </a>
@@ -743,21 +775,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#correct-import-pattern" class="md-nav__link">
+  <a href="#attribute-names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Correct import pattern
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#when-the-import-happens-before-init" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        When the import happens before init()
+        Attribute names
       
     </span>
   </a>
@@ -774,6 +795,17 @@
     <span class="md-ellipsis">
       
         📁 What is no longer in the QRC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-strictness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Configuration strictness
       
     </span>
   </a>
@@ -828,6 +860,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../icon-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icon Sets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1406,10 +1466,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-init-generates" class="md-nav__link">
+  <a href="#building-the-assets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⚙️ What init() generates
+        ⚙️ Building the assets
       
     </span>
   </a>
@@ -1440,21 +1500,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#correct-import-pattern" class="md-nav__link">
+  <a href="#attribute-names" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Correct import pattern
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#when-the-import-happens-before-init" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        When the import happens before init()
+        Attribute names
       
     </span>
   </a>
@@ -1471,6 +1520,17 @@
     <span class="md-ellipsis">
       
         📁 What is no longer in the QRC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-strictness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Configuration strictness
       
     </span>
   </a>
@@ -1604,9 +1664,10 @@ asset accessors:</p>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">close_icon</span> <span class="o">=</span> <span class="n">Icons</span><span class="o">.</span><span class="n">icon_close</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">app_logo</span> <span class="o">=</span> <span class="n">Images</span><span class="o">.</span><span class="n">logo_placeholder</span>
 </span></code></pre></div>
-<h2 id="what-init-generates">⚙️ What <code>init()</code> generates<a class="headerlink" href="#what-init-generates" title="Anchor link to this section">&para;</a></h2>
-<p>When you call <code>init()</code>, the bootstrap sequence compiles Qt resources and writes
-three Python modules into <code>bin/</code> (or your custom <code>bin_path</code>):</p>
+<h2 id="building-the-assets">⚙️ Building the assets<a class="headerlink" href="#building-the-assets" title="Anchor link to this section">&para;</a></h2>
+<p><code>ezqt-app build-assets</code> compiles the files in <code>bin/fonts</code>, <code>bin/icons</code>,
+<code>bin/images</code> and <code>bin/themes</code> and writes these files into <code>bin/</code> (or the
+directory given with <code>--bin-path</code>):</p>
 <table>
 <thead>
 <tr>
@@ -1616,22 +1677,39 @@ three Python modules into <code>bin/</code> (or your custom <code>bin_path</code
 </thead>
 <tbody>
 <tr>
+<td style="text-align: left;"><code>bin/resources.qrc</code></td>
+<td style="text-align: left;">Qt resource list of the files above</td>
+</tr>
+<tr>
 <td style="text-align: left;"><code>bin/resources_rc.py</code></td>
 <td style="text-align: left;">Compiled Qt resource module — registers <code>:/icons/</code> and <code>:/images/</code> with the Qt resource system</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>bin/app_icons.py</code></td>
-<td style="text-align: left;">Auto-generated class <code>AppIcons</code> — one attribute per icon</td>
+<td style="text-align: left;">Auto-generated class <code>AppIcons</code> — one attribute per file in <code>bin/icons/</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>bin/app_images.py</code></td>
-<td style="text-align: left;">Auto-generated class <code>AppImages</code> — one attribute per image</td>
+<td style="text-align: left;">Auto-generated class <code>AppImages</code> — one attribute per file in <code>bin/images/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bin/app_iconsets.json</code></td>
+<td style="text-align: left;">Icons listed in <code>icons.embed</code> of <code>app.config.yaml</code> — see <a href="../icon-sets/">Icon sets</a></td>
 </tr>
 </tbody>
 </table>
-<p>These files are generated from the <code>.qrc</code> source bundled with the package and
-from any custom assets you add to <code>bin/themes/</code>. They are created or overwritten
-each time <code>init()</code> runs with the resource build step enabled (the default).</p>
+<p>While you work, <code>ezqt-app watch-assets</code> rebuilds them each time one of these
+files is added, removed or modified.</p>
+<p>Build the assets <strong>before</strong> launching the application: the application then
+starts without compiling anything, and <code>pyside6-rcc</code> is not needed at run time.
+<code>init()</code> remains a fallback: it builds the assets only when they are missing or
+out of date, and never rebuilds up-to-date assets.</p>
+<div class="admonition note">
+<p class="admonition-title">Built-in icons</p>
+<p>The package icons (<code>Icons.cil_home</code>, …) are not copied into <code>bin/icons/</code>.
+Use <code>Icons</code> and <code>Images</code> for them; <code>AppIcons</code> and <code>AppImages</code> only list
+your own files.</p>
+</div>
 <h2 id="resource-path-format">🔗 Resource path format<a class="headerlink" href="#resource-path-format" title="Anchor link to this section">&para;</a></h2>
 <p>All Qt resource paths use a single prefix segment:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>:/icons/&lt;filename&gt;.png
@@ -1644,66 +1722,82 @@ bug. The correct format is <code>:/icons/cil-3d.png</code>. Update any hard-code
 paths in your QSS files or Python code accordingly.</p>
 </div>
 <h2 id="using-appicons-and-appimages">🖼️ Using AppIcons and AppImages<a class="headerlink" href="#using-appicons-and-appimages" title="Anchor link to this section">&para;</a></h2>
-<p><code>AppIcons</code> and <code>AppImages</code> are module-level variables exported from
-<code>ezqt_app.shared.resources</code>. They are <code>None</code> at import time and populated
-by <code>init()</code> via <code>load_runtime_rc()</code>.</p>
-<h3 id="correct-import-pattern">Correct import pattern<a class="headerlink" href="#correct-import-pattern" title="Anchor link to this section">&para;</a></h3>
-<p>Always call <code>init()</code> before accessing these symbols:</p>
+<p><code>AppIcons</code> and <code>AppImages</code> are exported from <code>ezqt_app.shared.resources</code>.
+They stand in for the classes generated in <code>bin/app_icons.py</code> and
+<code>bin/app_images.py</code>: these files are loaded on the first attribute access,
+from the bin directory set by <code>init()</code>. Nothing from <code>bin/</code> runs at import
+time, so you can import the accessors at the top of any module, even before
+<code>init()</code> runs and on the very first run.</p>
+<p>With <code>bin/icons/my-icon.png</code> and <code>bin/images/my-logo.png</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">init</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.shared.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppIcons</span><span class="p">,</span> <span class="n">AppImages</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">init</span><span class="p">()</span>  <span class="c1"># populates AppIcons and AppImages</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">init</span><span class="p">()</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">icon_path</span> <span class="o">=</span> <span class="n">AppIcons</span><span class="o">.</span><span class="n">cil_home</span>          <span class="c1"># &quot;:/icons/cil-home.png&quot;</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">logo_path</span> <span class="o">=</span> <span class="n">AppImages</span><span class="o">.</span><span class="n">logo_placeholder</span> <span class="c1"># &quot;:/images/logo-placeholder.jpg&quot;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">icon_path</span> <span class="o">=</span> <span class="n">AppIcons</span><span class="o">.</span><span class="n">my_icon</span>   <span class="c1"># ":/icons/my-icon.png"</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">logo_path</span> <span class="o">=</span> <span class="n">AppImages</span><span class="o">.</span><span class="n">my_logo</span>  <span class="c1"># ":/images/my-logo.png"</span>
 </span></code></pre></div>
-<h3 id="when-the-import-happens-before-init">When the import happens before <code>init()</code><a class="headerlink" href="#when-the-import-happens-before-init" title="Anchor link to this section">&para;</a></h3>
-<p>If you import <code>AppIcons</code> at the top of a module that is loaded before <code>init()</code>
-runs, you capture the initial <code>None</code> value:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># top_level_module.py — loaded before init() is called</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.shared.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppIcons</span>  <span class="c1"># AppIcons is None here</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">init</span><span class="p">()</span>  <span class="c1"># too late — AppIcons in this module is still None</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">AppIcons</span><span class="o">.</span><span class="n">cil_home</span><span class="p">)</span>  <span class="c1"># AttributeError: &#39;NoneType&#39; object has no attribute &#39;cil_home&#39;</span>
-</span></code></pre></div>
-<p>Use one of these safe patterns instead:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Module-level attribute access (safest)</label><label for="__tabbed_1_2">Import after <code>init()</code></label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.shared</span><span class="w"> </span><span class="kn">import</span> <span class="n">resources</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">init</span><span class="p">()</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">icon_path</span> <span class="o">=</span> <span class="n">resources</span><span class="o">.</span><span class="n">AppIcons</span><span class="o">.</span><span class="n">cil_home</span>  <span class="c1"># resolved at access time, always live</span>
-</span></code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">init</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">init</span><span class="p">()</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.shared.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppIcons</span>  <span class="c1"># safe — init() already ran</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">icon_path</span> <span class="o">=</span> <span class="n">AppIcons</span><span class="o">.</span><span class="n">cil_home</span>
-</span></code></pre></div>
-</div>
-</div>
-</div>
+<p>Reading an attribute before <code>init()</code> (for example in a module-level constant)
+works when the assets were already built. Otherwise it raises an
+<code>AttributeError</code> that points to <code>ezqt-app build-assets</code>.</p>
+<h3 id="attribute-names">Attribute names<a class="headerlink" href="#attribute-names" title="Anchor link to this section">&para;</a></h3>
+<p>Each file becomes one attribute, named after its path relative to
+<code>bin/icons/</code> or <code>bin/images/</code>, without the extension:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Attribute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>my-icon.png</code></td>
+<td style="text-align: left;"><code>my_icon</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>status/ok.png</code></td>
+<td style="text-align: left;"><code>status_ok</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>4k.png</code></td>
+<td style="text-align: left;"><code>_4k</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>class.png</code></td>
+<td style="text-align: left;"><code>class_</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>icon.png</code> and <code>icon.svg</code></td>
+<td style="text-align: left;"><code>icon</code>, <code>icon_svg</code></td>
+</tr>
+</tbody>
+</table>
+<p>Characters not allowed in a Python name become <code>_</code>. A name that starts with a
+digit gets a leading <code>_</code>, and a Python keyword gets a trailing <code>_</code>. When two
+files give the same name, the extension is added to the second one, then a
+number.</p>
 <h2 id="what-is-no-longer-in-the-qrc">📁 What is no longer in the QRC<a class="headerlink" href="#what-is-no-longer-in-the-qrc" title="Anchor link to this section">&para;</a></h2>
 <p>Starting from this version, <code>config/</code> and <code>translations/</code> are no longer
 embedded in <code>resources_rc.py</code>. Those assets are read directly from the
 filesystem at runtime.</p>
 <p>This reduces the compiled resource size and avoids stale embedded copies
 diverging from the user's project files.</p>
+<h2 id="configuration-strictness">⚠️ Configuration strictness<a class="headerlink" href="#configuration-strictness" title="Anchor link to this section">&para;</a></h2>
+<p>Configuration files loaded from disk are now validated with strict schemas on
+known sections. Keep project config keys aligned with the shipped templates.</p>
+<p>For theme defaults, set <code>settings_panel.theme.default</code> in <code>app.config.yaml</code>.</p>
 <h2 id="custom-bin_path">📝 Custom <code>bin_path</code><a class="headerlink" href="#custom-bin_path" title="Anchor link to this section">&para;</a></h2>
 <p>By default <code>init()</code> writes all generated assets to <code>&lt;project_root&gt;/bin/</code>.
 Pass <code>bin_path</code> to choose a different directory:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">init</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Relative path — resolved against project_root (defaults to Path.cwd())</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">init</span><span class="p">(</span><span class="n">bin_path</span><span class="o">=</span><span class="s2">&quot;binaries&quot;</span><span class="p">)</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Absolute path</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">init</span><span class="p">(</span><span class="n">bin_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;/opt/myapp/assets&quot;</span><span class="p">))</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">init</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Relative path — resolved against project_root (defaults to Path.cwd())</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">init</span><span class="p">(</span><span class="n">bin_path</span><span class="o">=</span><span class="s2">"binaries"</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Absolute path</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">init</span><span class="p">(</span><span class="n">bin_path</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"/opt/myapp/assets"</span><span class="p">))</span>
 </span></code></pre></div>
 <p>The <code>bin_path</code> value is forwarded to <code>InitOptions.bin_path</code> and resolved in
 <code>InitOptions.resolve()</code>. Relative values are made absolute by joining them
@@ -1717,32 +1811,32 @@ sequence, but any hard-coded <code>bin/</code> references in your own code will
 need updating.</p>
 </div>
 <h2 id="resourcecompilationerror">⚠️ ResourceCompilationError<a class="headerlink" href="#resourcecompilationerror" title="Anchor link to this section">&para;</a></h2>
-<p>If <code>pyside6-rcc</code> is not available on <code>PATH</code> when <code>init()</code> runs,
+<p>If <code>pyside6-rcc</code> is not available on <code>PATH</code> when the assets are built,
 a <code>ResourceCompilationError</code> is raised immediately instead of silently
 producing an empty or broken resource module:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ezqt_app.domain.errors.ResourceCompilationError: pyside6-rcc not found
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ezqt_app.domain.errors.ResourceCompilationError: pyside6-rcc not found
 </span></code></pre></div>
 <p>This is an explicit failure — it prevents the application from starting with
 broken Qt resources. See the
 <a href="../../getting-started/#pyside6-rcc-not-found">Troubleshooting section</a> in
 Getting Started for the fix.</p>
 <h2 id="how-load_runtime_rc-works">🔍 How <code>load_runtime_rc()</code> works<a class="headerlink" href="#how-load_runtime_rc-works" title="Anchor link to this section">&para;</a></h2>
-<p>The bootstrap sequence calls <code>load_runtime_rc()</code> after QRC compilation. This
-function:</p>
+<p>The bootstrap sequence calls <code>load_runtime_rc()</code> after its asset build step.
+This function:</p>
 <ol>
-<li>Reloads <code>bin/resources_rc.py</code> into <code>sys.modules</code>, registering all Qt
-   resources with the Qt resource system.</li>
-<li>Loads <code>bin/app_icons.py</code> and assigns its <code>AppIcons</code> class to
-   <code>ezqt_app.shared.resources.AppIcons</code>.</li>
-<li>Loads <code>bin/app_images.py</code> and assigns its <code>AppImages</code> class to
-   <code>ezqt_app.shared.resources.AppImages</code>.</li>
+<li>Loads <code>bin/resources_rc.py</code>, registering all Qt resources with the Qt
+   resource system.</li>
+<li>Points <code>AppIcons</code> at the class generated in <code>bin/app_icons.py</code>.</li>
+<li>Points <code>AppImages</code> at the class generated in <code>bin/app_images.py</code>.</li>
 </ol>
-<p>You do not need to call <code>load_runtime_rc()</code> manually — it is invoked
-automatically as part of <code>init()</code>.</p>
+<p>Each file is compiled again on every call, so a rebuilt file is never served
+from a stale cache. You do not need to call <code>load_runtime_rc()</code> manually: it
+is invoked by <code>init()</code>, and on the first attribute access of an accessor.</p>
 <h2 id="see-also">➡️ See also<a class="headerlink" href="#see-also" title="Anchor link to this section">&para;</a></h2>
 <ul>
 <li><a href="../../getting-started/">Getting Started</a> — bootstrap and install</li>
 <li><a href="../../api/assets/">Asset catalog</a> — full embedded icons/images listing</li>
+<li><a href="../icon-sets/">Icon sets</a> — Lucide, Material and other Iconify sets</li>
 <li><a href="../../api/reference/application/">API Reference — Application Layer</a> — <code>InitOptions</code>, <code>InitService</code></li>
 <li><a href="../../examples/">Examples</a> — working code snippets</li>
 </ul>
@@ -1783,7 +1877,7 @@ automatically as part of <code>init()</code>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../modular-ui/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Modular UI">
+          <a href="../how-to-integrate-logging/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Logging Integration">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -1793,20 +1887,20 @@ automatically as part of <code>init()</code>.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Modular UI
+                Logging Integration
               </div>
             </div>
           </a>
         
         
           
-          <a href="../style-guide/" class="md-footer__link md-footer__link--next" aria-label="Next: QSS Style Guide">
+          <a href="../icon-sets/" class="md-footer__link md-footer__link--next" aria-label="Next: Icon Sets">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                QSS Style Guide
+                Icon Sets
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -1869,10 +1963,10 @@ automatically as part of <code>init()</code>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

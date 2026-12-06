@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -707,6 +707,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -794,6 +798,34 @@
   
   
     <li class="md-nav__item">
+      <a href="guides/how-to-integrate-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="guides/resources/" class="md-nav__link">
         
   
@@ -802,6 +834,34 @@
     
   
     Qt Resources Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guides/icon-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icon Sets
   
 
     
@@ -1525,7 +1585,7 @@
 <a href="https://pypi.org/project/ezqt-app/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/ezqt-app?style=flat&amp;logo=python&amp;logoColor=white" /></a>
 <a href="https://pypi.org/project/ezqt-app/"><img alt="PyPI status" src="https://img.shields.io/pypi/status/ezqt-app?style=flat&amp;logo=pypi&amp;logoColor=white" /></a>
 <a href="https://github.com/neuraaak/ezqt-app/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-green?style=flat&amp;logo=github&amp;logoColor=white" /></a>
-<a href="https://github.com/neuraaak/ezqt-app/actions/workflows/publish-pypi.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/neuraaak/ezqt-app/publish-pypi.yml?style=flat&amp;label=publish&amp;logo=githubactions&amp;logoColor=white" /></a>
+<a href="https://github.com/neuraaak/ezqt-app/actions/workflows/01-ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/neuraaak/ezqt-app/01-ci.yml?style=flat&amp;label=CI&amp;logo=githubactions&amp;logoColor=white" /></a>
 <a href="https://neuraaak.github.io/ezqt-app/"><img alt="Docs" src="https://img.shields.io/badge/docs-Github%20Pages-blue?style=flat&amp;logo=materialformkdocs&amp;logoColor=white" /></a>
 <a href="https://github.com/astral-sh/uv"><img alt="uv" src="https://img.shields.io/badge/package%20manager-uv-DE5FE9?style=flat&amp;logo=uv&amp;logoColor=white" /></a>
 <a href="https://github.com/astral-sh/ruff"><img alt="linter" src="https://img.shields.io/badge/linter-ruff-orange?style=flat&amp;logo=ruff&amp;logoColor=white" /></a>
@@ -1641,7 +1701,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">Runner</td>
-<td style="text-align: left;"><code>tests/run_tests.py</code></td>
+<td style="text-align: left;"><code>uv run poe test</code></td>
 </tr>
 <tr>
 <td style="text-align: left;">Output mode</td>
@@ -1649,15 +1709,15 @@
 </tr>
 </tbody>
 </table>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--type<span class="w"> </span>unit
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--type<span class="w"> </span>integration
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>python<span class="w"> </span>tests/run_tests.py<span class="w"> </span>--type<span class="w"> </span>robustness
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>run<span class="w"> </span>poe<span class="w"> </span><span class="nb">test</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>uv<span class="w"> </span>run<span class="w"> </span>poe<span class="w"> </span>test-unit
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>uv<span class="w"> </span>run<span class="w"> </span>poe<span class="w"> </span>test-ci
 </span></code></pre></div>
 <p>See the <a href="https://neuraaak.github.io/ezqt-app/guides/testing/">Testing Guide</a> for complete details.</p>
 <h2 id="requirements">📋 Requirements<a class="headerlink" href="#requirements" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li><strong>Python</strong> &gt;= 3.11</li>
-<li><strong>PySide6</strong> &gt;= 6.7.3</li>
+<li><strong>Python</strong> &gt;= 3.13</li>
+<li><strong>PySide6</strong> &gt;= 6.11, &lt; 7</li>
 <li><strong>PyYAML / ruamel.yaml</strong> — configuration management</li>
 </ul>
 <h2 id="license">⚖️ License<a class="headerlink" href="#license" title="Anchor link to this section">&para;</a></h2>
@@ -1769,10 +1829,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

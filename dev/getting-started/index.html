@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -689,6 +689,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#observe-theme-and-translation-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observe theme and translation signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#custom-bin_path" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -770,6 +781,10 @@
   
     
     
+      
+        
+      
+        
       
         
       
@@ -868,6 +883,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../guides/how-to-integrate-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logging Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guides/resources/" class="md-nav__link">
         
   
@@ -876,6 +919,34 @@
     
   
     Qt Resources Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/icon-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icon Sets
   
 
     
@@ -1573,6 +1644,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#observe-theme-and-translation-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observe theme and translation signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#custom-bin_path" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1672,8 +1754,8 @@ launching your first PySide6 application window. By the end you will have a runn
 desktop shell with a sidebar menu and a settings panel.</p>
 <h2 id="prerequisites">🔧 Prerequisites<a class="headerlink" href="#prerequisites" title="Anchor link to this section">&para;</a></h2>
 <ul>
-<li>Python &gt;= 3.11 (<a href="https://www.python.org/downloads/">python.org</a>)</li>
-<li>pip (bundled with Python &gt;= 3.11)</li>
+<li>Python &gt;= 3.13 (<a href="https://www.python.org/downloads/">python.org</a>)</li>
+<li>pip (bundled with Python &gt;= 3.13)</li>
 <li>A terminal open at your project root</li>
 </ul>
 <h2 id="step-1-install-ezqt-app">📝 Step 1 — Install EzQt App<a class="headerlink" href="#step-1-install-ezqt-app" title="Anchor link to this section">&para;</a></h2>
@@ -1689,25 +1771,25 @@ desktop shell with a sidebar menu and a settings panel.</p>
 </div>
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/neuraaak/ezqt-app.git
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>ezqt_app
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>ezqt-app
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>uv<span class="w"> </span>sync
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/neuraaak/ezqt-app.git
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>ezqt_app
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>ezqt-app
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </span></code></pre></div>
 </div>
 </div>
 </div>
 <p>Verify the installation:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ezqt<span class="w"> </span>--version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ezqt-app<span class="w"> </span>--version
 </span></code></pre></div>
 <p>You should see the package version printed to your terminal.</p>
 <h2 id="step-2-bootstrap-your-project">📝 Step 2 — Bootstrap your project<a class="headerlink" href="#step-2-bootstrap-your-project" title="Anchor link to this section">&para;</a></h2>
 <p>From your project root, run the init command:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ezqt<span class="w"> </span>init
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ezqt-app<span class="w"> </span>init
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Useful flags</p>
@@ -1719,6 +1801,18 @@ desktop shell with a sidebar menu and a settings panel.</p>
 </div>
 <p>The bootstrap step creates a <code>bin/</code> directory containing compiled Qt resources,
 a default theme, and configuration files. You should see a summary of generated files.</p>
+<p>When you add your own files to <code>bin/icons/</code>, <code>bin/images/</code>, <code>bin/fonts/</code> or
+<code>bin/themes/</code>, rebuild the assets with <code>ezqt-app build-assets</code>, or keep
+<code>ezqt-app watch-assets</code> running while you work. See the
+<a href="../guides/resources/">Qt resources pipeline</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Strict config validation</p>
+<p>Runtime and save-time configuration parsing now uses strict schema validation.
+Unknown keys in validated sections can trigger validation errors instead of being
+silently ignored.</p>
+<p>For theme defaults, use <code>settings_panel.theme.default</code> in <code>bin/config/app.config.yaml</code>.
+<code>app.theme</code> is no longer used.</p>
+</div>
 <p>Alternatively, bootstrap from Python:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">init</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
@@ -1726,7 +1820,7 @@ a default theme, and configuration files. You should see a summary of generated 
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="step-3-run-your-first-app">📝 Step 3 — Run your first app<a class="headerlink" href="#step-3-run-your-first-app" title="Anchor link to this section">&para;</a></h2>
-<p>Create a <code>main.py</code> at your project root (or use the one generated by <code>ezqt init</code>):</p>
+<p>Create a <code>main.py</code> at your project root (or use the one generated by <code>ezqt-app init</code>):</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">EzApplication</span><span class="p">,</span> <span class="n">EzQt_App</span><span class="p">,</span> <span class="n">init</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
@@ -1754,8 +1848,8 @@ a default theme, and configuration files. You should see a summary of generated 
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">app</span> <span class="o">=</span> <span class="n">EzApplication</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">window</span> <span class="o">=</span> <span class="n">EzQt_App</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">home_page</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">add_menu</span><span class="p">(</span><span class="s2">&quot;Home&quot;</span><span class="p">,</span> <span class="s2">&quot;home&quot;</span><span class="p">)</span>          <span class="c1"># (1)!</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">settings_page</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">add_menu</span><span class="p">(</span><span class="s2">&quot;Settings&quot;</span><span class="p">,</span> <span class="s2">&quot;settings&quot;</span><span class="p">)</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">home_page</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">add_menu</span><span class="p">(</span><span class="s2">"Home"</span><span class="p">,</span> <span class="s2">"home"</span><span class="p">)</span>          <span class="c1"># (1)!</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">settings_page</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">add_menu</span><span class="p">(</span><span class="s2">"Settings"</span><span class="p">,</span> <span class="s2">"settings"</span><span class="p">)</span>
 </span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
 </span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">window</span><span class="o">.</span><span class="n">refresh_theme</span><span class="p">()</span>   <span class="c1"># (2)!</span>
 </span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="n">window</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -1766,7 +1860,7 @@ a default theme, and configuration files. You should see a summary of generated 
 <li>Call <code>refresh_theme()</code> after adding widgets so QSS selectors targeting <code>#objectName</code> are re-evaluated.</li>
 </ol>
 <h2 id="what-you-built">✅ What you built<a class="headerlink" href="#what-you-built" title="Anchor link to this section">&para;</a></h2>
-<p>You installed EzQt App, bootstrapped a project with <code>ezqt init</code>, and launched a PySide6
+<p>You installed EzQt App, bootstrapped a project with <code>ezqt-app init</code>, and launched a PySide6
 desktop shell with a sidebar navigation, settings panel, and a compiled Qt theme. The
 application is fully operational and ready for customization.</p>
 <h2 id="next-steps">➡️ Next steps<a class="headerlink" href="#next-steps" title="Anchor link to this section">&para;</a></h2>
@@ -1782,7 +1876,7 @@ application is fully operational and ready for customization.</p>
 <h3 id="change-language">Change language<a class="headerlink" href="#change-language" title="Anchor link to this section">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.services.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">change_language_by_code</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">change_language_by_code</span><span class="p">(</span><span class="s2">&quot;fr&quot;</span><span class="p">)</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">change_language_by_code</span><span class="p">(</span><span class="s2">"fr"</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="toggle-theme">Toggle theme<a class="headerlink" href="#toggle-theme" title="Anchor link to this section">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">window</span> <span class="o">=</span> <span class="n">EzQt_App</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
@@ -1792,20 +1886,37 @@ application is fully operational and ready for customization.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">window</span> <span class="o">=</span> <span class="n">EzQt_App</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">window</span><span class="o">.</span><span class="n">enable_auto_translation</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 </span></code></pre></div>
+<h3 id="observe-theme-and-translation-signals">Observe theme and translation signals<a class="headerlink" href="#observe-theme-and-translation-signals" title="Anchor link to this section">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.services.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_translation_manager</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">window</span> <span class="o">=</span> <span class="n">EzQt_App</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="n">translation_manager</span> <span class="o">=</span> <span class="n">get_translation_manager</span><span class="p">()</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">window</span><span class="o">.</span><span class="n">themeChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Theme changed"</span><span class="p">))</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">translation_manager</span><span class="o">.</span><span class="n">languageChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="k">lambda</span> <span class="n">code</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Language changed -&gt; </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="p">)</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="n">translation_manager</span><span class="o">.</span><span class="n">translation_started</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="k">lambda</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Auto-translation started"</span><span class="p">)</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="p">)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">translation_manager</span><span class="o">.</span><span class="n">translation_finished</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="k">lambda</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Auto-translation finished"</span><span class="p">)</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="p">)</span>
+</span></code></pre></div>
 <h3 id="custom-bin_path">Custom <code>bin_path</code><a class="headerlink" href="#custom-bin_path" title="Anchor link to this section">&para;</a></h3>
 <p>Place generated assets in a directory other than the default <code>bin/</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">init</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">init</span><span class="p">(</span><span class="n">bin_path</span><span class="o">=</span><span class="s2">&quot;binaries&quot;</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">init</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">init</span><span class="p">(</span><span class="n">bin_path</span><span class="o">=</span><span class="s2">"binaries"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>The path is resolved relative to <code>project_root</code> (defaults to <code>Path.cwd()</code>).</p>
 <h3 id="service-imports">Service imports<a class="headerlink" href="#service-imports" title="Anchor link to this section">&para;</a></h3>
 <p>Primary imports are available at the package root:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">EzApplication</span><span class="p">,</span> <span class="n">EzQt_App</span><span class="p">,</span> <span class="n">init</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">EzApplication</span><span class="p">,</span> <span class="n">EzQt_App</span><span class="p">,</span> <span class="n">init</span>
 </span></code></pre></div>
 <p>Or from targeted submodules:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.services.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_settings_service</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.services.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_translation_service</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.services.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_settings_service</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app.services.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_translation_service</span>
 </span></code></pre></div>
 <h3 id="qss-and-theming">QSS and theming<a class="headerlink" href="#qss-and-theming" title="Anchor link to this section">&para;</a></h3>
 <p>All <code>.qss</code> files in <code>bin/themes/</code> are loaded automatically at runtime in alphabetical order:</p>
@@ -1836,28 +1947,28 @@ application is fully operational and ready for customization.</p>
 <details class="warning">
 <summary>Import error</summary>
 <p>Make sure you import from <code>ezqt_app</code> (underscore), not <code>ezqt-app</code> (hyphen):</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">EzApplication</span>  <span class="c1"># correct</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ezqt_app</span><span class="w"> </span><span class="kn">import</span> <span class="n">EzApplication</span>  <span class="c1"># correct</span>
 </span></code></pre></div>
 </details>
 <h3 id="pyside6-rcc-not-found">pyside6-rcc not found<a class="headerlink" href="#pyside6-rcc-not-found" title="Anchor link to this section">&para;</a></h3>
 <details class="warning">
 <summary><code>pyside6-rcc</code> not found</summary>
 <p>If <code>pyside6-rcc</code> is missing, <code>init()</code> raises a <code>ResourceCompilationError</code>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>ezqt_app.domain.errors.ResourceCompilationError: pyside6-rcc not found
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>ezqt_app.domain.errors.ResourceCompilationError: pyside6-rcc not found
 </span></code></pre></div>
 <p>Ensure PySide6 tools are installed and on <code>PATH</code>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">uv</label><label for="__tabbed_2_2">pip</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>uv<span class="w"> </span>add<span class="w"> </span>PySide6
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># or verify the executable is available:</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>PySide6.scripts.pyside6_tool<span class="w"> </span>rcc<span class="w"> </span>--version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>uv<span class="w"> </span>add<span class="w"> </span>PySide6
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># or verify the executable is available:</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>PySide6.scripts.pyside6_tool<span class="w"> </span>rcc<span class="w"> </span>--version
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>pip<span class="w"> </span>install<span class="w"> </span>PySide6
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="c1"># or verify the executable is available:</span>
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>python<span class="w"> </span>-m<span class="w"> </span>PySide6.scripts.pyside6_tool<span class="w"> </span>rcc<span class="w"> </span>--version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>pip<span class="w"> </span>install<span class="w"> </span>PySide6
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="c1"># or verify the executable is available:</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>python<span class="w"> </span>-m<span class="w"> </span>PySide6.scripts.pyside6_tool<span class="w"> </span>rcc<span class="w"> </span>--version
 </span></code></pre></div>
 </div>
 </div>
@@ -1868,7 +1979,7 @@ application is fully operational and ready for customization.</p>
 <details class="warning">
 <summary>Missing config or assets after <code>init</code></summary>
 <p>Re-run init with the force flag:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>ezqt<span class="w"> </span>init<span class="w"> </span>--force<span class="w"> </span>--verbose
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>ezqt-app<span class="w"> </span>init<span class="w"> </span>--force<span class="w"> </span>--verbose
 </span></code></pre></div>
 </details>
 <details class="warning">
@@ -1877,13 +1988,13 @@ application is fully operational and ready for customization.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">uv</label><label for="__tabbed_3_2">pip</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>uv<span class="w"> </span>sync
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>ezqt<span class="w"> </span>--version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>uv<span class="w"> </span>sync
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>ezqt-app<span class="w"> </span>--version
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>ezqt<span class="w"> </span>--version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>ezqt-app<span class="w"> </span>--version
 </span></code></pre></div>
 </div>
 </div>
@@ -1892,7 +2003,7 @@ application is fully operational and ready for customization.</p>
 <details class="warning">
 <summary>Qt import errors</summary>
 <p>Verify PySide6 is available in your active environment:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import PySide6; print(PySide6.__version__)&quot;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import PySide6; print(PySide6.__version__)"</span>
 </span></code></pre></div>
 </details>
 <details class="tip">
@@ -1901,12 +2012,12 @@ application is fully operational and ready for customization.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">uv</label><label for="__tabbed_4_2">pip</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">&quot;PySide6&gt;=6.7.3&quot;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"PySide6&gt;=6.11,&lt;7"</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;PySide6&gt;=6.7.3&quot;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"PySide6&gt;=6.11,&lt;7"</span>
 </span></code></pre></div>
 </div>
 </div>
@@ -2035,10 +2146,10 @@ application is fully operational and ready for customization.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
