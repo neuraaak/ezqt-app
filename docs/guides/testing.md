@@ -71,6 +71,14 @@ Tests default to Qt's offscreen platform, so a desktop is not required. Set
 `QT_QPA_PLATFORM` explicitly to override it when checking a display integration.
 CI installs the Linux Qt runtime libraries before running the suite.
 
+Startup preserves an explicitly configured `QT_QPA_PLATFORM`, including
+`offscreen`; platform defaults apply only when the variable is absent.
+
+The integration suite runs `ezqt-app init` in a temporary project and executes
+the generated `main.py` offscreen. It checks that the real application window
+is visible with the template's Home content, then exits the Qt event loop
+cleanly. A startup crash, missing content or timeout fails the test.
+
 ### Check Python 3.13 separately
 
 Keep the main Python 3.14 environment intact by selecting a separate environment.
