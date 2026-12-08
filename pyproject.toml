@@ -14,7 +14,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ezqt-app"
-version = "7.0.0"
+version = "7.0.1"
 description = "Lightweight framework based on PySide6 to quickly build modern desktop applications, with integrated resource, theme, and reusable component management."
 readme = "README.md"
 requires-python = ">=3.13"
@@ -45,7 +45,6 @@ dependencies = [
     "requests>=2.32.4,<3",
     "typer>=0.29.3,<0.30", # Typed commands and Rich help
     "rich>=14.0,<16",
-    "InquirerPy>=0.3.4,<0.4",
     "PyYAML>=6.0.2,<7",
     "ruamel.yaml>=0.19,<0.20",
     "colorama>=0.4.6,<0.5",

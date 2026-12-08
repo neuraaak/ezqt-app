@@ -79,13 +79,13 @@ class StartupConfig:
             self._configure_macos()
 
     def _configure_windows(self) -> None:
-        os.environ["QT_QPA_PLATFORM"] = "windows:dpiawareness=0"
+        os.environ.setdefault("QT_QPA_PLATFORM", "windows:dpiawareness=0")
 
     def _configure_linux(self) -> None:
-        os.environ["QT_QPA_PLATFORM"] = "xcb"
+        os.environ.setdefault("QT_QPA_PLATFORM", "xcb")
 
     def _configure_macos(self) -> None:
-        os.environ["QT_QPA_PLATFORM"] = "cocoa"
+        os.environ.setdefault("QT_QPA_PLATFORM", "cocoa")
 
     def _configure_project_root(self, project_root: Path | None = None) -> None:
         """Detect and register the project root with the config service."""
