@@ -148,3 +148,14 @@ class TestStartupConfig:
         # Should complete without error
         self._make_config()._configure_encoding()
         assert hasattr(sys.stdout, "encoding")
+
+
+@pytest.mark.parametrize("platform", ["win32", "linux", "darwin"])
+@pytest.mark.parametrize("backend", ["offscreen", "minimal"])
+def test_should_preserve_explicit_qt_platform(
+    monkeypatch: pytest.MonkeyPatch, platform: str, backend: str
+) -> None:
+    monkeypatch.setattr("sys.platform", platform)
+    monkeypatch.setenv("QT_QPA_PLATFORM", backend)
+    StartupConfig()._configure_system()
+    assert os.environ["QT_QPA_PLATFORM"] == backend
