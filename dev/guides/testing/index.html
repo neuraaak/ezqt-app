@@ -2284,6 +2284,12 @@ do not apply that gate. Run pytest directly to target a scope or a marker:</p>
 <p>Tests default to Qt's offscreen platform, so a desktop is not required. Set
 <code>QT_QPA_PLATFORM</code> explicitly to override it when checking a display integration.
 CI installs the Linux Qt runtime libraries before running the suite.</p>
+<p>Startup preserves an explicitly configured <code>QT_QPA_PLATFORM</code>, including
+<code>offscreen</code>; platform defaults apply only when the variable is absent.</p>
+<p>The integration suite runs <code>ezqt-app init</code> in a temporary project and executes
+the generated <code>main.py</code> offscreen. It checks that the real application window
+is visible with the template's Home content, then exits the Qt event loop
+cleanly. A startup crash, missing content or timeout fails the test.</p>
 <h3 id="check-python-313-separately">Check Python 3.13 separately<a class="headerlink" href="#check-python-313-separately" title="Anchor link to this section">&para;</a></h3>
 <p>Keep the main Python 3.14 environment intact by selecting a separate environment.
 For example, in PowerShell:</p>
