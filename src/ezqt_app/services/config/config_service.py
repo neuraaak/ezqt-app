@@ -204,6 +204,8 @@ class ConfigService(ConfigServiceProtocol):
         try:
             with open(config_file, encoding="utf-8") as f:
                 config_data = yaml.safe_load(f)
+            if not isinstance(config_data, dict):
+                raise ValueError("Expected a top-level YAML mapping")
 
             self._config_cache[config_name] = config_data
             self._config_files[config_name] = config_file
