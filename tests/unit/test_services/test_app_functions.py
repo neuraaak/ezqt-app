@@ -12,8 +12,10 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
 from pathlib import Path
+from unittest.mock import patch
 
 # Third-party imports
+import pytest
 import yaml
 
 # Local imports
@@ -56,6 +58,23 @@ class TestConfigServiceV5:
 
         assert loaded["app"]["name"] == "Test App"
         assert loaded["settings_panel"]["theme"]["default"] == "blue-gray:dark"
+
+    @pytest.mark.parametrize("document", ["- first\n- second", "42", "null", ""])
+    def test_non_mapping_is_reported_and_not_cached(
+        self, temp_project_root: Path, document: str
+    ) -> None:
+        config_file = temp_project_root / "bin" / "config" / "app.config.yaml"
+        config_file.parent.mkdir(parents=True, exist_ok=True)
+        config_file.write_text(document, encoding="utf-8")
+        self.service.set_project_root(temp_project_root)
+
+        with patch("ezqt_app.services.config.config_service.get_printer") as printer:
+            assert self.service.load_config("app") == {}
+            printer.return_value.error.assert_called_once()
+
+        assert "app" not in self.service.get_loaded_configs()
+        config_file.write_text("items: [first, second]", encoding="utf-8")
+        assert self.service.load_config("app") == {"items": ["first", "second"]}
 
     def test_should_return_empty_dict_when_config_file_is_missing(
         self, temp_project_root: Path
