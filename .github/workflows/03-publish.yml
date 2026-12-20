@@ -1,20 +1,8 @@
 name: 03 · Publish
 
-# Build + package on every mode; upload to PyPI only when `tag_action` is
-# `create` (a real release). Gating is keyed on the `tag_action` INPUT, never on
-# github.event_name: in a reusable workflow the event is inherited from the
-# caller (`push`), so an `event_name == 'workflow_call'` check never matches —
-# and an `event_name == 'workflow_dispatch'` escape hatch would let a manual run
-# from an arbitrary ref fire the irreversible PyPI upload. A manual dispatch
-# therefore defaults to `preview` and must opt in explicitly.
-#
-# A dispatch has no upstream CI gate (02-tag-sync runs 01-ci before calling us),
-# so the gate-equivalent step runs under `event_name == 'workflow_dispatch'` —
-# the one place that signal is the right one, since a workflow_call inherits the
-# caller's event and never matches.
-#
-# The FILENAME is what PyPI's Trusted Publisher matches: renaming this file
-# breaks OIDC until the publisher is re-registered.
+# The sole OIDC publisher, directly dispatched by 02 or manually for recovery.
+# create: verify tag/commit, validate/build, upload, then release docs.
+# preview (default): validate/build and docs preview, without upload or deploy.
 
 on:
   workflow_dispatch:
@@ -27,15 +15,14 @@ on:
         options:
           - preview
           - create
-  workflow_call:
-    inputs:
       version:
-        required: true
-        type: string
-      tag_action:
+        description: "Expected package version (optional for manual runs)"
         required: false
         type: string
-        default: preview # create | preview
+      expected_sha:
+        description: "Expected commit from 02 (optional for manual runs)"
+        required: false
+        type: string
 
 permissions: {}
 
@@ -59,6 +46,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verify the dispatched commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          if [ -n "$EXPECTED_SHA" ] && [ "$(git rev-parse HEAD)" != "$EXPECTED_SHA" ]; then
+            echo "::error::The dispatched ref moved since 02 validated it; rerun 02 on the new commit."
+            exit 1
+          fi
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -87,30 +83,39 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Version: $VERSION"
 
+      # A release must be built from the very commit its tag names. 02 tags
+      # the commit it checked out, so the cascade always agrees; a manual run
+      # dispatched from a branch could build a newer commit under an older
+      # tag. Recovery therefore dispatches from the tag itself (see README).
       - name: Verify release tag commit
         if: inputs.tag_action == 'create'
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
+          BUILD_REF: ${{ github.ref }}
         run: |
-          TAG_NAME="v$RELEASE_VERSION"
-          if ! git fetch --no-tags origin "refs/tags/$TAG_NAME"; then
-            echo "::error::Release tag $TAG_NAME is missing or could not be fetched"
+          TAG="v$RELEASE_VERSION"
+          if [ "$BUILD_REF" != "refs/tags/$TAG" ]; then
+            echo "::error::Release mode must be dispatched from the version tag $TAG."
             exit 1
           fi
-          TAG_COMMIT=$(git rev-parse --verify "FETCH_HEAD^{commit}")
+          if ! git fetch --no-tags --depth=1 origin "+refs/tags/$TAG:refs/tags/$TAG"; then
+            echo "::error::Tag $TAG not found: a release is published only from an existing version tag."
+            exit 1
+          fi
+          TAG_COMMIT=$(git rev-parse "refs/tags/$TAG^{commit}")
           HEAD_COMMIT=$(git rev-parse HEAD)
-          if [ "$HEAD_COMMIT" != "$TAG_COMMIT" ]; then
-            echo "::error::Checkout $HEAD_COMMIT does not match $TAG_NAME ($TAG_COMMIT)"
+          if [ "$TAG_COMMIT" != "$HEAD_COMMIT" ]; then
+            echo "::error::Build commit $HEAD_COMMIT is not $TAG ($TAG_COMMIT). To recover a failed upload, dispatch this workflow from the tag $TAG."
             exit 1
           fi
+          echo "Build commit matches $TAG ($TAG_COMMIT)"
 
       - name: Install Qt runtime libraries
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libegl1 libopengl0 libgl1 libxkbcommon0 libdbus-1-3
 
-      # Gate-equivalent for a manual dispatch only: on the cascade path 01-ci
-      # already proved this exact commit, so re-running it would be waste.
+      # Revalidate every dispatch, including manual recovery. Never trust an
+      # input claiming CI passed to bypass the quality gate.
       - name: Verify the dispatch gate passes
-        if: github.event_name == 'workflow_dispatch'
         run: uv run --frozen poe check
 
       - name: Build package
@@ -164,6 +169,9 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    concurrency:
+      group: pypi-upload
+      cancel-in-progress: false
     environment:
       name: pypi
       url: https://pypi.org/project/${{ env.PACKAGE_NAME }}/${{ needs.validate.outputs.version }}/
@@ -179,16 +187,10 @@ jobs:
         with:
           verbose: true
           # Replay-safe: 02-tag-sync creates the tag before this job runs, so a
-          # release whose upload failed is recovered by dispatching 03 at the tag.
+          # release whose upload failed is recovered by dispatching 03 again.
           # Without this, the replay would 409 on the already-present version.
           skip-existing: true
-          # Attestations disabled: when called as a reusable workflow from
-          # 02-tag-sync.yml, the OIDC token's Build Config URI reflects the
-          # caller rather than this workflow, causing PyPI Trusted Publisher
-          # verification to fail.
-          # Exit condition: re-enable once PyPI matches the called workflow's
-          # job_workflow_ref rather than the caller's.
-          attestations: false
+          attestations: true
 
       - name: Summary
         run: |
@@ -196,3 +198,17 @@ jobs:
           echo "- **Package**: ${{ env.PACKAGE_NAME }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Version**: ${{ needs.validate.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- **URL**: https://pypi.org/project/${{ env.PACKAGE_NAME }}/${{ needs.validate.outputs.version }}/" >> "$GITHUB_STEP_SUMMARY"
+
+  docs:
+    name: Docs
+    needs: [validate, publish]
+    if: |
+      always() && needs.validate.result == 'success' &&
+      ( inputs.tag_action == 'preview' ||
+        ( inputs.tag_action == 'create' && needs.publish.result == 'success' ) )
+    permissions:
+      contents: write
+    uses: ./.github/workflows/04-docs.yml
+    with:
+      version: ${{ needs.validate.outputs.version }}
+      tag_action: ${{ inputs.tag_action }}

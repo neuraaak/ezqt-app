@@ -1,15 +1,8 @@
 name: 02 · Tag Sync
 
-# Release orchestrator. On push to main it runs CI as the release gate, decides
-# a three-state `tag_action` (create | skip | preview), creates the immutable
-# release tag on `create`, then cascades to 03-publish and 04-docs via `uses:`.
-#
-# A single orchestrator is required because a tag pushed by GITHUB_TOKEN does not
-# trigger another workflow (loop protection): we call 03/04 directly.
-#
-# The tag is created BEFORE publish runs, so a release whose upload failed shows
-# `skip` on a re-run of this workflow. Recovery is a manual dispatch of
-# 03-publish with `tag_action: create` — the upload is replay-safe.
+# CI gate -> immutable tag decision -> dispatch 03 as a separate run.
+# GITHUB_TOKEN tag pushes do not trigger workflows, but workflow_dispatch does.
+# 03 owns build/upload and subsequent docs for create/preview; skip stays here.
 
 on:
   push:
@@ -104,32 +97,42 @@ jobs:
           echo "- **Version**: ${{ steps.version.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Tag**: ${{ steps.gate.outputs.tag_name }}" >> "$GITHUB_STEP_SUMMARY"
 
-  # Publish is irreversible → runs before docs. Not called on `skip` (already
-  # published); on `preview` it builds + packages only (no upload).
   publish:
     name: Publish (PyPI)
     needs: tag-sync
     if: needs.tag-sync.outputs.tag_action != 'skip'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     permissions:
-      contents: read
-      id-token: write # OIDC trusted publishing — no secrets passed
-    uses: ./.github/workflows/03-publish.yml
-    with:
-      version: ${{ needs.tag-sync.outputs.version }}
-      tag_action: ${{ needs.tag-sync.outputs.tag_action }}
+      actions: write # dispatch 03 with the automatically supplied GITHUB_TOKEN
+    steps:
+      - name: Create publish workflow run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG_ACTION: ${{ needs.tag-sync.outputs.tag_action }}
+          VERSION: ${{ needs.tag-sync.outputs.version }}
+          TAG_NAME: ${{ needs.tag-sync.outputs.tag_name }}
+          SOURCE_REF: ${{ github.ref_name }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          if [ "$TAG_ACTION" = "create" ]; then
+            TARGET_REF="$TAG_NAME"
+          else
+            TARGET_REF="$SOURCE_REF"
+          fi
+          gh workflow run 03-publish.yml --repo "$GH_REPO" --ref "$TARGET_REF" \
+            -f tag_action="$TAG_ACTION" -f version="$VERSION" -f expected_sha="$EXPECTED_SHA"
+          echo "### Publish workflow dispatched" >> "$GITHUB_STEP_SUMMARY"
+          echo "03 runs separately on $TARGET_REF ($TAG_ACTION). Its result determines publication and docs success." >> "$GITHUB_STEP_SUMMARY"
 
   docs:
     name: Docs
-    needs: [tag-sync, publish]
-    if: |
-      always() &&
-      needs.tag-sync.result == 'success' &&
-      ( needs.tag-sync.outputs.tag_action == 'skip' ||
-        needs.tag-sync.outputs.tag_action == 'preview' ||
-        needs.publish.result == 'success' )
+    needs: tag-sync
+    if: needs.tag-sync.outputs.tag_action == 'skip'
     permissions:
-      contents: write # mike pushes the built docs to the gh-pages branch
+      contents: write # mike pushes unreleased docs; create/preview are owned by 03
     uses: ./.github/workflows/04-docs.yml
     with:
       version: ${{ needs.tag-sync.outputs.version }}
-      tag_action: ${{ needs.tag-sync.outputs.tag_action }}
+      tag_action: skip
