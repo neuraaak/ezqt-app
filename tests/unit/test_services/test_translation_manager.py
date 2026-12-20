@@ -254,14 +254,14 @@ class TestTranslationManagerPendingCount:
         manager.translation_started.connect(lambda: started.append(True))
         manager.translation_finished.connect(lambda: finished.append(True))
         with patch(
-            "ezqt_app.services.translation.auto_translator.threading.Thread"
+            "ezqt_app.services.translation.auto_translator.ThreadPoolExecutor.submit"
         ) as thread:
             for _ in range(2):
                 if qt_path:
                     assert EzTranslator(manager).translate("EzQt_App", "Hello") is None
                 else:
                     assert manager.translate("Hello") == "Hello"
-        thread.return_value.start.assert_called_once()
+        thread.assert_called_once()
         assert manager._pending_auto_translations == 1
         manager.auto_translator.translation_job_ready.emit(
             "unrelated", "ignored", "en", "fr"
@@ -287,12 +287,12 @@ class TestTranslationManagerPendingCount:
         manager.enable_auto_translation()
         manager.auto_save_translations = save
         with patch(
-            "ezqt_app.services.translation.auto_translator.threading.Thread"
+            "ezqt_app.services.translation.auto_translator.ThreadPoolExecutor.submit"
         ) as thread:
             manager.translate("Hello")
             manager.load_language_by_code("de")
             manager.translate("Hello")
-        assert thread.return_value.start.call_count == 2
+        assert thread.call_count == 2
         assert manager._pending_auto_translations == 2
         manager.auto_translator.translation_job_ready.emit(
             "Hello", "Bonjour", "en", "fr"

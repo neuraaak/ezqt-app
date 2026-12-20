@@ -16,6 +16,7 @@ import json
 import threading
 import time
 from abc import ABC, abstractmethod
+from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -26,7 +27,7 @@ from pydantic import BaseModel, ConfigDict, RootModel, ValidationError
 from PySide6.QtCore import QObject, Signal
 
 # Local imports
-from ...utils.diagnostics import warn_tech, warn_user
+from ...utils.diagnostics import warn_tech
 from ...utils.printer import get_printer
 
 
@@ -354,14 +355,9 @@ class TranslationCache:
 class AutoTranslator(QObject):
     """Automatic translation manager (disabled by default).
 
-    Each call to :meth:`translate` spawns a lightweight daemon thread that
-    performs the HTTP round-trip in the background.  Signals are emitted from
-    that thread; Qt automatically delivers them via a queued connection to
-    slots that live in the main thread, so the UI is never blocked.
-
-    A ``_pending`` set (guarded by ``_lock``) deduplicates in-flight requests:
-    if the same source string is requested while a thread for it is still
-    running, no second thread is spawned.
+    Unique jobs use a bounded pool and a bounded admission count. Saturation
+    rejects immediately; callers may retry later. Cleanup rejects new work,
+    cancels queued jobs and lets an active HTTP request finish within its timeout.
     """
 
     translation_started = Signal(str, str, str)
@@ -370,8 +366,22 @@ class AutoTranslator(QObject):
     translation_job_ready = Signal(str, str, str, str)
     translation_job_error = Signal(str, str, str, str)
 
-    def __init__(self, cache_dir: Path | None = None):
+    def __init__(
+        self,
+        cache_dir: Path | None = None,
+        *,
+        max_workers: int = 4,
+        max_pending: int = 64,
+    ):
         super().__init__()
+        if max_workers < 1 or max_pending < 1:
+            raise ValueError("Worker and pending limits must be positive")
+        self._executor = ThreadPoolExecutor(
+            max_workers=max_workers, thread_name_prefix="ez-translate"
+        )
+        self._capacity = threading.BoundedSemaphore(max_pending)
+        self._stop = threading.Event()
+        self._cache_lock = threading.RLock()
         if cache_dir is None:
             cache_dir = Path.home() / ".ezqt" / "cache"
         cache_dir.mkdir(parents=True, exist_ok=True)
@@ -405,13 +415,14 @@ class AutoTranslator(QObject):
         If *source_lang* equals *target_lang* the method returns *text*
         immediately (identity translation — no HTTP request is made).
         If *text* is already cached the cached value is returned immediately.
-        Otherwise a daemon thread is started and ``None`` is returned; the
+        Otherwise a bounded worker job is submitted and ``None`` is returned; the
         caller receives the result via :attr:`translation_ready`.
         """
         if source_lang == target_lang:
             return text
 
-        cached = self.cache.get(text, source_lang, target_lang)
+        with self._cache_lock:
+            cached = self.cache.get(text, source_lang, target_lang)
         if cached:
             return cached
 
@@ -419,64 +430,77 @@ class AutoTranslator(QObject):
         with self._lock:
             if job in self._pending:
                 return None
-            self._pending.add(job)
+            admitted = not self._stop.is_set() and self._capacity.acquire(
+                blocking=False
+            )
+            if admitted:
+                self._pending.add(job)
+        if not admitted:
+            self._emit_error(job, "Translation queue full or translator shut down")
+            return None
 
-        t = threading.Thread(
-            target=self._do_translate,
-            args=(text, source_lang, target_lang),
-            daemon=True,
-            name=f"ez-translate:{text[:30]}",
-        )
-        self.translation_started.emit(text, source_lang, target_lang)
+        # Notify on the caller's thread before a fast worker can finish.
+        self.translation_started.emit(*job)
         try:
-            t.start()
-        except Exception as error:
             with self._lock:
-                self._pending.discard((text, source_lang, target_lang))
-            self.translation_job_error.emit(text, str(error), source_lang, target_lang)
-            self.translation_error.emit(text, str(error))
+                if self._stop.is_set():
+                    raise RuntimeError("Translator shut down")
+                future = self._executor.submit(self._do_translate, *job)
+        except Exception as error:
+            self._complete_job(job, str(error))
+        else:
+            future.add_done_callback(lambda outcome: self._job_done(job, outcome))
         return None
+
+    def _emit_error(self, job: tuple[str, str, str], error: str) -> None:
+        text, source, target = job
+        self.translation_job_error.emit(text, error, source, target)
+        self.translation_error.emit(text, error)
+
+    def _complete_job(
+        self, job: tuple[str, str, str], error: str | None = None
+    ) -> None:
+        with self._lock:
+            self._pending.discard(job)
+        self._capacity.release()
+        if error is not None:
+            self._emit_error(job, error)
+
+    def _job_done(self, job: tuple[str, str, str], future: Future[None]) -> None:
+        error = "Translation cancelled" if future.cancelled() else future.exception()
+        self._complete_job(job, str(error) if error is not None else None)
 
     def _do_translate(self, text: str, source_lang: str, target_lang: str) -> None:
         """Blocking translation worker — runs in a background daemon thread."""
-        try:
-            for provider in self.providers:
-                try:
-                    translation = provider.translate(text, source_lang, target_lang)
-                    if translation:
+        for provider in tuple(self.providers):
+            if self._stop.is_set():
+                break
+            try:
+                translation = provider.translate(text, source_lang, target_lang)
+                if self._stop.is_set():
+                    break
+                if translation:
+                    with self._cache_lock:
                         self.cache.set(
                             text, source_lang, target_lang, translation, provider.name
                         )
-                        get_printer().debug_msg(
-                            "[TranslationService] Automatic translation "
-                            f"({provider.name}): '{text}' -> '{translation}'"
-                        )
-                        # Signal is delivered to the main thread via queued connection.
-                        self.translation_job_ready.emit(
-                            text, translation, source_lang, target_lang
-                        )
-                        self.translation_ready.emit(text, translation)
-                        return
-                    time.sleep(provider.rate_limit_delay)
-                except Exception as e:
-                    warn_tech(
-                        code="translation.worker.provider_failed",
-                        message=f"Translation error with {provider.name}",
-                        error=e,
+                    self.translation_job_ready.emit(
+                        text, translation, source_lang, target_lang
                     )
-
-            warn_user(
-                code="translation.auto.failed",
-                user_message=f"Automatic translation failed: '{text}'",
-                log_message=f"All providers failed for '{text}'",
-            )
-            self.translation_job_error.emit(
-                text, "No translation found", source_lang, target_lang
-            )
-            self.translation_error.emit(text, "No translation found")
-        finally:
-            with self._lock:
-                self._pending.discard((text, source_lang, target_lang))
+                    self.translation_ready.emit(text, translation)
+                    return
+                if self._stop.wait(provider.rate_limit_delay):
+                    break
+            except Exception as error:
+                warn_tech(
+                    code="translation.worker.provider_failed",
+                    message=f"Translation error with {provider.name}",
+                    error=error,
+                )
+        error = (
+            "Translation cancelled" if self._stop.is_set() else "No translation found"
+        )
+        self._emit_error((text, source_lang, target_lang), error)
 
     def translate_sync(
         self, text: str, source_lang: str, target_lang: str
@@ -514,7 +538,8 @@ class AutoTranslator(QObject):
         if not self.enabled:
             return None
 
-        cached = self.cache.get(text, source_lang, target_lang)
+        with self._cache_lock:
+            cached = self.cache.get(text, source_lang, target_lang)
         if cached:
             return cached
 
@@ -522,9 +547,10 @@ class AutoTranslator(QObject):
             try:
                 translation = provider.translate(text, source_lang, target_lang)
                 if translation:
-                    self.cache.set(
-                        text, source_lang, target_lang, translation, provider.name
-                    )
+                    with self._cache_lock:
+                        self.cache.set(
+                            text, source_lang, target_lang, translation, provider.name
+                        )
                     return translation
                 time.sleep(provider.rate_limit_delay)
             except Exception as e:
@@ -589,31 +615,40 @@ class AutoTranslator(QObject):
             )
 
     def clear_cache(self) -> None:
-        self.cache.cache_data.clear()
-        self.cache.save_cache()
-        get_printer().debug_msg("[TranslationService] Translation cache cleared")
+        with self._cache_lock:
+            self.cache.cache_data.clear()
+            self.cache.save_cache()
+            get_printer().debug_msg("[TranslationService] Translation cache cleared")
 
     def get_cache_stats(self) -> dict[str, Any]:
-        stats: dict[str, Any] = {
-            "total_entries": len(self.cache.cache_data),
-            "cache_file": str(self.cache.cache_file),
-            "max_age_days": self.cache.max_age_days,
-        }
-        provider_stats: dict[str, int] = {}
-        for entry_raw in self.cache.cache_data.values():
-            try:
-                entry = _TranslationCacheEntrySchema.model_validate(entry_raw)
-                p = entry.provider
-            except ValidationError:
-                p = "invalid"
-            provider_stats[p] = provider_stats.get(p, 0) + 1
-        stats["by_provider"] = provider_stats
-        return stats
+        with self._cache_lock:
+            stats: dict[str, Any] = {
+                "total_entries": len(self.cache.cache_data),
+                "cache_file": str(self.cache.cache_file),
+                "max_age_days": self.cache.max_age_days,
+            }
+            provider_stats: dict[str, int] = {}
+            for entry_raw in self.cache.cache_data.values():
+                try:
+                    entry = _TranslationCacheEntrySchema.model_validate(entry_raw)
+                    p = entry.provider
+                except ValidationError:
+                    p = "invalid"
+                provider_stats[p] = provider_stats.get(p, 0) + 1
+            stats["by_provider"] = provider_stats
+            return stats
 
     def cleanup(self) -> None:
-        # Background threads are daemon threads — they exit automatically when
-        # the process exits.  We only need to flush the on-disk cache.
-        self.cache.clear_expired()
+        """Cancel queued jobs without blocking Qt; active HTTP calls time out.
+
+        This translator cannot be restarted after cleanup. Each admitted job
+        still emits exactly one result or error so pending indicators settle.
+        """
+        with self._lock:
+            self._stop.set()
+        self._executor.shutdown(wait=False, cancel_futures=True)
+        with self._cache_lock:
+            self.cache.clear_expired()
 
 
 # ///////////////////////////////////////////////////////////////

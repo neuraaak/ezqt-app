@@ -326,6 +326,7 @@ def isolate_translation_cache(tmp_path: Path, monkeypatch):
     for manager in managers:
         manager.auto_translation_enabled = False
         manager.auto_translator.enabled = False
+        manager.auto_translator.cleanup()
         if QCoreApplication.instance() is not None:
             for translator in (manager.translator, manager._ez_translator):
                 if isinstance(translator, QTranslator):

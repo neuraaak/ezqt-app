@@ -47,7 +47,7 @@ by any widget:
 
 - **Cache hit** — returns the translation immediately from the in-memory `_ts_translations` dictionary.
 - **Identity** — when the current language equals the source language (`en` by default), returns `source_text` as-is and persists the identity mapping to the source `.ts` file.
-- **Cache miss** — dispatches an async translation request (daemon thread) via `AutoTranslator` and returns `None` so Qt falls back to the source text for the current render cycle. When the translation arrives, `LanguageChange` is re-emitted and widgets retranslate automatically.
+- **Cache miss** — submits an async translation request to a bounded worker pool via `AutoTranslator` and returns `None` so Qt falls back to the source text for the current render cycle. When the translation arrives, `LanguageChange` is re-emitted and widgets retranslate automatically.
 
 `EzTranslator` is installed once at `TranslationManager` init and is never removed,
 even during language switches (only the `.qm`-backed translator is swapped).
@@ -97,3 +97,18 @@ Available provider implementations:
 to the active `.ts` file and the `.qm` is recompiled via `pyside6-lrelease`.
 Widget registration and string collection are local workflow features and can remain
 enabled independently.
+
+
+### Automatic translation capacity
+
+`AutoTranslator(cache_dir=None, max_workers=4, max_pending=64)` admits at most
+64 unique jobs, including running jobs, and uses at most four HTTP workers.
+Identity translations and cache hits return immediately. Duplicate jobs share
+one lifecycle. At capacity, requests return `None` and emit a translation error
+without a dispatch event; the UI retains its source text and may retry later.
+
+`cleanup()` rejects new jobs, cancels queued jobs, and signals running workers
+to stop before the next provider. It does not block the GUI; an HTTP request
+already in progress finishes within its provider timeout (10 seconds by default).
+Every admitted job produces one result or error. Cleanup is final: create a new
+translator for a new application lifecycle.
