@@ -295,3 +295,40 @@ def isolate_config_service_root(temp_project_root: Path):
         yield
     finally:
         ServiceRegistry.reset(ConfigService)
+
+
+@pytest.fixture(autouse=True)
+def isolate_translation_cache(tmp_path: Path, monkeypatch):
+    """Keep translation caches, catalogs and installed translators test-local."""
+    from PySide6.QtCore import QCoreApplication, QTranslator
+
+    from ezqt_app.services._registry import ServiceRegistry
+    from ezqt_app.services.translation.auto_translator import AutoTranslator
+    from ezqt_app.services.translation.manager import TranslationManager
+
+    test_home = tmp_path / "home"
+    test_home.mkdir()
+    catalogs = tmp_path / "catalogs"
+    catalogs.mkdir()
+    monkeypatch.setattr(Path, "home", lambda: test_home)
+    ServiceRegistry.reset(TranslationManager)
+    ServiceRegistry.reset(AutoTranslator)
+    managers = []
+    initialize = TranslationManager.__init__
+
+    def isolated_init(manager):
+        initialize(manager)
+        manager.translations_dir = catalogs
+        managers.append(manager)
+
+    monkeypatch.setattr(TranslationManager, "__init__", isolated_init)
+    yield
+    for manager in managers:
+        manager.auto_translation_enabled = False
+        manager.auto_translator.enabled = False
+        if QCoreApplication.instance() is not None:
+            for translator in (manager.translator, manager._ez_translator):
+                if isinstance(translator, QTranslator):
+                    QCoreApplication.removeTranslator(translator)
+    ServiceRegistry.reset(TranslationManager)
+    ServiceRegistry.reset(AutoTranslator)
