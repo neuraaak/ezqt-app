@@ -474,6 +474,10 @@ class TranslationManager(QObject):
             # will emit translation_ready later.
             if result is None:
                 self._increment_pending()
+            else:
+                self._ts_translations[text] = result
+                self._persist_translation(text, result)
+                return result
 
         return text
 

@@ -228,3 +228,14 @@ class TestTranslationManagerPendingCount:
         manager._increment_pending()
         manager._on_auto_translation_ready("Hello", "Bonjour")
         assert manager._pending_auto_translations == 0
+
+    def test_should_return_warm_auto_translation_cache_without_pending_job(self):
+        manager = TranslationManager()
+        manager.current_language = "fr"
+        manager.enable_auto_translation()
+        manager.auto_translator.cache.set("Hello", "en", "fr", "Bonjour", "offline")
+        with patch.object(manager.auto_translator, "_do_translate") as worker:
+            assert manager.translate("Hello") == "Bonjour"
+        worker.assert_not_called()
+        assert manager._pending_auto_translations == 0
+        assert manager._ts_translations["Hello"] == "Bonjour"
