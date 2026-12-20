@@ -82,3 +82,59 @@ def test_publish_checks_wheel_contents(complete: bool, tmp_path: Path) -> None:
         [sys.executable, "-c", script], cwd=tmp_path, check=False, capture_output=True
     )
     assert result.returncode == (0 if complete else 1), result.stderr
+
+
+@pytest.mark.parametrize("tag_kind", ["lightweight", "annotated", "missing"])
+@pytest.mark.parametrize("matching", [True, False])
+def test_publish_requires_checkout_at_release_tag(tmp_path, tag_kind, matching):
+    git_executable = shutil.which("git")
+    assert git_executable
+    bash = (
+        str(Path(git_executable).resolve().parents[1] / "bin/bash.exe")
+        if sys.platform == "win32"
+        else shutil.which("bash")
+    )
+    assert bash
+    source = tmp_path / "source"
+    source.mkdir()
+
+    def git(*args, cwd=source):
+        return subprocess.run(
+            [git_executable, *args], cwd=cwd, check=True, capture_output=True, text=True
+        )
+
+    git("init")
+    git("config", "user.name", "Release test")
+    git("config", "user.email", "test@example.com")
+    git("commit", "--allow-empty", "-m", "release")
+    if tag_kind == "annotated":
+        git("tag", "-a", "v1.2.3", "-m", "release")
+    elif tag_kind == "lightweight":
+        git("tag", "v1.2.3")
+    if not matching:
+        git("commit", "--allow-empty", "-m", "unreleased")
+    checkout = tmp_path / "checkout"
+    git("clone", str(source), str(checkout))
+    result = subprocess.run(
+        [bash, "-e", "-c", _step("03-publish.yml", "Verify release tag commit")],
+        cwd=checkout,
+        env={**os.environ, "RELEASE_VERSION": "1.2.3"},
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == (0 if matching and tag_kind != "missing" else 1), (
+        result.stderr
+    )
+
+
+def test_publish_checks_tag_before_building_for_every_create_run():
+    workflow = yaml.safe_load((WORKFLOWS / "03-publish.yml").read_text())
+    steps = workflow["jobs"]["validate"]["steps"]
+    gate = next(
+        step for step in steps if step.get("name") == "Verify release tag commit"
+    )
+    assert gate["if"] == "inputs.tag_action == 'create'"
+    assert steps.index(gate) < next(
+        i for i, step in enumerate(steps) if step.get("name") == "Build package"
+    )

@@ -49,4 +49,11 @@ The numbered workflows run the same Poe tasks and test Python 3.13 and 3.14.
 Release tags are immutable. Configure the PyPI trusted publisher for
 `03-publish.yml` and the `pypi` environment before publishing.
 
+To recover a failed PyPI upload, dispatch `03-publish.yml` with the immutable
+version tag as the selected ref (for example `gh workflow run 03-publish.yml
+--ref v7.0.1 -f tag_action=create`). Every publishing run verifies that the
+checkout matches the commit behind `v<project.version>` before building. A
+missing tag or a different commit fails validation. Use `preview` for builds
+from other revisions; never move a release tag to recover an upload.
+
 See [Testing](testing.md) and the [API reference](../api/index.md).
