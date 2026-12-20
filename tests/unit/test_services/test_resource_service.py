@@ -100,3 +100,16 @@ class TestResourceService:
             ResourceService.load_fonts_resources(app=False)
 
         add_font.assert_not_called()
+
+
+def test_should_resolve_segoe_to_system_or_bundled_fallback(qt_application):
+    from PySide6.QtGui import QFont, QFontDatabase, QFontInfo
+
+    from ezqt_app.services.application.resource_service import ResourceService
+
+    assert qt_application is not None
+    ResourceService.load_fonts_resources()
+    assert "DejaVu Sans" in QFontDatabase.families()
+    assert "dejavu sans" in [name.lower() for name in QFont.substitutes("Segoe UI")]
+    expected = "Segoe UI" if "Segoe UI" in QFontDatabase.families() else "DejaVu Sans"
+    assert QFontInfo(QFont("Segoe UI", 10)).family() == expected

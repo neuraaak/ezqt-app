@@ -7,8 +7,7 @@ Minimum coverage threshold is **70%** (with branch coverage enabled).
 !!! info "Auto-generated"
     In production, this report is generated in CI before the documentation build.
 
-To generate the report locally:
+    To generate the report locally, run `uv run poe docs-coverage`: it writes
+    the HTML report to `docs/coverage/report/`, which the frame below embeds.
 
-```bash
-pytest --cov=src/ --cov-report=html
-```
+<iframe src="coverage/report/index.html" title="Coverage report" style="width: 100%; height: 80vh; border: none;"></iframe>

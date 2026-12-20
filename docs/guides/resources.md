@@ -182,3 +182,15 @@ is invoked by `init()`, and on the first attribute access of an accessor.
 - [Icon sets](icon-sets.md) — Lucide, Material and other Iconify sets
 - [API Reference — Application Layer](../api/reference/application.md) — `InitOptions`, `InitService`
 - [Examples](../examples/index.md) — working code snippets
+
+## Font redistribution
+
+EzQt App bundles unmodified DejaVu Sans Regular, Bold, Oblique and Bold Oblique
+under the Bitstream Vera font license (DejaVu changes are public domain).
+The distribution includes `resources/fonts/LICENSE-DejaVu.txt` and per-file
+provenance and hashes in `resources/fonts/README.md`. These notices accompany
+the wheel and source distribution; the fonts are not covered by the MIT license.
+
+System Segoe UI is preferred when installed. When it is absent, Qt substitutes
+the bundled DejaVu Sans. No Microsoft Segoe UI font files are distributed.
+Custom fonts in `bin/fonts/` need their own redistribution permission.

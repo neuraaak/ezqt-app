@@ -56,8 +56,25 @@ Release tags are immutable. Configure the PyPI trusted publisher for
 To recover a failed PyPI upload, dispatch `03-publish.yml` with the immutable
 version tag as the selected ref (for example `gh workflow run 03-publish.yml
 --ref v7.0.1 -f tag_action=create`). Every publishing run verifies that the
-checkout matches the commit behind `v<project.version>` before building. A
+selected ref is the version tag and the checkout matches the commit behind `v<project.version>` before building. A
 missing tag or a different commit fails validation. Use `preview` for builds
 from other revisions; never move a release tag to recover an upload.
 
 See [Testing](testing.md) and the [API reference](../api/index.md).
+
+The site uses Zensical with the compatible `mkdocs.yml` configuration. Search
+and section indexes are built in; mkdocstrings generates the API reference.
+Coverage is embedded from `docs/coverage/report/`. Versioned deployments use
+the Zensical-compatible `squidfunk/mike` fork in the separate `deploy` group
+(pinned in `uv.lock`) until Zensical provides native versioning.
+
+`02-tag-sync` dispatches `03-publish` as a separate workflow run using
+`GITHUB_TOKEN` with `actions: write`. Follow that run for build, upload and
+documentation results. `03-publish` revalidates every dispatch, checks the
+expected commit when supplied, and enables PyPI attestations from the direct
+OIDC publisher. Release docs run only after a successful upload; preview builds
+also exercise docs without pushing. The `skip` path deploys docs from `02`.
+
+Between releases, the docs workflow refreshes `/unreleased/` from main and
+removes the previous `dev` snapshot after a successful deployment. Release docs
+remain under `/<version>/`, with `/latest/` pointing to the latest release.

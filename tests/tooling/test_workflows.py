@@ -70,6 +70,12 @@ def test_publish_checks_wheel_contents(complete: bool, tmp_path: Path) -> None:
         if complete:
             for name in (
                 "py.typed",
+                "resources/fonts/LICENSE-DejaVu.txt",
+                "resources/fonts/README.md",
+                "resources/fonts/DejaVuSans.ttf",
+                "resources/fonts/DejaVuSans-Bold.ttf",
+                "resources/fonts/DejaVuSans-Oblique.ttf",
+                "resources/fonts/DejaVuSans-BoldOblique.ttf",
                 "resources/base_resources_rc.py",
                 "resources/config/app.config.yaml",
                 "resources/themes/global.qss",
@@ -118,7 +124,7 @@ def test_publish_requires_checkout_at_release_tag(tmp_path, tag_kind, matching):
     result = subprocess.run(
         [bash, "-e", "-c", _step("03-publish.yml", "Verify release tag commit")],
         cwd=checkout,
-        env={**os.environ, "RELEASE_VERSION": "1.2.3"},
+        env={**os.environ, "RELEASE_VERSION": "1.2.3", "BUILD_REF": "refs/tags/v1.2.3"},
         check=False,
         capture_output=True,
         text=True,
@@ -152,3 +158,20 @@ def test_ci_covers_python_floor_latest_and_desktop_smoke():
     assert any(
         step.get("run") == "uv run --frozen poe test-smoke" for step in smoke["steps"]
     )
+
+
+def test_publish_dispatch_owns_docs_and_attestations():
+    orchestrator = yaml.safe_load((WORKFLOWS / "02-tag-sync.yml").read_text())
+    publisher = yaml.safe_load((WORKFLOWS / "03-publish.yml").read_text())
+    dispatch = orchestrator["jobs"]["publish"]
+    assert dispatch["permissions"] == {"actions": "write"}
+    assert '--ref "$TARGET_REF"' in dispatch["steps"][0]["run"]
+    assert (
+        orchestrator["jobs"]["docs"]["if"]
+        == "needs.tag-sync.outputs.tag_action == 'skip'"
+    )
+    assert "workflow_call" not in publisher.get("on", publisher.get(True, {}))
+    steps = publisher["jobs"]["publish"]["steps"]
+    upload = next(step for step in steps if step.get("name") == "Publish (OIDC)")
+    assert upload["with"]["attestations"] is True
+    assert publisher["jobs"]["docs"]["needs"] == ["validate", "publish"]

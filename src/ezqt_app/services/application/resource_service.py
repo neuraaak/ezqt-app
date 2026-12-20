@@ -11,7 +11,7 @@ from __future__ import annotations
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
 # Third-party imports
-from PySide6.QtGui import QFontDatabase
+from PySide6.QtGui import QFont, QFontDatabase
 
 from ...utils.printer import get_printer
 from ...utils.runtime_paths import get_bin_path
@@ -57,6 +57,12 @@ class ResourceService:
                     )
                 else:
                     printer.action(f"[System] Font loaded from {source}: {font.stem}.")
+
+        # Qt checks the requested system family before its substitutes. Keep
+        # Segoe UI on Windows without redistributing Microsoft's font files.
+        if not app:
+            QFont.insertSubstitution("Segoe UI", "DejaVu Sans")
+            QFont.insertSubstitution("Segoe UI Semibold", "DejaVu Sans")
 
         # Recurse to also load application-level fonts
         if not app:
