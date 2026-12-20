@@ -83,9 +83,14 @@ def setup_project(base_path: str | None = None) -> bool:
 
 def generate_assets() -> bool:
     """Generate all required asset files."""
+    from ...utils.runtime_paths import get_bin_path
     from ..application.file_service import FileService
+    from ..config import get_config_service
 
-    return FileService().generate_all_assets()
+    return FileService(
+        base_path=get_config_service().project_root,
+        bin_path=get_bin_path(),
+    ).generate_all_assets()
 
 
 def configure_startup() -> None:
