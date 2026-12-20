@@ -6,7 +6,7 @@ name: 04 · Docs
 #   build → pull requests only: `zensical build --strict`, no write permission.
 #   docs  → the cascade from 02-tag-sync, keyed on the `tag_action` INPUT:
 #             create  → mike deploy <version> + move `latest` alias
-#             skip    → mike deploy `dev` alias (state of main between releases)
+#             skip    → mike deploy `unreleased` alias (state of main between releases)
 #             preview → mike deploy WITHOUT --push (validate the config only)
 #
 # The deploy job is gated on the input alone, so a pull request — which supplies
@@ -25,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_action:
-        description: "create = deploy + move `latest` (pushes) | skip = deploy `dev` | preview = build only"
+        description: "create = deploy + move `latest` (pushes) | skip = deploy `unreleased` | preview = build only"
         required: true
         type: choice
         default: preview
@@ -146,10 +146,16 @@ jobs:
           uv run --no-sync mike deploy --push --update-aliases "$DOCS_VERSION" latest
           uv run --no-sync mike set-default --push latest
 
-      # skip → refresh the `dev` alias so main stays visible between releases.
-      - name: Deploy dev docs (skip)
+      # skip → refresh the `unreleased` alias so main stays visible between releases.
+      - name: Deploy unreleased docs (skip)
         if: inputs.tag_action == 'skip'
-        run: uv run --no-sync mike deploy --push --update-aliases dev
+        run: |
+          uv run --no-sync mike deploy --push --update-aliases unreleased
+          # Retire the old snapshot only after its replacement was published.
+          VERSIONS=$(uv run --no-sync mike list --json)
+          if jq -e 'any(.[]; .version == "dev")' <<< "$VERSIONS" >/dev/null; then
+            uv run --no-sync mike delete --push dev
+          fi
 
       # preview → build the versioned site WITHOUT pushing, to validate config.
       - name: Validate docs build (preview)

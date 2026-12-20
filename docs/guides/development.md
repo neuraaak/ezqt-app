@@ -74,3 +74,7 @@ documentation results. `03-publish` revalidates every dispatch, checks the
 expected commit when supplied, and enables PyPI attestations from the direct
 OIDC publisher. Release docs run only after a successful upload; preview builds
 also exercise docs without pushing. The `skip` path deploys docs from `02`.
+
+Between releases, the docs workflow refreshes `/unreleased/` from main and
+removes the previous `dev` snapshot after a successful deployment. Release docs
+remain under `/<version>/`, with `/latest/` pointing to the latest release.
