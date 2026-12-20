@@ -14,6 +14,8 @@ from __future__ import annotations
 from unittest.mock import MagicMock, patch
 
 # Local imports
+import pytest
+
 from ezqt_app.services.translation.manager import TranslationManager
 
 # ///////////////////////////////////////////////////////////////
@@ -218,13 +220,140 @@ class TestTranslationManagerPendingCount:
     def test_should_decrement_pending_when_auto_translation_error_is_received(self):
         """_on_auto_translation_error must decrement the pending counter."""
         manager = TranslationManager()
-        manager._increment_pending()
-        manager._on_auto_translation_error("Hello", "Network error")
+        manager._on_auto_translation_started("Hello", "en", "en")
+        manager._on_auto_translation_error("Hello", "Network error", "en", "en")
         assert manager._pending_auto_translations == 0
 
     def test_should_decrement_pending_when_auto_translation_ready_is_received(self):
         """_on_auto_translation_ready must decrement the pending counter."""
         manager = TranslationManager()
-        manager._increment_pending()
-        manager._on_auto_translation_ready("Hello", "Bonjour")
+        manager._on_auto_translation_started("Hello", "en", "en")
+        manager._on_auto_translation_ready("Hello", "Bonjour", "en", "en")
         assert manager._pending_auto_translations == 0
+
+    def test_should_return_warm_auto_translation_cache_without_pending_job(self):
+        manager = TranslationManager()
+        manager.current_language = "fr"
+        manager.enable_auto_translation()
+        manager.auto_translator.cache.set("Hello", "en", "fr", "Bonjour", "offline")
+        with patch.object(manager.auto_translator, "_do_translate") as worker:
+            assert manager.translate("Hello") == "Bonjour"
+        worker.assert_not_called()
+        assert manager._pending_auto_translations == 0
+        assert manager._ts_translations["Hello"] == "Bonjour"
+
+    @pytest.mark.parametrize("qt_path", [False, True])
+    @pytest.mark.parametrize("success", [False, True])
+    def test_should_count_only_one_job_for_duplicate_requests(self, qt_path, success):
+        from ezqt_app.services.translation.manager import EzTranslator
+
+        manager = TranslationManager()
+        manager.current_language = "fr"
+        manager.enable_auto_translation()
+        started, finished = [], []
+        manager.translation_started.connect(lambda: started.append(True))
+        manager.translation_finished.connect(lambda: finished.append(True))
+        with patch(
+            "ezqt_app.services.translation.auto_translator.threading.Thread"
+        ) as thread:
+            for _ in range(2):
+                if qt_path:
+                    assert EzTranslator(manager).translate("EzQt_App", "Hello") is None
+                else:
+                    assert manager.translate("Hello") == "Hello"
+        thread.return_value.start.assert_called_once()
+        assert manager._pending_auto_translations == 1
+        manager.auto_translator.translation_job_ready.emit(
+            "unrelated", "ignored", "en", "fr"
+        )
+        assert manager._pending_auto_translations == 1
+        if success:
+            manager.auto_translator.translation_job_ready.emit(
+                "Hello", "Bonjour", "en", "fr"
+            )
+        else:
+            manager.auto_translator.translation_job_error.emit(
+                "Hello", "offline", "en", "fr"
+            )
+        assert manager._pending_auto_translations == 0
+        assert started == [True]
+        assert finished == [True]
+
+    @pytest.mark.parametrize("save", [False, True])
+    def test_should_keep_late_results_in_their_target_language(self, tmp_path, save):
+        manager = TranslationManager()
+        manager.translations_dir = tmp_path
+        manager.current_language = "fr"
+        manager.enable_auto_translation()
+        manager.auto_save_translations = save
+        with patch(
+            "ezqt_app.services.translation.auto_translator.threading.Thread"
+        ) as thread:
+            manager.translate("Hello")
+            manager.load_language_by_code("de")
+            manager.translate("Hello")
+        assert thread.return_value.start.call_count == 2
+        assert manager._pending_auto_translations == 2
+        manager.auto_translator.translation_job_ready.emit(
+            "Hello", "Bonjour", "en", "fr"
+        )
+        assert "Hello" not in manager._ts_translations
+        assert manager.current_language == "de"
+        assert manager._pending_auto_translations == 1
+        manager.auto_translator.translation_job_ready.emit("Hello", "Hallo", "en", "de")
+        assert manager.translate("Hello") == "Hallo"
+        assert manager._pending_auto_translations == 0
+        if save:
+            import defusedxml.ElementTree as ET
+
+            for code, expected in (("fr", "Bonjour"), ("de", "Hallo")):
+                root = ET.parse(tmp_path / f"ezqt_app_{code}.ts").getroot()
+                assert root.find(".//translation").text == expected
+
+    def test_should_deliver_worker_result_on_gui_thread(self, qt_application, tmp_path):
+        import threading
+        import time
+
+        from PySide6.QtCore import QThread
+
+        manager = TranslationManager()
+        manager.current_language = "fr"
+        manager.enable_auto_translation()
+        release = threading.Event()
+        completed = threading.Event()
+        provider = MagicMock()
+        provider.name = "offline"
+
+        def translate(*_args):
+            assert release.wait(5)
+            return "Bonjour"
+
+        provider.translate.side_effect = translate
+        manager.auto_translator.providers = [provider]
+        # Exercise queued delivery without translating widgets left on the shared
+        # QApplication by unrelated tests.
+        from PySide6.QtCore import QCoreApplication
+
+        QCoreApplication.removeTranslator(manager._ez_translator)
+        manager.translations_dir = tmp_path
+        manager.auto_translator.translation_ready.connect(
+            lambda *_args: completed.set()
+        )
+        deliveries = []
+        manager.auto_save_translations = True
+        with patch.object(
+            manager,
+            "_save_auto_translation_to_ts",
+            side_effect=lambda *_args: deliveries.append(QThread.currentThread()),
+        ):
+            assert manager.translate("Hello") == "Hello"
+            manager.current_language = "de"
+            release.set()
+            deadline = time.monotonic() + 5
+            while manager._pending_auto_translations and time.monotonic() < deadline:
+                qt_application.processEvents()
+                time.sleep(0.001)
+            assert manager._pending_auto_translations == 0
+        assert deliveries == [manager.thread()]
+        assert "Hello" not in manager._ts_translations
+        assert completed.wait(1)

@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 # Third-party imports
-from PySide6.QtCore import QCoreApplication, QObject, QTranslator, Signal
+from PySide6.QtCore import QCoreApplication, QObject, QTranslator, Signal, Slot
 
 # Local imports
 from ...domain.models.translation import DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES
@@ -121,8 +121,7 @@ class EzTranslator(QTranslator):
                 self._manager._ts_translations[source_text] = result
                 self._manager._persist_translation(source_text, result)
                 return result
-            # Async request dispatched — a thread is running the HTTP round-trip.
-            self._manager._increment_pending()
+            # Pending counts follow the translator's dispatch lifecycle signals.
 
         # Null return → Qt falls back to the .qm translator or source text.
         return None
@@ -156,6 +155,7 @@ class TranslationManager(QObject):
         # When the count transitions 0 → 1 we emit translation_started; when
         # it transitions 1 → 0 we emit translation_finished.
         self._pending_auto_translations: int = 0
+        self._pending_jobs: set[tuple[str, str, str]] = set()
 
         # EzTranslator intercepts QCoreApplication.translate("EzQt_App", text)
         # calls for strings absent from the compiled .qm file (e.g. developer
@@ -187,8 +187,15 @@ class TranslationManager(QObject):
             )
 
         self.auto_translator.enabled = self.auto_translation_enabled
-        self.auto_translator.translation_ready.connect(self._on_auto_translation_ready)
-        self.auto_translator.translation_error.connect(self._on_auto_translation_error)
+        self.auto_translator.translation_started.connect(
+            self._on_auto_translation_started
+        )
+        self.auto_translator.translation_job_ready.connect(
+            self._on_auto_translation_ready
+        )
+        self.auto_translator.translation_job_error.connect(
+            self._on_auto_translation_error
+        )
 
         # Register cleanup on application exit: stop the worker thread and purge
         # the expired cache entries. Guard against QCoreApplication not yet existing
@@ -250,28 +257,9 @@ class TranslationManager(QObject):
         falls back to the ``lrelease[.exe]`` binary inside the PySide6 package
         directory.  Returns ``None`` if the tool cannot be found.
         """
-        import shutil
+        from ...utils.qt_translation import find_lrelease
 
-        which = shutil.which("pyside6-lrelease")
-        if which:
-            return Path(which)
-
-        try:
-            import PySide6
-
-            pyside6_dir = Path(PySide6.__file__).parent
-            for name in ("lrelease.exe", "lrelease"):
-                candidate = pyside6_dir / name
-                if candidate.exists():
-                    return candidate
-        except Exception as e:
-            warn_tech(
-                code="translation.manager.pyside6_lrelease_lookup_failed",
-                message="Could not locate lrelease in PySide6 package directory",
-                error=e,
-            )
-
-        return None
+        return find_lrelease()
 
     def _ensure_qm_compiled(self, ts_path: Path, qm_path: Path) -> bool:
         """Compile *ts_path* → *qm_path* using ``pyside6-lrelease`` if needed.
@@ -292,22 +280,12 @@ class TranslationManager(QObject):
                     "Install PySide6 tools or ensure pyside6-lrelease is on PATH."
                 ),
             )
-            return qm_path.exists()
+            return False
 
         try:
-            import subprocess  # nosec B404
+            from ...utils.qt_translation import compile_qm
 
-            result = subprocess.run(  # nosec B603
-                [str(lrelease), str(ts_path), "-qm", str(qm_path)],
-                capture_output=True,
-                text=True,
-                timeout=30,
-            )
-            if result.returncode != 0:
-                warn_tech(
-                    code="translation.manager.lrelease_failed",
-                    message=f"lrelease exited with code {result.returncode}: {result.stderr.strip()}",
-                )
+            compile_qm(ts_path, qm_path, executable=lrelease)
         except Exception as e:
             warn_tech(
                 code="translation.manager.qm_compile_failed",
@@ -315,7 +293,9 @@ class TranslationManager(QObject):
                 error=e,
             )
 
-        return qm_path.exists()
+            return False
+
+        return True
 
     # ------------------------------------------------------------------
 
@@ -468,12 +448,10 @@ class TranslationManager(QObject):
         # when the result arrives. Never call translate_sync() from the UI thread.
         if self.auto_translation_enabled and self.auto_translator.enabled:
             result = self.auto_translator.translate(text, "en", self.current_language)
-            # Increment the pending counter only when a real async request was
-            # dispatched (translate() returns None in that case).  A non-None
-            # result means the cache was hit synchronously and no worker task
-            # will emit translation_ready later.
-            if result is None:
-                self._increment_pending()
+            if result is not None:
+                self._ts_translations[text] = result
+                self._persist_translation(text, result)
+                return result
 
         return text
 
@@ -497,11 +475,35 @@ class TranslationManager(QObject):
         Emits :attr:`translation_finished` when the count reaches zero,
         signalling that all in-flight translations have been resolved.
         """
-        self._pending_auto_translations = max(0, self._pending_auto_translations - 1)
+        if self._pending_auto_translations == 0:
+            return
+        self._pending_auto_translations -= 1
         if self._pending_auto_translations == 0:
             self.translation_finished.emit()
 
-    def _on_auto_translation_error(self, _original: str, _error: str) -> None:
+    @Slot(str, str, str)
+    def _on_auto_translation_started(
+        self, original: str, source_lang: str, target_lang: str
+    ) -> None:
+        """Count only newly dispatched jobs, including requests made by Qt."""
+        job = (original, source_lang, target_lang)
+        if job not in self._pending_jobs:
+            self._pending_jobs.add(job)
+            self._increment_pending()
+
+    def _finish_auto_translation(
+        self, original: str, source_lang: str, target_lang: str
+    ) -> None:
+        """Match one completion to one dispatch; ignore unrelated outcomes."""
+        job = (original, source_lang, target_lang)
+        if job in self._pending_jobs:
+            self._pending_jobs.remove(job)
+            self._decrement_pending()
+
+    @Slot(str, str, str, str)
+    def _on_auto_translation_error(
+        self, _original: str, _error: str, source_lang: str, target_lang: str
+    ) -> None:
         """Slot called when an async auto-translation fails.
 
         Decrements the pending counter so the UI indicator is hidden even on
@@ -511,9 +513,12 @@ class TranslationManager(QObject):
             _original: The source string that could not be translated (unused here).
             _error: The error message reported by the provider (unused here).
         """
-        self._decrement_pending()
+        self._finish_auto_translation(_original, source_lang, target_lang)
 
-    def _on_auto_translation_ready(self, original: str, translated: str) -> None:
+    @Slot(str, str, str, str)
+    def _on_auto_translation_ready(
+        self, original: str, translated: str, source_lang: str, target_lang: str
+    ) -> None:
         """Slot called when an async auto-translation completes.
 
         Caches the result, optionally persists it to the .ts file (and
@@ -528,7 +533,11 @@ class TranslationManager(QObject):
             original: The source (English) string that was translated.
             translated: The translated string in the current language.
         """
-        self._decrement_pending()
+        self._finish_auto_translation(original, source_lang, target_lang)
+        if target_lang != self.current_language:
+            if self.auto_save_translations:
+                self._save_auto_translation_to_ts(original, translated, target_lang)
+            return
         self._ts_translations[original] = translated
         if self.auto_save_translations:
             # _save_auto_translation_to_ts reloads the .qm translator, which
@@ -576,7 +585,9 @@ class TranslationManager(QObject):
             original, translated, self.current_language, ts_file_path
         )
 
-    def _save_auto_translation_to_ts(self, original: str, translated: str) -> None:
+    def _save_auto_translation_to_ts(
+        self, original: str, translated: str, target_lang: str | None = None
+    ) -> None:
         """Persist *translated* to the active .ts file and reload the .qm translator.
 
         After writing the new entry to the .ts file the method recompiles it to
@@ -590,23 +601,28 @@ class TranslationManager(QObject):
             original: The source (English) string.
             translated: The translated string to persist.
         """
+        target_lang = target_lang or self.current_language
         try:
-            if self.current_language not in SUPPORTED_LANGUAGES:
+            if target_lang not in SUPPORTED_LANGUAGES:
                 return
             if self.translations_dir is None:
                 return
 
-            language_info = SUPPORTED_LANGUAGES[self.current_language]
+            language_info = SUPPORTED_LANGUAGES[target_lang]
             ts_file_path = self.translations_dir / language_info["file"]
             self.auto_translator.save_translation_to_ts(
-                original, translated, self.current_language, ts_file_path
+                original, translated, target_lang, ts_file_path
             )
-            self._ts_translations[original] = translated
+            if target_lang == self.current_language:
+                self._ts_translations[original] = translated
 
             # Recompile .ts → .qm so the entry is available via the native
             # QTranslator on the next language load (and on app restart).
             qm_path = ts_file_path.with_suffix(".qm")
-            if self._ensure_qm_compiled(ts_file_path, qm_path):
+            if (
+                self._ensure_qm_compiled(ts_file_path, qm_path)
+                and target_lang == self.current_language
+            ):
                 app = QCoreApplication.instance()
                 if app is not None:
                     # Swap out the .qm translator atomically: remove the old

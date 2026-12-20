@@ -276,6 +276,7 @@ class EzQt_App(QMainWindow):
         Args:
             credits: Text or object to display as credits.
         """
+        self.build()
         if hasattr(self.ui, "bottom_bar") and self.ui.bottom_bar:
             self.ui.bottom_bar.set_credits(credits)
 
@@ -286,6 +287,7 @@ class EzQt_App(QMainWindow):
         Args:
             version: Version string to display.
         """
+        self.build()
         if hasattr(self.ui, "bottom_bar") and self.ui.bottom_bar:
             self.ui.bottom_bar.set_version(version)
 

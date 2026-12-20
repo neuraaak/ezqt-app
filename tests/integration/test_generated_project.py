@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -15,6 +16,12 @@ pytestmark = pytest.mark.integration
 
 def test_should_start_generated_project_offscreen(tmp_path: Path) -> None:
     env = dict(os.environ, QT_QPA_PLATFORM="offscreen", PYTHONIOENCODING="utf-8")
+    # Qt tools are installed alongside this interpreter, even if the caller
+    # invokes pytest by absolute path without activating the environment.
+    scripts_dir = str(Path(sys.executable).parent)
+    env["PATH"] = os.pathsep.join((scripts_dir, env.get("PATH", "")))
+    assert shutil.which("pyside6-rcc", path=env["PATH"]), "PySide6 RCC is required"
+    assert shutil.which("pyside6-lrelease", path=env["PATH"]), "Qt lrelease is required"
     initialized = subprocess.run(
         [sys.executable, "-c", "from ezqt_app.cli.main import main; main()", "init"],
         cwd=tmp_path,

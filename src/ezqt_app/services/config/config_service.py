@@ -159,6 +159,11 @@ class ConfigService(ConfigServiceProtocol):
     # Port methods (ConfigServiceProtocol)
     # -----------------------------------------------------------
 
+    @property
+    def project_root(self) -> Path | None:
+        """Return the configured project root, if startup has selected one."""
+        return self._project_root
+
     def set_project_root(self, project_root: Path | str) -> None:
         """Set the active project root directory."""
         self._project_root = (

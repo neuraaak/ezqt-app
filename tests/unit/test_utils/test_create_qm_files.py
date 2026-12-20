@@ -10,10 +10,10 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # IMPORTS
 # ///////////////////////////////////////////////////////////////
-import struct
 from pathlib import Path
 
 import pytest
+from PySide6.QtCore import QTranslator
 
 from ezqt_app.cli.commands._create_qm_files import (
     create_proper_qm_from_ts,
@@ -119,42 +119,18 @@ class TestCreateQtQmFile:
         create_qt_qm_file(qm_file, {})
         assert qm_file.exists()
 
-    def test_should_start_with_magic_bytes_when_qm_file_is_created(
-        self, tmp_path: Path
-    ) -> None:
+    @pytest.mark.parametrize(
+        "translations", [{}, {"Héllo": "Wörld"}, {"A": "B", "C": "D"}]
+    )
+    def test_should_load_and_translate_with_qt(
+        self, tmp_path, qt_application, translations
+    ):
         qm_file = tmp_path / "out.qm"
-        create_qt_qm_file(qm_file, {"Hello": "Bonjour"})
-        data = qm_file.read_bytes()
-        assert data[:4] == b"qm\x00\x00"
-
-    def test_should_encode_translation_count_when_qm_file_is_created(
-        self, tmp_path: Path
-    ) -> None:
-        qm_file = tmp_path / "out.qm"
-        translations = {"A": "B", "C": "D", "E": "F"}
         create_qt_qm_file(qm_file, translations)
-        data = qm_file.read_bytes()
-        # version at bytes 4-8, count at 8-12
-        count = struct.unpack("<I", data[8:12])[0]
-        assert count == 3
-
-    def test_should_write_zero_count_when_translations_are_empty(
-        self, tmp_path: Path
-    ) -> None:
-        qm_file = tmp_path / "out.qm"
-        create_qt_qm_file(qm_file, {})
-        data = qm_file.read_bytes()
-        count = struct.unpack("<I", data[8:12])[0]
-        assert count == 0
-
-    def test_should_encode_utf8_strings_when_source_and_translation_contain_unicode(
-        self, tmp_path: Path
-    ) -> None:
-        qm_file = tmp_path / "out.qm"
-        create_qt_qm_file(qm_file, {"Héllo": "Wörld"})
-        data = qm_file.read_bytes()
-        assert "Héllo".encode() in data
-        assert "Wörld".encode() in data
+        translator = QTranslator()
+        assert translator.load(str(qm_file))
+        for source, expected in translations.items():
+            assert translator.translate("EzQt_App", source) == expected
 
 
 class TestCreateProperQmFromTs:
@@ -185,6 +161,62 @@ class TestCreateProperQmFromTs:
 
         create_proper_qm_from_ts(ts_file, qm_file)
 
-        data = qm_file.read_bytes()
-        assert b"Bonjour" in data
-        assert b"Monde" in data
+        translator = QTranslator()
+        assert translator.load(str(qm_file))
+        assert translator.translate("MainWindow", "Hello") == "Bonjour"
+        assert translator.translate("MainWindow", "World") == "Monde"
+
+    def test_should_preserve_existing_output_when_compilation_fails(self, tmp_path):
+        ts_file = tmp_path / "broken.ts"
+        ts_file.write_text("<TS><broken>")
+        qm_file = tmp_path / "existing.qm"
+        qm_file.write_bytes(b"previous catalog")
+        assert not create_proper_qm_from_ts(ts_file, qm_file)
+        assert qm_file.read_bytes() == b"previous catalog"
+
+
+def test_should_report_failed_conversion_batch(tmp_path, monkeypatch):
+    from typer.testing import CliRunner
+
+    from ezqt_app.cli.main import cli
+
+    catalogs = tmp_path / "bin/translations"
+    catalogs.mkdir(parents=True)
+    (catalogs / "valid.ts").write_text(MINIMAL_TS)
+    (catalogs / "broken.ts").write_text("<TS><broken>")
+    monkeypatch.chdir(tmp_path)
+    result = CliRunner().invoke(cli, ["convert"])
+    assert result.exit_code == 1
+    assert "Process completed!" not in result.output
+    translator = QTranslator()
+    assert translator.load(str(catalogs / "valid.qm"))
+    assert not (catalogs / "broken.qm").exists()
+
+
+@pytest.mark.parametrize(
+    "failure", ["missing_tool", "compiler_error", "invalid_output"]
+)
+def test_should_fail_when_qt_compilation_is_unavailable_or_invalid(
+    tmp_path, monkeypatch, failure
+):
+    import subprocess
+
+    from ezqt_app.utils import qt_translation
+
+    ts = tmp_path / "test.ts"
+    ts.write_text(MINIMAL_TS)
+    qm = tmp_path / "test.qm"
+    if failure == "missing_tool":
+        monkeypatch.setattr(qt_translation, "find_lrelease", lambda: None)
+    elif failure == "compiler_error":
+
+        def fail(*_args, **_kwargs):
+            raise subprocess.CalledProcessError(1, "lrelease")
+
+        monkeypatch.setattr(qt_translation.subprocess, "run", fail)
+    else:
+        monkeypatch.setattr(
+            qt_translation.subprocess, "run", lambda *_args, **_kwargs: None
+        )
+    assert not create_proper_qm_from_ts(ts, qm)
+    assert not qm.exists()
