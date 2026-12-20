@@ -257,28 +257,9 @@ class TranslationManager(QObject):
         falls back to the ``lrelease[.exe]`` binary inside the PySide6 package
         directory.  Returns ``None`` if the tool cannot be found.
         """
-        import shutil
+        from ...utils.qt_translation import find_lrelease
 
-        which = shutil.which("pyside6-lrelease")
-        if which:
-            return Path(which)
-
-        try:
-            import PySide6
-
-            pyside6_dir = Path(PySide6.__file__).parent
-            for name in ("lrelease.exe", "lrelease"):
-                candidate = pyside6_dir / name
-                if candidate.exists():
-                    return candidate
-        except Exception as e:
-            warn_tech(
-                code="translation.manager.pyside6_lrelease_lookup_failed",
-                message="Could not locate lrelease in PySide6 package directory",
-                error=e,
-            )
-
-        return None
+        return find_lrelease()
 
     def _ensure_qm_compiled(self, ts_path: Path, qm_path: Path) -> bool:
         """Compile *ts_path* → *qm_path* using ``pyside6-lrelease`` if needed.
@@ -299,22 +280,12 @@ class TranslationManager(QObject):
                     "Install PySide6 tools or ensure pyside6-lrelease is on PATH."
                 ),
             )
-            return qm_path.exists()
+            return False
 
         try:
-            import subprocess  # nosec B404
+            from ...utils.qt_translation import compile_qm
 
-            result = subprocess.run(  # nosec B603
-                [str(lrelease), str(ts_path), "-qm", str(qm_path)],
-                capture_output=True,
-                text=True,
-                timeout=30,
-            )
-            if result.returncode != 0:
-                warn_tech(
-                    code="translation.manager.lrelease_failed",
-                    message=f"lrelease exited with code {result.returncode}: {result.stderr.strip()}",
-                )
+            compile_qm(ts_path, qm_path, executable=lrelease)
         except Exception as e:
             warn_tech(
                 code="translation.manager.qm_compile_failed",
@@ -322,7 +293,9 @@ class TranslationManager(QObject):
                 error=e,
             )
 
-        return qm_path.exists()
+            return False
+
+        return True
 
     # ------------------------------------------------------------------
 

@@ -12,8 +12,11 @@ from __future__ import annotations
 # ///////////////////////////////////////////////////////////////
 # Standard library imports
 import importlib.resources
-import struct
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+# Construction/serialization only; input XML is parsed with defusedxml below.
+from xml.etree.ElementTree import Element, ElementTree, SubElement  # nosec B405
 
 # Third-party imports
 import defusedxml.ElementTree as ET  # type: ignore[import-untyped]
@@ -21,6 +24,7 @@ import defusedxml.ElementTree as ET  # type: ignore[import-untyped]
 # Local imports
 from ...utils.diagnostics import warn_tech
 from ...utils.printer import get_printer
+from ...utils.qt_translation import compile_qm
 
 
 # ///////////////////////////////////////////////////////////////
@@ -76,7 +80,7 @@ def create_proper_qm_from_ts(ts_file_path: Path, qm_file_path: Path) -> bool:
 
     try:
         translations = extract_translations_from_ts(ts_file_path)
-        create_qt_qm_file(qm_file_path, translations)
+        compile_qm(ts_file_path, qm_file_path)
         printer.success(f"{len(translations)} translations converted")
         return True
 
@@ -97,24 +101,17 @@ def create_qt_qm_file(qm_file_path: Path, translations: dict) -> None:
         qm_file_path: Output file path.
         translations: Dict mapping source strings to translated strings.
     """
-    with open(qm_file_path, "wb") as f:
-        # Qt .qm magic number
-        f.write(b"qm\x00\x00")
-        # Version (4 bytes little-endian)
-        f.write(struct.pack("<I", 0x01))
-        # Number of translations
-        f.write(struct.pack("<I", len(translations)))
-
-        for source, translation in translations.items():
-            source_bytes = source.encode("utf-8")
-            translation_bytes = translation.encode("utf-8")
-            f.write(struct.pack("<I", len(source_bytes)))
-            f.write(source_bytes)
-            f.write(struct.pack("<I", len(translation_bytes)))
-            f.write(translation_bytes)
-
-        # Checksum (optional)
-        f.write(struct.pack("<I", 0))
+    root = Element("TS", version="2.1")
+    context = SubElement(root, "context")
+    SubElement(context, "name").text = "EzQt_App"
+    for original, translated in translations.items():
+        message = SubElement(context, "message")
+        SubElement(message, "source").text = original
+        SubElement(message, "translation").text = translated
+    with TemporaryDirectory(prefix=".ts-", dir=qm_file_path.parent) as temp:
+        ts_path = Path(temp) / "catalog.ts"
+        ElementTree(root).write(ts_path, encoding="utf-8", xml_declaration=True)
+        compile_qm(ts_path, qm_file_path)
 
 
 def _get_package_translations_dir() -> Path | None:
@@ -152,27 +149,32 @@ def main() -> None:
         printer.error("No translations directory found")
         printer.verbose_msg(f"   Project: {current_project_translations}")
         printer.info("Make sure you are in an EzQt_App project or run 'ezqt init'")
-        return
+        raise FileNotFoundError("No translations directory found")
 
     ts_files = list(translations_dir.glob("*.ts"))
 
     if not ts_files:
         printer.error("No .ts files found")
-        return
+        raise FileNotFoundError("No .ts files found")
 
     printer.info(f".ts files found: {len(ts_files)}")
 
+    failures = []
     for ts_file in ts_files:
         qm_file = ts_file.with_suffix(".qm")
         if create_proper_qm_from_ts(ts_file, qm_file):
             printer.success(f"{qm_file.name} created")
         else:
             printer.error(f"Failed to create {qm_file.name}")
+            failures.append(ts_file.name)
 
+    if failures:
+        raise RuntimeError(
+            f"Failed to convert {len(failures)} catalog(s): {', '.join(failures)}"
+        )
     printer.success("Process completed!")
     printer.info("Next steps:")
     printer.verbose_msg("   1. Test the new .qm files")
-    printer.verbose_msg("   2. If it still doesn't work, use the .ts files")
 
 
 # ///////////////////////////////////////////////////////////////

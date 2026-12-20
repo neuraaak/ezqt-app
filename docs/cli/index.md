@@ -67,7 +67,10 @@ ezqt-app create [OPTIONS]
 
 ## 🔧 `ezqt-app convert`
 
-Convert translation `.ts` files to Qt binary `.qm` format.
+Convert translation `.ts` files to Qt binary `.qm` format using Qt's
+`lrelease` compiler (provided by PySide6). Each output is checked with
+`QTranslator` before replacing an existing catalog. The command exits with
+code 1 if any catalog fails or no source catalogs are found.
 
 ```bash
 ezqt-app convert
