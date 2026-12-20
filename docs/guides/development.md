@@ -61,3 +61,9 @@ missing tag or a different commit fails validation. Use `preview` for builds
 from other revisions; never move a release tag to recover an upload.
 
 See [Testing](testing.md) and the [API reference](../api/index.md).
+
+The site uses Zensical with the compatible `mkdocs.yml` configuration. Search
+and section indexes are built in; mkdocstrings generates the API reference.
+Coverage is embedded from `docs/coverage/report/`. Versioned deployments use
+the Zensical-compatible `squidfunk/mike` fork in the separate `deploy` group
+(pinned in `uv.lock`) until Zensical provides native versioning.

@@ -273,3 +273,6 @@ user_settings/
 
 # Local documentation audit artifacts
 .docs-audit/
+
+# Generated documentation coverage input
+docs/coverage/report/
