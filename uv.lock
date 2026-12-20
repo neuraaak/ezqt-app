@@ -573,7 +573,7 @@ requires-dist = [
     { name = "colorama", specifier = ">=0.4.6,<0.5" },
     { name = "defusedxml", specifier = ">=0.7.1,<0.8" },
     { name = "ezplog", specifier = ">=2.5.0,<3" },
-    { name = "ezqt-widgets", specifier = ">=3.0.0,<4" },
+    { name = "ezqt-widgets", specifier = ">=3.1.0,<4" },
     { name = "langdetect", specifier = ">=1.0.9,<2" },
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "pyside6", specifier = ">=6.11,<7" },
@@ -600,7 +600,7 @@ dev = [
     { name = "pip-audit", specifier = ">=2.10,<3" },
     { name = "poethepoet", specifier = ">=0.49,<0.50" },
     { name = "pre-commit", specifier = ">=4.5,<5" },
-    { name = "pymdown-extensions", specifier = ">=13.0,<14" },
+    { name = "pymdown-extensions", specifier = ">=13.0,<15" },
     { name = "pyright", specifier = ">=1.1.408,<2" },
     { name = "pytest", specifier = ">=9.1,<10" },
     { name = "pytest-cov", specifier = ">=7.0,<8" },
@@ -622,7 +622,7 @@ docs = [
     { name = "mkdocs-section-index", specifier = ">=0.3.11,<0.4" },
     { name = "mkdocstrings", extras = ["python"], specifier = ">=1.0,<2" },
     { name = "poethepoet", specifier = ">=0.49,<0.50" },
-    { name = "pymdown-extensions", specifier = ">=13.0,<14" },
+    { name = "pymdown-extensions", specifier = ">=13.0,<15" },
 ]
 test = [
     { name = "import-linter", specifier = ">=2.17,<3" },
@@ -634,18 +634,17 @@ test = [
 
 [[package]]
 name = "ezqt-widgets"
-version = "3.0.0"
+version = "3.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ezplog" },
     { name = "pyside6" },
     { name = "pyyaml" },
     { name = "rich" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/b7/39bf5a1299700874d3b31a60c1468722d1a8d8dbc6031924e92fe3f21499/ezqt_widgets-3.0.0.tar.gz", hash = "sha256:d16338483f5517a8e154106396e8fbaa40be032a73bc7ade96f6dffd8f6e65f0", size = 201651, upload-time = "2026-12-02T19:01:05.533Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/2b/03aa1c8e3cab2a988661879237717023f65c7ea9fa48b07a1f15cefc8019/ezqt_widgets-3.1.0.tar.gz", hash = "sha256:1faa5f940dfb6dec6aed111f22cb9289be09856ab4a0c1e8965b4894c134a183", size = 202620, upload-time = "2026-12-20T13:10:47.345Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/43/42/562de54b2703b44ea99876a55c0bd24830499a54078186d2b482d42aa37a/ezqt_widgets-3.0.0-py3-none-any.whl", hash = "sha256:dc90faca26c16209b79734fb117f03eac6d3ca0820d65d2a82cd9915ba0593d6", size = 133288, upload-time = "2026-12-02T19:01:04.437Z" },
+    { url = "https://files.pythonhosted.org/packages/80/7c/056febeeec33ab7103dc9f2359e00cb3ec67207e28b0a81a49c03e390822/ezqt_widgets-3.1.0-py3-none-any.whl", hash = "sha256:debe3c6128648b5ac6db5e0a114b94499ad84c27c9f0a183d0e05f25ba3c5a85", size = 134387, upload-time = "2026-12-20T13:10:46.09Z" },
 ]
 
 [[package]]
