@@ -82,7 +82,8 @@ No options.
 
 ## 🔧 `ezqt-app docs`
 
-Open the online documentation in the default browser. When no browser can be
+Open the documentation matching the installed package version in the default
+browser. When no browser can be
 opened, the URL is printed instead.
 
 ```bash

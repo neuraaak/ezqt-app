@@ -347,3 +347,13 @@ def test_icons_list(tmp_path: Path) -> None:
     assert "Apache-2.0" in result.output
     assert "lucide" in result.output
     assert "bundled" in result.output
+
+
+def test_docs_targets_installed_version(monkeypatch: pytest.MonkeyPatch) -> None:
+    from ezqt_app._version import __version__
+
+    urls = []
+    monkeypatch.setattr(_docs.webbrowser, "open", lambda url, **_: urls.append(url))
+    result = CliRunner().invoke(cli, ["docs"])
+    assert result.exit_code == 0
+    assert urls == [f"https://neuraaak.github.io/ezqt-app/{__version__}/"]
