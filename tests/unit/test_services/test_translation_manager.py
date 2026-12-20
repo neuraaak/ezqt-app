@@ -304,6 +304,7 @@ class TestTranslationManagerPendingCount:
         assert manager.translate("Hello") == "Hallo"
         assert manager._pending_auto_translations == 0
         if save:
+            assert manager._catalog_writer.flush()
             import defusedxml.ElementTree as ET
 
             for code, expected in (("fr", "Bonjour"), ("de", "Hallo")):

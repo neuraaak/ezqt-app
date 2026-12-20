@@ -24,6 +24,7 @@ from ...services.config import get_config_service
 from ...utils.diagnostics import warn_tech, warn_user
 from ...utils.printer import get_printer
 from ...utils.runtime_paths import get_bin_path
+from ._catalog_writer import CatalogWriter
 from .auto_translator import get_auto_translator
 
 
@@ -148,6 +149,8 @@ class TranslationManager(QObject):
         self.current_language = DEFAULT_LANGUAGE
 
         self._ts_translations: dict[str, str] = {}
+        self._catalog_writer: CatalogWriter | None = None
+        self._translation_closed = False
 
         # Count of async auto-translation requests that have been fired but
         # for which no result (ready or error) has arrived yet.  Incremented
@@ -205,6 +208,7 @@ class TranslationManager(QObject):
         _qapp = QCoreApplication.instance()
         if _qapp is not None:
             _qapp.aboutToQuit.connect(self.auto_translator.cleanup)
+            _qapp.aboutToQuit.connect(self.cleanup)
             QCoreApplication.installTranslator(self._ez_translator)
 
         # Resolve translations directory
@@ -540,119 +544,82 @@ class TranslationManager(QObject):
             return
         self._ts_translations[original] = translated
         if self.auto_save_translations:
-            # _save_auto_translation_to_ts reloads the .qm translator, which
-            # already calls installTranslator() and thus posts LanguageChange.
-            # No need to reinstall _ez_translator separately in that case.
             self._save_auto_translation_to_ts(original, translated)
-        else:
-            # Without .ts persistence the .qm is not reloaded.  Reinstall
-            # _ez_translator to post LanguageChange so widgets call
-            # retranslate_ui() and pick up the new entry from _ts_translations.
-            app = QCoreApplication.instance()
-            if app is not None:
-                try:
-                    QCoreApplication.installTranslator(self._ez_translator)
-                except Exception as e:
-                    warn_tech(
-                        code="translation.manager.ez_translator_reinstall_failed",
-                        message="Could not reinstall EzTranslator after auto-translation",
-                        error=e,
-                    )
+        # In-memory results are visible immediately, independently of persistence.
+        if QCoreApplication.instance() is not None:
+            QCoreApplication.installTranslator(self._ez_translator)
 
     def _persist_translation(self, original: str, translated: str) -> None:
         """Persist an immediately-resolved translation to the current .ts file.
 
-        Called by :class:`EzTranslator` when ``auto_translator.translate()``
-        returns a result synchronously (identity translation or cache hit).
-        Unlike :meth:`_save_auto_translation_to_ts` this method does **not**
-        recompile the .qm or reinstall the translator — the text is already
-        correct in the UI, so no ``LanguageChange`` event is needed.  The .qm
-        will be recompiled on the next :meth:`load_language_by_code` call (the
-        mtime check in :meth:`_ensure_qm_compiled` detects the stale .qm).
+        Identity translations and cache hits use the same background batching
+        path as completed HTTP requests; no disk writes run on the GUI thread.
 
         Args:
             original: The source (English) string.
             translated: The translation to persist (may equal *original* for the
                 source language — identity mapping).
         """
-        if not self.auto_save_translations or self.translations_dir is None:
-            return
-        if self.current_language not in SUPPORTED_LANGUAGES:
-            return
-        language_info = SUPPORTED_LANGUAGES[self.current_language]
-        ts_file_path = self.translations_dir / language_info["file"]
-        self.auto_translator.save_translation_to_ts(
-            original, translated, self.current_language, ts_file_path
-        )
+        if self.auto_save_translations:
+            self._save_auto_translation_to_ts(original, translated)
 
     def _save_auto_translation_to_ts(
         self, original: str, translated: str, target_lang: str | None = None
     ) -> None:
-        """Persist *translated* to the active .ts file and reload the .qm translator.
-
-        After writing the new entry to the .ts file the method recompiles it to
-        a fresh .qm and reloads ``self.translator``.  Subsequent calls to
-        ``QCoreApplication.translate("EzQt_App", original)`` will therefore
-        find the string in the .qm-backed translator (in addition to
-        ``EzTranslator``'s in-memory cache), making the translation durable
-        across application restarts.
-
-        Args:
-            original: The source (English) string.
-            translated: The translated string to persist.
-        """
+        """Coalesce an entry for background persistence and Qt compilation."""
         target_lang = target_lang or self.current_language
-        try:
-            if target_lang not in SUPPORTED_LANGUAGES:
-                return
-            if self.translations_dir is None:
-                return
+        if (
+            self._translation_closed
+            or target_lang not in SUPPORTED_LANGUAGES
+            or self.translations_dir is None
+        ):
+            return
+        if self._catalog_writer is None:
+            self._catalog_writer = CatalogWriter()
+            self._catalog_writer.catalog_ready.connect(self._on_catalog_ready)
+            self._catalog_writer.catalog_error.connect(self._on_catalog_error)
+        path = self.translations_dir / SUPPORTED_LANGUAGES[target_lang]["file"]
+        self._catalog_writer.submit(target_lang, path, original, translated)
 
-            language_info = SUPPORTED_LANGUAGES[target_lang]
-            ts_file_path = self.translations_dir / language_info["file"]
-            self.auto_translator.save_translation_to_ts(
-                original, translated, target_lang, ts_file_path
-            )
-            if target_lang == self.current_language:
-                self._ts_translations[original] = translated
-
-            # Recompile .ts → .qm so the entry is available via the native
-            # QTranslator on the next language load (and on app restart).
-            qm_path = ts_file_path.with_suffix(".qm")
-            if (
-                self._ensure_qm_compiled(ts_file_path, qm_path)
-                and target_lang == self.current_language
-            ):
-                app = QCoreApplication.instance()
-                if app is not None:
-                    # Swap out the .qm translator atomically: remove the old
-                    # one, load the updated binary, reinstall.
-                    try:
-                        QCoreApplication.removeTranslator(self.translator)
-                        self.translator = QTranslator()
-                        if not self.translator.load(str(qm_path)):
-                            warn_tech(
-                                code="translation.manager.reload_qm_failed",
-                                message=(
-                                    f"QTranslator.load() failed after auto-save "
-                                    f"for {qm_path.name}"
-                                ),
-                            )
-                        # Install first so it is consulted before EzTranslator
-                        # (LIFO order: last installed = first consulted).
-                        QCoreApplication.installTranslator(self.translator)
-                    except Exception as e:
-                        warn_tech(
-                            code="translation.manager.reload_qm_install_failed",
-                            message="Error reloading .qm translator after auto-save",
-                            error=e,
-                        )
-        except Exception as e:
+    @Slot(str, str)
+    def _on_catalog_ready(self, language: str, qm_file: str) -> None:
+        """Install the completed catalog exclusively on the manager's Qt thread."""
+        if (
+            self._translation_closed
+            or language != self.current_language
+            or self.translations_dir is None
+            or language not in SUPPORTED_LANGUAGES
+        ):
+            return
+        expected = (
+            self.translations_dir / SUPPORTED_LANGUAGES[language]["file"]
+        ).with_suffix(".qm")
+        if expected.resolve() != Path(qm_file).resolve():
+            return
+        translator = QTranslator()
+        if not translator.load(qm_file):
             warn_tech(
-                code="translation.manager.auto_translation_save_failed",
-                message="Error saving automatic translation",
-                error=e,
+                code="translation.manager.reload_qm_failed",
+                message=f"QTranslator rejected {qm_file}",
             )
+            return
+        if QCoreApplication.instance() is not None:
+            QCoreApplication.removeTranslator(self.translator)
+            self.translator = translator
+            QCoreApplication.installTranslator(self.translator)
+
+    @Slot(str, str)
+    def _on_catalog_error(self, language: str, error: str) -> None:
+        warn_tech(
+            code="translation.manager.auto_translation_save_failed",
+            message=f"Could not persist {language} translations: {error}",
+        )
+
+    def cleanup(self) -> None:
+        """Flush catalog batches on application exit before releasing Qt objects."""
+        self._translation_closed = True
+        if self._catalog_writer is not None:
+            self._catalog_writer.close()
 
     def enable_auto_translation(self, enabled: bool = True) -> None:
         self.auto_translation_enabled = enabled

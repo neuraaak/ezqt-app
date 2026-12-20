@@ -93,8 +93,15 @@ Available provider implementations:
 - `LibreTranslateProvider`
 
 `auto_translation_enabled` in `translation.config.yaml` controls external provider calls.
-`save_to_ts_files: true` enables runtime persistence: every translated string is appended
-to the active `.ts` file and the `.qm` is recompiled via `pyside6-lrelease`.
+`save_to_ts_files: true` enables runtime persistence. Entries are coalesced by
+language for up to 100 ms, then one background worker merges each batch into
+its `.ts` file and compiles its `.qm` via `pyside6-lrelease`. A sustained stream
+does not postpone the first batch. The persistence path performs no catalog I/O or compilation on
+the GUI thread. In-memory translations update immediately; completed catalogs
+are installed on the GUI thread only when their language and directory match
+the active configuration. Compilation failures preserve the previous `.qm` and
+report a diagnostic. Application exit drains pending batches before joining the
+worker (each compilation has a 30-second timeout).
 Widget registration and string collection are local workflow features and can remain
 enabled independently.
 

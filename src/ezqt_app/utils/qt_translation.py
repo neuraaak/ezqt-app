@@ -48,3 +48,42 @@ def compile_qm(ts_path: Path, qm_path: Path, *, executable: Path | None = None) 
         if not QTranslator().load(str(compiled)):
             raise ValueError(f"Qt rejected the compiled catalog: {ts_path}")
         compiled.replace(qm_path)
+
+
+def write_ts_catalog(
+    ts_path: Path, language: str, translations: dict[str, str]
+) -> None:
+    """Merge a batch into a TS catalog and atomically replace its XML source."""
+    # Only construction/serialization use stdlib; parsing uses defusedxml.
+    from xml.etree.ElementTree import Element, ElementTree, SubElement  # nosec B405
+
+    import defusedxml.ElementTree as ET  # type: ignore[import-untyped]
+
+    if ts_path.exists():
+        root = ET.parse(ts_path).getroot()
+        if root is None or root.tag != "TS":
+            raise ValueError(f"Not a TS catalog: {ts_path}")
+    else:
+        root = Element("TS", language=language, version="2.1")
+    context = root.find("context")
+    if context is None:
+        context = SubElement(root, "context")
+        SubElement(context, "name").text = "EzQt_App"
+    messages = {
+        message.findtext("source"): message for message in context.findall("message")
+    }
+    for original, translated in translations.items():
+        message = messages.get(original)
+        if message is None:
+            message = SubElement(context, "message")
+            SubElement(message, "source").text = original
+        translation = message.find("translation")
+        if translation is None:
+            translation = SubElement(message, "translation")
+        translation.attrib.pop("type", None)
+        translation.text = translated
+    ts_path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".ts-", dir=ts_path.parent) as temp:
+        source = Path(temp) / ts_path.name
+        ElementTree(root).write(source, encoding="utf-8", xml_declaration=True)
+        source.replace(ts_path)

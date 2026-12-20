@@ -566,52 +566,15 @@ class AutoTranslator(QObject):
         self, original: str, translated: str, target_lang: str, ts_file_path: Path
     ) -> None:
         """Append a single translation entry to a Qt Linguist .ts XML file."""
-        from xml.etree.ElementTree import Element, ElementTree, SubElement  # nosec B405
-
-        import defusedxml.ElementTree as ET  # type: ignore[import-untyped]
+        from ...utils.qt_translation import write_ts_catalog
 
         try:
-            if ts_file_path.exists():
-                try:
-                    tree = ET.parse(ts_file_path)
-                    root = tree.getroot()
-                    if root is None:
-                        raise ET.ParseError("Empty document")
-                except ET.ParseError:
-                    root = Element("TS", {"language": target_lang, "version": "2.1"})
-                    tree = ElementTree(root)
-            else:
-                root = Element("TS", {"language": target_lang, "version": "2.1"})
-                tree = ElementTree(root)
-
-            context = root.find("context")
-            if context is None:
-                context = SubElement(root, "context")
-                SubElement(context, "name").text = "ezqt_app"
-
-            # Update existing entry if source already present, otherwise append.
-            for msg in context.findall("message"):
-                src = msg.find("source")
-                if src is not None and src.text == original:
-                    trans = msg.find("translation")
-                    if trans is not None:
-                        trans.text = translated
-                    break
-            else:
-                msg = SubElement(context, "message")
-                SubElement(msg, "source").text = original
-                SubElement(msg, "translation").text = translated
-
-            ts_file_path.parent.mkdir(parents=True, exist_ok=True)
-            tree.write(ts_file_path, encoding="unicode", xml_declaration=True)
-            get_printer().debug_msg(
-                f"[TranslationService] Translation saved to {ts_file_path}"
-            )
-        except Exception as e:
+            write_ts_catalog(ts_file_path, target_lang, {original: translated})
+        except Exception as error:
             warn_tech(
                 code="translation.ts.save_failed",
                 message="Error saving translation to .ts file",
-                error=e,
+                error=error,
             )
 
     def clear_cache(self) -> None:
