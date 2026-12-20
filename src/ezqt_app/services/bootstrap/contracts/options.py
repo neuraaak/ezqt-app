@@ -66,13 +66,13 @@ class InitOptions:
 
     def resolve(self) -> InitOptions:
         """Return a copy with normalized paths and defaults resolved."""
-        root = self.project_root or Path.cwd()
+        root = (self.project_root or Path.cwd()).resolve()
         if self.bin_path is None:
             bin_path = root / "bin"
         elif not self.bin_path.is_absolute():
             bin_path = (root / self.bin_path).resolve()
         else:
-            bin_path = self.bin_path
+            bin_path = self.bin_path.resolve()
 
         return InitOptions(
             project_root=root,

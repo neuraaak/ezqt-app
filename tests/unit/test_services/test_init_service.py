@@ -43,9 +43,7 @@ class TestInitService:
             mocked_sequence.return_value.execute.return_value = InitResult(success=True)
             service.run()
 
-        result = service.run(
-            InitOptions(project_root=Path("project"), bin_path=Path("project/bin"))
-        )
+        result = service.run()
 
         assert result.success is True
         assert result.message == "Already initialized"
@@ -124,3 +122,24 @@ class TestInitService:
         service.reset()
 
         assert service.is_initialized() is False
+
+    def test_should_reject_different_target_and_accept_equivalent_paths(self, tmp_path):
+        service = InitService()
+        with patch(
+            "ezqt_app.services.bootstrap.init_service.InitializationSequence"
+        ) as sequence:
+            sequence.return_value.execute.return_value = InitResult(success=True)
+            assert service.run(InitOptions(project_root=tmp_path)).success
+            assert service.run(
+                InitOptions(project_root=tmp_path / "sub" / "..")
+            ).success
+            for options in (
+                InitOptions(project_root=tmp_path / "other"),
+                InitOptions(project_root=tmp_path, bin_path=tmp_path / "assets"),
+            ):
+                result = service.run(options)
+                assert not result.success
+                assert result.error.code == "bootstrap.target_conflict"
+            sequence.assert_called_once()
+            service.reset()
+            assert service.run(InitOptions(project_root=tmp_path / "other")).success

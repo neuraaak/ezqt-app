@@ -30,10 +30,26 @@ class InitService:
 
     def __init__(self) -> None:
         self._initialized = False
+        self._target: tuple[Path | None, Path | None] | None = None
 
     def run(self, options: InitOptions | None = None) -> InitResult:
         """Run initialization sequence with normalized options."""
         resolved = (options or InitOptions()).resolve()
+
+        target = (resolved.project_root, resolved.bin_path)
+        if self._initialized and self._target != target:
+            return InitResult(
+                success=False,
+                message="Already initialized for a different target",
+                error=ResultError(
+                    code="bootstrap.target_conflict",
+                    message="Reset initialization before selecting another project or bin directory",
+                    context={
+                        "active_target": str(self._target),
+                        "requested_target": str(target),
+                    },
+                ),
+            )
 
         if self._initialized:
             err = InitAlreadyInitializedError(
@@ -89,6 +105,7 @@ class InitService:
 
         if summary.success:
             self._initialized = True
+            self._target = target
 
         return summary
 
@@ -99,3 +116,4 @@ class InitService:
     def reset(self) -> None:
         """Reset initialization state."""
         self._initialized = False
+        self._target = None
