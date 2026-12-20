@@ -30,6 +30,9 @@ Comments, Google-style docstrings, CLI help and documentation are written in
 English. Python modules retain the section markers and import grouping used
 throughout the source tree.
 
+See the [translation dependency policy](dependencies.md) for retained legacy
+dependencies and the evaluation of replacement candidates.
+
 ## Documentation
 
 ```bash
