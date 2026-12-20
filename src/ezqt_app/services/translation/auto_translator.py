@@ -364,9 +364,11 @@ class AutoTranslator(QObject):
     running, no second thread is spawned.
     """
 
-    translation_started = Signal(str)
+    translation_started = Signal(str, str, str)
     translation_ready = Signal(str, str)
     translation_error = Signal(str, str)
+    translation_job_ready = Signal(str, str, str, str)
+    translation_job_error = Signal(str, str, str, str)
 
     def __init__(self, cache_dir: Path | None = None):
         super().__init__()
@@ -375,7 +377,7 @@ class AutoTranslator(QObject):
         cache_dir.mkdir(parents=True, exist_ok=True)
         self.cache = TranslationCache(cache_dir / "translations.json")
         self.providers: list[TranslationProvider] = []
-        self._pending: set[str] = set()
+        self._pending: set[tuple[str, str, str]] = set()
         self._lock = threading.Lock()
         self._setup_providers()
         self.enabled = False
@@ -413,10 +415,11 @@ class AutoTranslator(QObject):
         if cached:
             return cached
 
+        job = (text, source_lang, target_lang)
         with self._lock:
-            if text in self._pending:
+            if job in self._pending:
                 return None
-            self._pending.add(text)
+            self._pending.add(job)
 
         t = threading.Thread(
             target=self._do_translate,
@@ -424,12 +427,13 @@ class AutoTranslator(QObject):
             daemon=True,
             name=f"ez-translate:{text[:30]}",
         )
-        self.translation_started.emit(text)
+        self.translation_started.emit(text, source_lang, target_lang)
         try:
             t.start()
         except Exception as error:
             with self._lock:
-                self._pending.discard(text)
+                self._pending.discard((text, source_lang, target_lang))
+            self.translation_job_error.emit(text, str(error), source_lang, target_lang)
             self.translation_error.emit(text, str(error))
         return None
 
@@ -448,6 +452,9 @@ class AutoTranslator(QObject):
                             f"({provider.name}): '{text}' -> '{translation}'"
                         )
                         # Signal is delivered to the main thread via queued connection.
+                        self.translation_job_ready.emit(
+                            text, translation, source_lang, target_lang
+                        )
                         self.translation_ready.emit(text, translation)
                         return
                     time.sleep(provider.rate_limit_delay)
@@ -463,10 +470,13 @@ class AutoTranslator(QObject):
                 user_message=f"Automatic translation failed: '{text}'",
                 log_message=f"All providers failed for '{text}'",
             )
+            self.translation_job_error.emit(
+                text, "No translation found", source_lang, target_lang
+            )
             self.translation_error.emit(text, "No translation found")
         finally:
             with self._lock:
-                self._pending.discard(text)
+                self._pending.discard((text, source_lang, target_lang))
 
     def translate_sync(
         self, text: str, source_lang: str, target_lang: str
