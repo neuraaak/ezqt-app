@@ -144,6 +144,12 @@ jobs:
 
           required = {
               "ezqt_app/py.typed",
+              "ezqt_app/resources/fonts/LICENSE-DejaVu.txt",
+              "ezqt_app/resources/fonts/README.md",
+              "ezqt_app/resources/fonts/DejaVuSans.ttf",
+              "ezqt_app/resources/fonts/DejaVuSans-Bold.ttf",
+              "ezqt_app/resources/fonts/DejaVuSans-Oblique.ttf",
+              "ezqt_app/resources/fonts/DejaVuSans-BoldOblique.ttf",
               "ezqt_app/resources/base_resources_rc.py",
               "ezqt_app/resources/config/app.config.yaml",
               "ezqt_app/resources/themes/global.qss",
@@ -151,6 +157,8 @@ jobs:
           }
           if not required.issubset(names):
               raise SystemExit(f"Wheel is missing: {sorted(required.difference(names))}")
+          if any("segoe" in name.lower() and name.lower().endswith(".ttf") for name in names):
+              raise SystemExit("Wheel must not redistribute Segoe UI fonts")
           print("Wheel integrity check passed")
           PY
 

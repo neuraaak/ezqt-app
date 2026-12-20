@@ -70,6 +70,12 @@ def test_publish_checks_wheel_contents(complete: bool, tmp_path: Path) -> None:
         if complete:
             for name in (
                 "py.typed",
+                "resources/fonts/LICENSE-DejaVu.txt",
+                "resources/fonts/README.md",
+                "resources/fonts/DejaVuSans.ttf",
+                "resources/fonts/DejaVuSans-Bold.ttf",
+                "resources/fonts/DejaVuSans-Oblique.ttf",
+                "resources/fonts/DejaVuSans-BoldOblique.ttf",
                 "resources/base_resources_rc.py",
                 "resources/config/app.config.yaml",
                 "resources/themes/global.qss",

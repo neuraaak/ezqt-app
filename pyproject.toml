@@ -19,7 +19,7 @@ description = "Lightweight framework based on PySide6 to quickly build modern de
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "src/ezqt_app/resources/fonts/LICENSE-DejaVu.txt"]
 authors = [{ name = "Neuraaak" }]
 maintainers = [{ name = "Neuraaak" }]
 keywords = ["qt", "pyside6", "application", "framework"]
