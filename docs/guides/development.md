@@ -30,6 +30,9 @@ Comments, Google-style docstrings, CLI help and documentation are written in
 English. Python modules retain the section markers and import grouping used
 throughout the source tree.
 
+See the [translation dependency policy](dependencies.md) for retained legacy
+dependencies and the evaluation of replacement candidates.
+
 ## Documentation
 
 ```bash
@@ -45,7 +48,8 @@ reference pages describe the current API and commands.
 
 ## CI and release
 
-The numbered workflows run the same Poe tasks and test Python 3.13 and 3.14.
+The numbered workflows run the same Poe tasks and test Python 3.13, 3.14 and 3.15. Windows and macOS also run Qt startup
+smoke checks on Python 3.13 and 3.15.
 Release tags are immutable. Configure the PyPI trusted publisher for
 `03-publish.yml` and the `pypi` environment before publishing.
 
