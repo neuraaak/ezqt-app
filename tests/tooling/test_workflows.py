@@ -138,3 +138,17 @@ def test_publish_checks_tag_before_building_for_every_create_run():
     assert steps.index(gate) < next(
         i for i, step in enumerate(steps) if step.get("name") == "Build package"
     )
+
+
+def test_ci_covers_python_floor_latest_and_desktop_smoke():
+    workflow = yaml.safe_load((WORKFLOWS / "01-ci.yml").read_text())
+    full = workflow["jobs"]["test"]
+    assert full["strategy"]["matrix"]["python"] == ["3.13", "3.14", "3.15"]
+    smoke = workflow["jobs"]["desktop-smoke"]
+    assert set(smoke["strategy"]["matrix"]["os"]) == {"windows-2025", "macos-15"}
+    assert smoke["strategy"]["matrix"]["python"] == ["3.13", "3.15"]
+    assert set(smoke["needs"]) == {"quality", "type-check"}
+    assert smoke["env"]["QT_QPA_PLATFORM"] == "offscreen"
+    assert any(
+        step.get("run") == "uv run --frozen poe test-smoke" for step in smoke["steps"]
+    )

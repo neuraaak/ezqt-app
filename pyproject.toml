@@ -27,6 +27,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: OS Independent",
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -149,6 +150,7 @@ security = { help = "Run Bandit and audit locked dependencies", sequence = [
 test = "pytest"
 test-ci = "pytest --cov-fail-under=70"
 test-unit = "pytest tests/unit"
+test-smoke = "pytest tests/integration/test_generated_project.py --no-cov"
 test-fast = "pytest -n auto -m 'not slow'"
 docs = "mkdocs serve"
 docs-build = { sequence = [
