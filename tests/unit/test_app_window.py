@@ -14,6 +14,8 @@ from __future__ import annotations
 from unittest.mock import MagicMock, patch
 
 # Third-party imports
+import pytest
+from PySide6.QtGui import QShowEvent
 from PySide6.QtWidgets import QMainWindow
 
 # Local imports
@@ -79,7 +81,7 @@ def _make_mock_translation() -> MagicMock:
     return mock
 
 
-def _make_instance(_qt_application) -> EzQt_App:
+def _make_instance(_qt_application, *, build=True) -> EzQt_App:
     """
     Return an EzQt_App bypassing all service calls.
 
@@ -106,7 +108,8 @@ def _make_instance(_qt_application) -> EzQt_App:
         patch(_PATCHES["setupUi"], new=fake_setupUi),
     ):
         instance = EzQt_App()
-        instance.build()
+        if build:
+            instance.build()
 
     return instance
 
@@ -218,3 +221,24 @@ class TestEzQtAppMethods:
             instance.set_app_theme()
 
         mock_update.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    "setter,value", [("set_version", "1.2.3"), ("set_credits", "Author")]
+)
+def test_should_build_before_setting_bottom_bar_metadata(qt_application, setter, value):
+    instance = _make_instance(qt_application, build=False)
+    assert not instance._ui_initialized
+
+    def build_ui():
+        instance.ui = MagicMock()
+        instance._ui_initialized = True
+
+    with patch.object(instance, "_build_ui", side_effect=build_ui) as build:
+        getattr(instance, setter)(value)
+        getattr(instance.ui.bottom_bar, setter).assert_called_once_with(value)
+        instance.showEvent(QShowEvent())
+        getattr(instance, setter)(value)
+        assert getattr(instance.ui.bottom_bar, setter).call_count == 2
+        build.assert_called_once()
+    instance.close()
