@@ -364,6 +364,7 @@ class AutoTranslator(QObject):
     running, no second thread is spawned.
     """
 
+    translation_started = Signal(str)
     translation_ready = Signal(str, str)
     translation_error = Signal(str, str)
 
@@ -423,7 +424,13 @@ class AutoTranslator(QObject):
             daemon=True,
             name=f"ez-translate:{text[:30]}",
         )
-        t.start()
+        self.translation_started.emit(text)
+        try:
+            t.start()
+        except Exception as error:
+            with self._lock:
+                self._pending.discard(text)
+            self.translation_error.emit(text, str(error))
         return None
 
     def _do_translate(self, text: str, source_lang: str, target_lang: str) -> None:

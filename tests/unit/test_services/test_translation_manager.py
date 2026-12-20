@@ -14,6 +14,8 @@ from __future__ import annotations
 from unittest.mock import MagicMock, patch
 
 # Local imports
+import pytest
+
 from ezqt_app.services.translation.manager import TranslationManager
 
 # ///////////////////////////////////////////////////////////////
@@ -218,14 +220,14 @@ class TestTranslationManagerPendingCount:
     def test_should_decrement_pending_when_auto_translation_error_is_received(self):
         """_on_auto_translation_error must decrement the pending counter."""
         manager = TranslationManager()
-        manager._increment_pending()
+        manager._on_auto_translation_started("Hello")
         manager._on_auto_translation_error("Hello", "Network error")
         assert manager._pending_auto_translations == 0
 
     def test_should_decrement_pending_when_auto_translation_ready_is_received(self):
         """_on_auto_translation_ready must decrement the pending counter."""
         manager = TranslationManager()
-        manager._increment_pending()
+        manager._on_auto_translation_started("Hello")
         manager._on_auto_translation_ready("Hello", "Bonjour")
         assert manager._pending_auto_translations == 0
 
@@ -239,3 +241,34 @@ class TestTranslationManagerPendingCount:
         worker.assert_not_called()
         assert manager._pending_auto_translations == 0
         assert manager._ts_translations["Hello"] == "Bonjour"
+
+    @pytest.mark.parametrize("qt_path", [False, True])
+    @pytest.mark.parametrize("success", [False, True])
+    def test_should_count_only_one_job_for_duplicate_requests(self, qt_path, success):
+        from ezqt_app.services.translation.manager import EzTranslator
+
+        manager = TranslationManager()
+        manager.current_language = "fr"
+        manager.enable_auto_translation()
+        started, finished = [], []
+        manager.translation_started.connect(lambda: started.append(True))
+        manager.translation_finished.connect(lambda: finished.append(True))
+        with patch(
+            "ezqt_app.services.translation.auto_translator.threading.Thread"
+        ) as thread:
+            for _ in range(2):
+                if qt_path:
+                    assert EzTranslator(manager).translate("EzQt_App", "Hello") is None
+                else:
+                    assert manager.translate("Hello") == "Hello"
+        thread.return_value.start.assert_called_once()
+        assert manager._pending_auto_translations == 1
+        manager.auto_translator.translation_ready.emit("unrelated", "ignored")
+        assert manager._pending_auto_translations == 1
+        if success:
+            manager.auto_translator.translation_ready.emit("Hello", "Bonjour")
+        else:
+            manager.auto_translator.translation_error.emit("Hello", "offline")
+        assert manager._pending_auto_translations == 0
+        assert started == [True]
+        assert finished == [True]

@@ -121,8 +121,7 @@ class EzTranslator(QTranslator):
                 self._manager._ts_translations[source_text] = result
                 self._manager._persist_translation(source_text, result)
                 return result
-            # Async request dispatched — a thread is running the HTTP round-trip.
-            self._manager._increment_pending()
+            # Pending counts follow the translator's dispatch lifecycle signals.
 
         # Null return → Qt falls back to the .qm translator or source text.
         return None
@@ -156,6 +155,7 @@ class TranslationManager(QObject):
         # When the count transitions 0 → 1 we emit translation_started; when
         # it transitions 1 → 0 we emit translation_finished.
         self._pending_auto_translations: int = 0
+        self._pending_jobs: set[str] = set()
 
         # EzTranslator intercepts QCoreApplication.translate("EzQt_App", text)
         # calls for strings absent from the compiled .qm file (e.g. developer
@@ -187,6 +187,9 @@ class TranslationManager(QObject):
             )
 
         self.auto_translator.enabled = self.auto_translation_enabled
+        self.auto_translator.translation_started.connect(
+            self._on_auto_translation_started
+        )
         self.auto_translator.translation_ready.connect(self._on_auto_translation_ready)
         self.auto_translator.translation_error.connect(self._on_auto_translation_error)
 
@@ -468,13 +471,7 @@ class TranslationManager(QObject):
         # when the result arrives. Never call translate_sync() from the UI thread.
         if self.auto_translation_enabled and self.auto_translator.enabled:
             result = self.auto_translator.translate(text, "en", self.current_language)
-            # Increment the pending counter only when a real async request was
-            # dispatched (translate() returns None in that case).  A non-None
-            # result means the cache was hit synchronously and no worker task
-            # will emit translation_ready later.
-            if result is None:
-                self._increment_pending()
-            else:
+            if result is not None:
                 self._ts_translations[text] = result
                 self._persist_translation(text, result)
                 return result
@@ -501,9 +498,23 @@ class TranslationManager(QObject):
         Emits :attr:`translation_finished` when the count reaches zero,
         signalling that all in-flight translations have been resolved.
         """
-        self._pending_auto_translations = max(0, self._pending_auto_translations - 1)
+        if self._pending_auto_translations == 0:
+            return
+        self._pending_auto_translations -= 1
         if self._pending_auto_translations == 0:
             self.translation_finished.emit()
+
+    def _on_auto_translation_started(self, original: str) -> None:
+        """Count only newly dispatched jobs, including requests made by Qt."""
+        if original not in self._pending_jobs:
+            self._pending_jobs.add(original)
+            self._increment_pending()
+
+    def _finish_auto_translation(self, original: str) -> None:
+        """Match one completion to one dispatch; ignore unrelated outcomes."""
+        if original in self._pending_jobs:
+            self._pending_jobs.remove(original)
+            self._decrement_pending()
 
     def _on_auto_translation_error(self, _original: str, _error: str) -> None:
         """Slot called when an async auto-translation fails.
@@ -515,7 +526,7 @@ class TranslationManager(QObject):
             _original: The source string that could not be translated (unused here).
             _error: The error message reported by the provider (unused here).
         """
-        self._decrement_pending()
+        self._finish_auto_translation(_original)
 
     def _on_auto_translation_ready(self, original: str, translated: str) -> None:
         """Slot called when an async auto-translation completes.
@@ -532,7 +543,7 @@ class TranslationManager(QObject):
             original: The source (English) string that was translated.
             translated: The translated string in the current language.
         """
-        self._decrement_pending()
+        self._finish_auto_translation(original)
         self._ts_translations[original] = translated
         if self.auto_save_translations:
             # _save_auto_translation_to_ts reloads the .qm translator, which
