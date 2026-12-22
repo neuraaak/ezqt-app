@@ -1,0 +1,2484 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="PySide6 application framework with bootstrap, configuration, and translation services">
+      
+      
+        <meta name="author" content="Neuraaak">
+      
+      
+        <link rel="canonical" href="https://neuraaak.github.io/ezqt-app/unreleased/changelog/">
+      
+      
+      
+      
+        <link rel="prev" href="../coverage/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Changelog - EzQt App Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../stylesheets/theme.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  New releases are listed in the
+  <a href="https://neuraaak.github.io/ezqt-app/latest/changelog/">changelog</a>.
+  Install or upgrade with <code>pip install -U ezqt-app</code>.
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="EzQt App Documentation" class="md-header__button md-logo" aria-label="EzQt App Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo-min.png" alt="EzQt App Documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EzQt App Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/neuraaak/ezqt-app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    neuraaak/ezqt-app
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../concepts/" class="md-tabs__link">
+          
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guides/" class="md-tabs__link">
+          
+  
+  User Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../api/" class="md-tabs__link">
+          
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../cli/" class="md-tabs__link">
+          
+  
+  CLI Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/" class="md-tabs__link">
+          
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../coverage/" class="md-tabs__link">
+        
+  
+  Coverage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="././" class="md-tabs__link">
+        
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="EzQt App Documentation" class="md-nav__button md-logo" aria-label="EzQt App Documentation" data-md-component="logo">
+      
+  <img src="../assets/logo-min.png" alt="EzQt App Documentation">
+
+    </a>
+    EzQt App Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/neuraaak/ezqt-app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    neuraaak/ezqt-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guides
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  User Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/modular-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modular UI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/how-to-integrate-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Logging Integration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Qt Resources Pipeline
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/icon-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Icon Sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/style-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  QSS Style Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Translation Dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Asset Catalog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reference/application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application Layer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reference/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Config & Runtime
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reference/translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Translation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reference/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UI Services
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../cli/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coverage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unreleased
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unreleased">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#720-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.2.0 — 2026-12-20
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2.0 — 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#710-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.1.0 — 2026-12-20
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.1.0 — 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#702-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.0.2 — 2026-12-20
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.0.2 — 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bug Fixes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#701-2026-12-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.0.1 — 2026-12-08
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.0.1 — 2026-12-08">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bug Fixes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maintenance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#620-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.2.0 — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2.0 — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#610-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.1.0 — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1.0 — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#600-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.0.0 — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.0.0 — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maintenance_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#562-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.6.2 — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6.2 — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maintenance_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#561-2026-10-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.6.1 — 2026-10-24
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6.1 — 2026-10-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bug Fixes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Refactoring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maintenance_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unreleased
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Unreleased">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#720-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.2.0 — 2026-12-20
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2.0 — 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#710-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.1.0 — 2026-12-20
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.1.0 — 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#702-2026-12-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.0.2 — 2026-12-20
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.0.2 — 2026-12-20">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bug Fixes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#701-2026-12-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.0.1 — 2026-12-08
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.0.1 — 2026-12-08">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bug Fixes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maintenance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#620-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.2.0 — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2.0 — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#610-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.1.0 — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1.0 — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#600-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.0.0 — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.0.0 — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maintenance_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#562-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.6.2 — 2026-12-01
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6.2 — 2026-12-01">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maintenance_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#561-2026-10-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.6.1 — 2026-10-24
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6.1 — 2026-10-24">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bug Fixes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refactoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Refactoring
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Documentation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maintenance_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Maintenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Anchor link to this section">&para;</a></h1>
+<p>All notable changes to this project are documented here.</p>
+<p>This changelog is automatically generated from <a href="https://www.conventionalcommits.org/">Conventional Commits</a>.</p>
+<h2 id="unreleased"><a href="https://github.com/neuraaak/ezqt-app/compare/v7.2.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Anchor link to this section">&para;</a></h2>
+<h3 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Add an animated startup demo and a project generator (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/38" title="GitHub Issue: neuraaak/ezqt-app #38">#38</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/f930992cf2ff0e16b6e7da32715ee4310be57603">f930992</a>)</li>
+</ul>
+<h2 id="720-2026-12-20"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v7.2.0">7.2.0</a> — 2026-12-20<a class="headerlink" href="#720-2026-12-20" title="Anchor link to this section">&para;</a></h2>
+<h3 id="features">Features<a class="headerlink" href="#features" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Prepare 7.2.0 with Zensical docs, standalone publishing and licensed fonts (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/36" title="GitHub Issue: neuraaak/ezqt-app #36">#36</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/c6d289aa24616c6c47f4f116c3886e64b67cabf6">c6d289a</a>)</li>
+</ul>
+<h2 id="710-2026-12-20"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v7.1.0">7.1.0</a> — 2026-12-20<a class="headerlink" href="#710-2026-12-20" title="Anchor link to this section">&para;</a></h2>
+<h3 id="features_1">Features<a class="headerlink" href="#features_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Release 7.1.0 with bounded background translations and broader CI (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/35" title="GitHub Issue: neuraaak/ezqt-app #35">#35</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/586b574afe4d50798560149a32433287b76678c4">586b574</a>)</li>
+</ul>
+<h2 id="702-2026-12-20"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v7.0.2">7.0.2</a> — 2026-12-20<a class="headerlink" href="#702-2026-12-20" title="Anchor link to this section">&para;</a></h2>
+<h3 id="bug-fixes">Bug Fixes<a class="headerlink" href="#bug-fixes" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Release 7.0.2 with all open bug fixes and ezqt-widgets 3.1.0 (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/34" title="GitHub Issue: neuraaak/ezqt-app #34">#34</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/60e0d4b2662c91a82d06088e7713173b893f1609">60e0d4b</a>)</li>
+<li><strong>config</strong>: Reject non-mapping YAML before caching (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/31" title="GitHub Issue: neuraaak/ezqt-app #31">#31</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/b6f2236dded0f41e7212bc6991db550123bd0656">b6f2236</a>)</li>
+</ul>
+<h3 id="documentation_1">Documentation<a class="headerlink" href="#documentation_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>badges</strong>: Set cache duration to 15 minutes (<a href="https://github.com/neuraaak/ezqt-app/commit/d45d37662b724e19e42397f825f7e2175a275035">d45d376</a>)</li>
+<li>Add contribution guidelines (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/32" title="GitHub Issue: neuraaak/ezqt-app #32">#32</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/8f6b1a753f3f75d1e1e2c8c3e6b7031e76d5dd6c">8f6b1a7</a>)</li>
+</ul>
+<h3 id="maintenance">Maintenance<a class="headerlink" href="#maintenance" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>deps-dev</strong>: Update pymdown-extensions requirement (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/33" title="GitHub Issue: neuraaak/ezqt-app #33">#33</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/250ffa4a738ed734e26b5d7ba822ec60188e0dcf">250ffa4</a>)</li>
+<li><strong>deps</strong>: Bump astral-sh/setup-uv from 10.4.1 to 10.4.2 (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/16" title="GitHub Issue: neuraaak/ezqt-app #16">#16</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/56be50c11b6ce77d67a14f9d1059dabf89f495a5">56be50c</a>)</li>
+<li>Track senior review follow-up (<a href="https://github.com/neuraaak/ezqt-app/commit/0f1074ef2fd2c0617ab65c839b9f956b73bbd62e">0f1074e</a>)</li>
+</ul>
+<h2 id="701-2026-12-08"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v7.0.1">7.0.1</a> — 2026-12-08<a class="headerlink" href="#701-2026-12-08" title="Anchor link to this section">&para;</a></h2>
+<h3 id="bug-fixes_1">Bug Fixes<a class="headerlink" href="#bug-fixes_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>startup</strong>: Support offscreen generated projects and remove inquirerpy (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/15" title="GitHub Issue: neuraaak/ezqt-app #15">#15</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/26e95263ed12b4f6539916541b077552695254dc">26e9526</a>)</li>
+</ul>
+<h3 id="maintenance_1">Maintenance<a class="headerlink" href="#maintenance_1" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>deps</strong>: Bump astral-sh/setup-uv from 10.4.0 to 10.4.1 (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/13" title="GitHub Issue: neuraaak/ezqt-app #13">#13</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/1029273d7f18894c3f9629886c44a2a0961b3d27">1029273</a>)</li>
+<li>Add security policy (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/14" title="GitHub Issue: neuraaak/ezqt-app #14">#14</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/edf242b606f652e261c08d35e75bb04dfb9e15d2">edf242b</a>)</li>
+</ul>
+<h2 id="620-2026-12-01"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v6.2.0">6.2.0</a> — 2026-12-01<a class="headerlink" href="#620-2026-12-01" title="Anchor link to this section">&para;</a></h2>
+<h3 id="features_2">Features<a class="headerlink" href="#features_2" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>icons</strong>: Load Lucide, Material and other icon sets on demand (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/7" title="GitHub Issue: neuraaak/ezqt-app #7">#7</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/af1bcf095965abec3bcd9249ff99cab852d42fd8">af1bcf0</a>)</li>
+</ul>
+<h2 id="610-2026-12-01"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v6.1.0">6.1.0</a> — 2026-12-01<a class="headerlink" href="#610-2026-12-01" title="Anchor link to this section">&para;</a></h2>
+<h3 id="features_3">Features<a class="headerlink" href="#features_3" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>assets</strong>: Add build-assets/watch-assets and resolve AppIcons on access (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/6" title="GitHub Issue: neuraaak/ezqt-app #6">#6</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/a6de6f1c90b9bb20b1fca67e880039f05ed48aa4">a6de6f1</a>)</li>
+</ul>
+<h2 id="600-2026-12-01"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v6.0.0">6.0.0</a> — 2026-12-01<a class="headerlink" href="#600-2026-12-01" title="Anchor link to this section">&para;</a></h2>
+<h3 id="maintenance_2">Maintenance<a class="headerlink" href="#maintenance_2" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Modernise tooling, CLI and CI to match ezqt-widgets (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/5" title="GitHub Issue: neuraaak/ezqt-app #5">#5</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/873fde58a5f659c9d48eaaf090b180638f1575b3">873fde5</a>)</li>
+</ul>
+<h2 id="562-2026-12-01"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v5.6.2">5.6.2</a> — 2026-12-01<a class="headerlink" href="#562-2026-12-01" title="Anchor link to this section">&para;</a></h2>
+<h3 id="maintenance_3">Maintenance<a class="headerlink" href="#maintenance_3" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Remove AI agent instruction manifests and profiles (<a href="https://github.com/neuraaak/ezqt-app/commit/946c76235433dd827401941db2f1d34173b5a6bf">946c762</a>)</li>
+<li><strong>deps</strong>: Bump twine to &gt;=7.0.0 and refresh lockfile (<a href="https://github.com/neuraaak/ezqt-app/commit/8b46efb4bfaa6e49c5a9b15dcd7828f5e35187e6">8b46efb</a>)</li>
+<li>Bump version to 5.6.2 and refresh lockfile (<a href="https://github.com/neuraaak/ezqt-app/commit/a470d261e15142cbca363e889b9a5705dda94502">a470d26</a>)</li>
+</ul>
+<h2 id="561-2026-10-24"><a href="https://github.com/neuraaak/ezqt-app/releases/tag/v5.6.1">5.6.1</a> — 2026-10-24<a class="headerlink" href="#561-2026-10-24" title="Anchor link to this section">&para;</a></h2>
+<h3 id="features_4">Features<a class="headerlink" href="#features_4" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>logging</strong>: Migrate to ezplog lib mode and align debug printer config (<a href="https://github.com/neuraaak/ezqt-app/commit/11b780551d64a5eea47ae7a6956da8da9180c59b">11b7805</a>)</li>
+<li>Bump version to 5.5.2 and update pre-commit commands for consistency (<a href="https://github.com/neuraaak/ezqt-app/commit/04e67cb04e006ccac1d0f47d323047cc13b955df">04e67cb</a>)</li>
+<li>Add colorama dependency back for printer (<a href="https://github.com/neuraaak/ezqt-app/commit/f73b6fdd92afe20466b1cbd77e4b853f26a1d514">f73b6fd</a>)</li>
+<li>Add AppIcons/AppImages auto-generation, fix Qt resource paths, and update pre-commit config (<a href="https://github.com/neuraaak/ezqt-app/commit/71f81fa81f72854b0b8fdb2b7703c4443c632456">71f81fa</a>)</li>
+<li>Refactor app settings to remove logging parameters, and enhance pre-commit configuration (<a href="https://github.com/neuraaak/ezqt-app/commit/e1ff549b24887eb9b3abf60701a103363005dbdf">e1ff549</a>)</li>
+<li>Split theme QSS, multi-preset selector, settings btn open state (<a href="https://github.com/neuraaak/ezqt-app/commit/08eaffa445d80fd6bf6d0c1dca6a0f353874d7bf">08eaffa</a>)</li>
+<li>Update theme handling, refactor widget object names, and enhance file service resource management (<a href="https://github.com/neuraaak/ezqt-app/commit/7696e7fa20934a3ab824d22e2ae209067c79a97c">7696e7f</a>)</li>
+<li>Update AppService with enhanced docstrings and null widget implementations (<a href="https://github.com/neuraaak/ezqt-app/commit/cf067b1e3832712a989d9d6d53164a1e83034221">cf067b1</a>)</li>
+<li>Enhance logging configuration (<a href="https://github.com/neuraaak/ezqt-app/commit/0a5c8b379d7d77828fba67de1a83b332dcd2f711">0a5c8b3</a>)</li>
+<li>Add debug mode support, enhance logging messages, and update version to 5.2.3 (<a href="https://github.com/neuraaak/ezqt-app/commit/45e629739c566716092fdc2a6cba8feb577d6574">45e6297</a>)</li>
+<li>Update Python version requirement to 3.11, enhance bottom bar with credits and translation indicators, and refactor UI layout for better structure (<a href="https://github.com/neuraaak/ezqt-app/commit/f996a7b8eac20c938d0dec9cfd05617745aafb03">f996a7b</a>)</li>
+<li>Enhance translation system with auto-translation improvements, increased test coverage, and updated documentation (<a href="https://github.com/neuraaak/ezqt-app/commit/f26577bd5a553a10a624f033939db8ce07bcff01">f26577b</a>)</li>
+<li>Overhaul translation pipeline with auto-translate, .qm compilation, and threading fix (<a href="https://github.com/neuraaak/ezqt-app/commit/d68f08fa522a885ad709d9e415a67b7ce3e5fb6e">d68f08f</a>)</li>
+<li>Add import-linter contracts, architecture graph, and version modules (<a href="https://github.com/neuraaak/ezqt-app/commit/4b58f899533d496b64594ea3d74fa0fcf7106e72">4b58f89</a>)</li>
+<li>Updated project README (<a href="https://github.com/neuraaak/ezqt-app/commit/1b1df2012051f031b5416baa12ed3447cd491759">1b1df20</a>)</li>
+</ul>
+<h3 id="bug-fixes_2">Bug Fixes<a class="headerlink" href="#bug-fixes_2" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Correct package import name for verification step in PyPI publish workflow (<a href="https://github.com/neuraaak/ezqt-app/commit/42e8fbbeb3140de52f26a73014364f74ce3792bb">42e8fbb</a>)</li>
+<li>Use setdefault for QT_QPA_PLATFORM environment variable configuration (<a href="https://github.com/neuraaak/ezqt-app/commit/406fb28ab19a025cc9e446f4b7defb6fb79d9f58">406fb28</a>)</li>
+<li>Persist theme correctly and isolate test config writes under .tmp (<a href="https://github.com/neuraaak/ezqt-app/commit/789a2bcd80dcb2915ba4c05a0db8bd34e423224a">789a2bc</a>)</li>
+</ul>
+<h3 id="refactoring">Refactoring<a class="headerlink" href="#refactoring" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Remove unnecessary Args section from EzQt_App initialization docstring (<a href="https://github.com/neuraaak/ezqt-app/commit/60e7d047774c1d58d7d3446af96d925101a346bc">60e7d04</a>)</li>
+<li>Remove unused module paths and logging directory, update theme icon handling (<a href="https://github.com/neuraaak/ezqt-app/commit/746f97e5564f1b2ca4e5c007b2cce7e99eb18c82">746f97e</a>)</li>
+<li>Replace logger wrapper with ezpl singleton, migrate to hatchling, update docs (<a href="https://github.com/neuraaak/ezqt-app/commit/89c780fc656485113c4fb0f4dd37275d8217bc68">89c780f</a>)</li>
+<li>Reworked widget properties and naming conventions across tests (<a href="https://github.com/neuraaak/ezqt-app/commit/29282d4267623494d8ba706e0ec84d0a4ff8b980">29282d4</a>)</li>
+</ul>
+<h3 id="documentation_2">Documentation<a class="headerlink" href="#documentation_2" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li>Add warning for missing pyside6-rcc in getting started guide and update mkdocs validation settings (<a href="https://github.com/neuraaak/ezqt-app/commit/89444443cea2f77599bf2f029cd3c4f9876ed6db">8944444</a>)</li>
+<li><strong>ci</strong>: Generate asset catalog before docs build (<a href="https://github.com/neuraaak/ezqt-app/commit/dfa5dbe3c980a7eda661e52e2ac5e062281c8d17">dfa5dbe</a>)</li>
+</ul>
+<h3 id="maintenance_4">Maintenance<a class="headerlink" href="#maintenance_4" title="Anchor link to this section">&para;</a></h3>
+<ul>
+<li><strong>deps</strong>: Bump actions/checkout from 4 to 7 (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/4" title="GitHub Issue: neuraaak/ezqt-app #4">#4</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/ebd4b4544c89771596a83925f22125e3af6ec6fc">ebd4b45</a>)</li>
+<li><strong>deps</strong>: Bump astral-sh/setup-uv from 5 to 7 (<a class="magiclink magiclink-github magiclink-issue" href="https://github.com/neuraaak/ezqt-app/issues/3" title="GitHub Issue: neuraaak/ezqt-app #3">#3</a>) (<a href="https://github.com/neuraaak/ezqt-app/commit/1e02ec869e673383856886a0af28907069774aca">1e02ec8</a>)</li>
+<li>Bump version to 5.6.1 and update related metadata (<a href="https://github.com/neuraaak/ezqt-app/commit/a9fb6792eab83109ebda83133186bd6d7a3789ff">a9fb679</a>)</li>
+<li>Bump version to 5.5.4 and remove deprecated theme_file_name argument from EzQt_App (<a href="https://github.com/neuraaak/ezqt-app/commit/1e6d52750d22c94c6e4045d59ed145f4f08bcb44">1e6d527</a>)</li>
+<li>Update project name placeholders in documentation for consistency (<a href="https://github.com/neuraaak/ezqt-app/commit/7861c4d053a914e3144f23354642871111249690">7861c4d</a>)</li>
+</ul>
+<hr />
+<p><em>Automatically generated by <a href="https://git-cliff.org/">git-cliff</a></em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../coverage/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Coverage">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Coverage
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Neuraaak - <a href="https://github.com/neuraaak/ezqt-app/blob/main/LICENSE">MIT License</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/neuraaak/ezqt-app" target="_blank" rel="noopener" title="GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pypi.org/project/ezqt-app/" target="_blank" rel="noopener" title="PyPI Package" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../javascripts/tablesort.js"></script>
+      
+        <script src="../javascripts/startup-demo.js"></script>
+      
+        <script src="../javascripts/project-generator.js"></script>
+      
+    
+  </body>
+</html>

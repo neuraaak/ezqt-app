@@ -1,0 +1,3029 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="PySide6 application framework with bootstrap, configuration, and translation services">
+      
+      
+        <meta name="author" content="Neuraaak">
+      
+      
+        <link rel="canonical" href="https://neuraaak.github.io/ezqt-app/unreleased/guides/style-guide/">
+      
+      
+      
+      
+        <link rel="prev" href="../icon-sets/">
+      
+      
+        <link rel="next" href="../development/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.ico">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>QSS Style Guide - EzQt App Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/ez-base.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            
+            
+  New releases are listed in the
+  <a href="https://neuraaak.github.io/ezqt-app/latest/changelog/">changelog</a>.
+  Install or upgrade with <code>pip install -U ezqt-app</code>.
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EzQt App Documentation" class="md-header__button md-logo" aria-label="EzQt App Documentation" data-md-component="logo">
+      
+  <img src="../../assets/logo-min.png" alt="EzQt App Documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EzQt App Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              QSS Style Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/neuraaak/ezqt-app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    neuraaak/ezqt-app
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/" class="md-tabs__link">
+          
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  User Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../cli/" class="md-tabs__link">
+          
+  
+  CLI Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../architecture/" class="md-tabs__link">
+        
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../coverage/" class="md-tabs__link">
+        
+  
+  Coverage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../changelog/" class="md-tabs__link">
+        
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EzQt App Documentation" class="md-nav__button md-logo" aria-label="EzQt App Documentation" data-md-component="logo">
+      
+  <img src="../../assets/logo-min.png" alt="EzQt App Documentation">
+
+    </a>
+    EzQt App Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/neuraaak/ezqt-app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    neuraaak/ezqt-app
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guides
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  User Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modular-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modular UI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-integrate-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Logging Integration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Qt Resources Pipeline
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../icon-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Icon Sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  QSS Style Guide
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  QSS Style Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#general-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⚙️ General principles
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-styles-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📁 Where styles come from
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theme-previews" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎨 Theme previews
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎨 Theme previews">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blue-gray" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Blue Gray
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-dark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub Dark
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warm-dark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Warm Dark
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏗️ Core containers
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏗️ Core containers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Main window
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings panel
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Menu container
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interactive-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎨 Interactive controls
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎨 Interactive controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hoverfocus-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hover/focus baseline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theme-selector-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theme selector pattern
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-button-open-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings button open state
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✅ Best practices
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ➡️ Related
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Translation Dependencies
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Asset Catalog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application Layer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Config & Runtime
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Translation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/reference/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UI Services
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../cli/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coverage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#general-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⚙️ General principles
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-styles-come-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📁 Where styles come from
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theme-previews" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎨 Theme previews
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎨 Theme previews">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#blue-gray" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Blue Gray
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-dark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub Dark
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warm-dark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Warm Dark
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏗️ Core containers
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏗️ Core containers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Main window
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings panel
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#menu-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Menu container
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interactive-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎨 Interactive controls
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎨 Interactive controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hoverfocus-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hover/focus baseline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theme-selector-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theme selector pattern
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-button-open-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Settings button open state
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✅ Best practices
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ➡️ Related
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    User Guides
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="qss-style-guide">QSS style guide<a class="headerlink" href="#qss-style-guide" title="Anchor link to this section">&para;</a></h1>
+<p>Practical QSS style conventions for EzQt App components.</p>
+<h2 id="general-principles">⚙️ General principles<a class="headerlink" href="#general-principles" title="Anchor link to this section">&para;</a></h2>
+<ul>
+<li>Use consistent colors, spacing, and borders across all core containers.</li>
+<li>Prefer specific object names (<code>#settings_panel</code>, <code>#menu_container</code>, etc.).</li>
+<li>Centralize palette values in theme/config files whenever possible.</li>
+</ul>
+<h2 id="where-styles-come-from">📁 Where styles come from<a class="headerlink" href="#where-styles-come-from" title="Anchor link to this section">&para;</a></h2>
+<p>All <code>.qss</code> files found in <code>bin/themes/</code> are loaded automatically at application
+startup in alphabetical order. The directory ships with three files:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>bin/themes/application.qss</code></td>
+<td style="text-align: left;">Application-level styles (window chrome, layout containers)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bin/themes/extended.qss</code></td>
+<td style="text-align: left;">EzQt extended widgets (<code>OptionSelector</code>, <code>ThemeIcon</code>, etc.)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bin/themes/global.qss</code></td>
+<td style="text-align: left;">Standard Qt widgets (<code>QPushButton</code>, <code>QLineEdit</code>, etc.)</td>
+</tr>
+</tbody>
+</table>
+<p>To add project-specific styles, place an additional <code>.qss</code> file in the same
+directory. It will be picked up automatically on the next run.</p>
+<p>Additional sources:</p>
+<ul>
+<li>Resource defaults bundled in the package</li>
+<li>Runtime application orchestrated by <code>ThemeService</code></li>
+</ul>
+<h2 id="theme-previews">🎨 Theme previews<a class="headerlink" href="#theme-previews" title="Anchor link to this section">&para;</a></h2>
+<p>The three built-in themes exist in dark and light. Each one is shown on a real
+window, then with its color palette.</p>
+<p>Select a theme in the settings panel at runtime, or set <code>settings_panel.theme.default</code>
+in <code>bin/config/app.config.yaml</code>.</p>
+<h3 id="blue-gray">Blue Gray<a class="headerlink" href="#blue-gray" title="Anchor link to this section">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Dark</label><label for="__tabbed_1_2">Light</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="ez-window ez-window--picture" markdown>
+<p><img alt="Application window in the Blue Gray theme, dark variant" height="560" loading="lazy" src="../../assets/window/theme-blue-gray-dark.png" width="940" /></p>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="ez-window ez-window--picture" markdown>
+<p><img alt="Application window in the Blue Gray theme, light variant" height="560" loading="lazy" src="../../assets/window/theme-blue-gray-light.png" width="940" /></p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<style>
+  .wrap {
+    padding: 1rem 0;
+    display: flex;
+    gap: 16px;
+  }
+  .theme-col {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(128, 128, 128, 0.15);
+  }
+  .theme-header {
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+  }
+  .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .swatch-label {
+    font-size: 12px;
+    flex: 1;
+  }
+  .swatch-val {
+    font-size: 11px;
+    font-family: monospace;
+    opacity: 0.65;
+  }
+  .divrow {
+    height: 1px;
+    margin: 4px 14px;
+    opacity: 0.12;
+    background: currentColor;
+  }
+  /* Dark column */
+  .dark-col {
+    background: #1b1f27;
+    color: #dae0e4;
+  }
+  .dark-col .theme-header {
+    background: #161a21;
+    color: #7a8699;
+  }
+  /* Light column */
+  .light-col {
+    background: #f0f3f9;
+    color: #1c2028;
+  }
+  .light-col .theme-header {
+    background: #e4e8f0;
+    color: #5a6478;
+  }
+</style>
+<div class="wrap">
+  <!-- DARK -->
+  <div class="theme-col dark-col">
+    <div class="theme-header">Blue Gray - Dark</div>
+
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(22, 26, 32); border: 1px solid #333"
+      ></div>
+      <div class="swatch-label">surface_sunken</div>
+      <div class="swatch-val">22 26 32</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(27, 31, 39)"></div>
+      <div class="swatch-label">surface_base</div>
+      <div class="swatch-val">27 31 39</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(33, 37, 46)"></div>
+      <div class="swatch-label">surface_raised</div>
+      <div class="swatch-val">33 37 46</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(44, 51, 64)"></div>
+      <div class="swatch-label">surface_overlay</div>
+      <div class="swatch-val">44 51 64</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(52, 59, 74)"></div>
+      <div class="swatch-label">surface_floating</div>
+      <div class="swatch-val">52 59 74</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(54, 61, 76)"></div>
+      <div class="swatch-label">border_subtle</div>
+      <div class="swatch-val">54 61 76</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #96cd32"></div>
+      <div class="swatch-label">accent_brand</div>
+      <div class="swatch-val">#96CD32</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(218, 220, 228)"></div>
+      <div class="swatch-label">text_primary</div>
+      <div class="swatch-val">218 220 228</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(122, 134, 158)"></div>
+      <div class="swatch-label">text_secondary</div>
+      <div class="swatch-val">122 134 158</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 255, 255); border: 1px solid #444"
+      ></div>
+      <div class="swatch-label">text_on_accent</div>
+      <div class="swatch-val">255 255 255</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #4ade80"></div>
+      <div class="swatch-label">semantic_success</div>
+      <div class="swatch-val">#4ade80</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #fbbf24"></div>
+      <div class="swatch-label">semantic_warning</div>
+      <div class="swatch-val">#fbbf24</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #f87171"></div>
+      <div class="swatch-label">semantic_error</div>
+      <div class="swatch-val">#f87171</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #60a5fa"></div>
+      <div class="swatch-label">semantic_info</div>
+      <div class="swatch-val">#60a5fa</div>
+    </div>
+  </div>
+
+  <!-- LIGHT -->
+  <div class="theme-col light-col">
+    <div class="theme-header">Blue Gray - Light</div>
+
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(228, 232, 240)"></div>
+      <div class="swatch-label">surface_sunken</div>
+      <div class="swatch-val">228 232 240</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(240, 243, 249)"></div>
+      <div class="swatch-label">surface_base</div>
+      <div class="swatch-val">240 243 249</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 255, 255); border: 1px solid #dde"
+      ></div>
+      <div class="swatch-label">surface_raised</div>
+      <div class="swatch-val">255 255 255</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(234, 237, 245)"></div>
+      <div class="swatch-label">surface_overlay</div>
+      <div class="swatch-val">234 237 245</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 255, 255); border: 1px solid #dde"
+      ></div>
+      <div class="swatch-label">surface_floating</div>
+      <div class="swatch-val">255 255 255</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(210, 215, 228)"></div>
+      <div class="swatch-label">border_subtle</div>
+      <div class="swatch-val">210 215 228</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #96cd32"></div>
+      <div class="swatch-label">accent_brand</div>
+      <div class="swatch-val">#96CD32</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(28, 32, 40); border: 1px solid #bbc"
+      ></div>
+      <div class="swatch-label">text_primary</div>
+      <div class="swatch-val">28 32 40</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(90, 100, 122)"></div>
+      <div class="swatch-label">text_secondary</div>
+      <div class="swatch-val">90 100 122</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(28, 32, 40); border: 1px solid #bbc"
+      ></div>
+      <div class="swatch-label">text_on_accent</div>
+      <div class="swatch-val">28 32 40</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #16a34a"></div>
+      <div class="swatch-label">semantic_success</div>
+      <div class="swatch-val">#16a34a</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #d97706"></div>
+      <div class="swatch-label">semantic_warning</div>
+      <div class="swatch-val">#d97706</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #dc2626"></div>
+      <div class="swatch-label">semantic_error</div>
+      <div class="swatch-val">#dc2626</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #2563eb"></div>
+      <div class="swatch-label">semantic_info</div>
+      <div class="swatch-val">#2563eb</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<h3 id="github-dark">GitHub Dark<a class="headerlink" href="#github-dark" title="Anchor link to this section">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Dark</label><label for="__tabbed_2_2">Light</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="ez-window ez-window--picture" markdown>
+<p><img alt="Application window in the GitHub Dark theme, dark variant" height="560" loading="lazy" src="../../assets/window/theme-github-dark-dark.png" width="940" /></p>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="ez-window ez-window--picture" markdown>
+<p><img alt="Application window in the GitHub Dark theme, light variant" height="560" loading="lazy" src="../../assets/window/theme-github-dark-light.png" width="940" /></p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<style>
+  .wrap {
+    padding: 1rem 0;
+    display: flex;
+    gap: 16px;
+  }
+  .theme-col {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(128, 128, 128, 0.15);
+  }
+  .theme-header {
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+  }
+  .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .swatch-label {
+    font-size: 12px;
+    flex: 1;
+  }
+  .swatch-val {
+    font-size: 11px;
+    font-family: monospace;
+    opacity: 0.65;
+  }
+  .divrow {
+    height: 1px;
+    margin: 4px 14px;
+    opacity: 0.12;
+    background: currentColor;
+  }
+  .dark-col {
+    background: #0d1117;
+    color: #e6edf3;
+  }
+  .dark-col .theme-header {
+    background: #010409;
+    color: #8b949e;
+  }
+  .light-col {
+    background: #f6f8fa;
+    color: #1f2328;
+  }
+  .light-col .theme-header {
+    background: #d0d7de;
+    color: #656d76;
+  }
+</style>
+<div class="wrap">
+  <!-- DARK -->
+  <div class="theme-col dark-col">
+    <div class="theme-header">Github Dark — Dark</div>
+
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(1, 4, 9); border: 1px solid #222"
+      ></div>
+      <div class="swatch-label">surface_sunken</div>
+      <div class="swatch-val">#010409</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(13, 17, 23)"></div>
+      <div class="swatch-label">surface_base</div>
+      <div class="swatch-val">#0d1117</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(22, 27, 34)"></div>
+      <div class="swatch-label">surface_raised</div>
+      <div class="swatch-val">#161b22</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(33, 38, 45)"></div>
+      <div class="swatch-label">surface_overlay</div>
+      <div class="swatch-val">#21262d</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(48, 54, 61)"></div>
+      <div class="swatch-label">surface_floating</div>
+      <div class="swatch-val">#30363d</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(48, 54, 61)"></div>
+      <div class="swatch-label">border_subtle</div>
+      <div class="swatch-val">#30363d</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #58a6ff"></div>
+      <div class="swatch-label">accent_brand</div>
+      <div class="swatch-val">#58a6ff</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(230, 237, 243)"></div>
+      <div class="swatch-label">text_primary</div>
+      <div class="swatch-val">#e6edf3</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(139, 148, 158)"></div>
+      <div class="swatch-label">text_secondary</div>
+      <div class="swatch-val">#8b949e</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(13, 17, 23); border: 1px solid #444"
+      ></div>
+      <div class="swatch-label">text_on_accent</div>
+      <div class="swatch-val">#0d1117</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #3fb950"></div>
+      <div class="swatch-label">semantic_success</div>
+      <div class="swatch-val">#3fb950</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #d29922"></div>
+      <div class="swatch-label">semantic_warning</div>
+      <div class="swatch-val">#d29922</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #f85149"></div>
+      <div class="swatch-label">semantic_error</div>
+      <div class="swatch-val">#f85149</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #58a6ff"></div>
+      <div class="swatch-label">semantic_info</div>
+      <div class="swatch-val">#58a6ff</div>
+    </div>
+  </div>
+
+  <!-- LIGHT -->
+  <div class="theme-col light-col">
+    <div class="theme-header">Github Dark — Light</div>
+
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(208, 215, 222)"></div>
+      <div class="swatch-label">surface_sunken</div>
+      <div class="swatch-val">#d0d7de</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(246, 248, 250)"></div>
+      <div class="swatch-label">surface_base</div>
+      <div class="swatch-val">#f6f8fa</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 255, 255); border: 1px solid #d0d7de"
+      ></div>
+      <div class="swatch-label">surface_raised</div>
+      <div class="swatch-val">#ffffff</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(234, 238, 242)"></div>
+      <div class="swatch-label">surface_overlay</div>
+      <div class="swatch-val">#eaeff2</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 255, 255); border: 1px solid #d0d7de"
+      ></div>
+      <div class="swatch-label">surface_floating</div>
+      <div class="swatch-val">#ffffff</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(208, 215, 222)"></div>
+      <div class="swatch-label">border_subtle</div>
+      <div class="swatch-val">#d0d7de</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #0969da"></div>
+      <div class="swatch-label">accent_brand</div>
+      <div class="swatch-val">#0969da</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(31, 35, 40); border: 1px solid #bbc"
+      ></div>
+      <div class="swatch-label">text_primary</div>
+      <div class="swatch-val">#1f2328</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(101, 109, 118)"></div>
+      <div class="swatch-label">text_secondary</div>
+      <div class="swatch-val">#656d76</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 255, 255); border: 1px solid #bbc"
+      ></div>
+      <div class="swatch-label">text_on_accent</div>
+      <div class="swatch-val">#ffffff</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #1a7f37"></div>
+      <div class="swatch-label">semantic_success</div>
+      <div class="swatch-val">#1a7f37</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #9a6700"></div>
+      <div class="swatch-label">semantic_warning</div>
+      <div class="swatch-val">#9a6700</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #cf222e"></div>
+      <div class="swatch-label">semantic_error</div>
+      <div class="swatch-val">#cf222e</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #0969da"></div>
+      <div class="swatch-label">semantic_info</div>
+      <div class="swatch-val">#0969da</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<h3 id="warm-dark">Warm Dark<a class="headerlink" href="#warm-dark" title="Anchor link to this section">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Dark</label><label for="__tabbed_3_2">Light</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="ez-window ez-window--picture" markdown>
+<p><img alt="Application window in the Warm Dark theme, dark variant" height="560" loading="lazy" src="../../assets/window/theme-warm-dark-dark.png" width="940" /></p>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="ez-window ez-window--picture" markdown>
+<p><img alt="Application window in the Warm Dark theme, light variant" height="560" loading="lazy" src="../../assets/window/theme-warm-dark-light.png" width="940" /></p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<style>
+  .wrap {
+    padding: 1rem 0;
+    display: flex;
+    gap: 16px;
+  }
+  .theme-col {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(128, 128, 128, 0.15);
+  }
+  .theme-header {
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+  }
+  .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .swatch-label {
+    font-size: 12px;
+    flex: 1;
+  }
+  .swatch-val {
+    font-size: 11px;
+    font-family: monospace;
+    opacity: 0.65;
+  }
+  .divrow {
+    height: 1px;
+    margin: 4px 14px;
+    opacity: 0.12;
+    background: currentColor;
+  }
+  .dark-col {
+    background: rgb(24, 20, 16);
+    color: rgb(232, 221, 208);
+  }
+  .dark-col .theme-header {
+    background: rgb(16, 12, 10);
+    color: rgb(160, 144, 124);
+  }
+  .light-col {
+    background: rgb(238, 232, 220);
+    color: rgb(30, 24, 16);
+  }
+  .light-col .theme-header {
+    background: rgb(218, 210, 196);
+    color: rgb(100, 86, 66);
+  }
+</style>
+<div class="wrap">
+  <!-- DARK -->
+  <div class="theme-col dark-col">
+    <div class="theme-header">Warm Dark - Dark</div>
+
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(16, 12, 10); border: 1px solid #2a2218"
+      ></div>
+      <div class="swatch-label">surface_sunken</div>
+      <div class="swatch-val">16 12 10</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(24, 20, 16)"></div>
+      <div class="swatch-label">surface_base</div>
+      <div class="swatch-val">24 20 16</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(33, 28, 22)"></div>
+      <div class="swatch-label">surface_raised</div>
+      <div class="swatch-val">33 28 22</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(44, 38, 30)"></div>
+      <div class="swatch-label">surface_overlay</div>
+      <div class="swatch-val">44 38 30</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(56, 48, 38)"></div>
+      <div class="swatch-label">surface_floating</div>
+      <div class="swatch-val">56 48 38</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(66, 57, 45)"></div>
+      <div class="swatch-label">border_subtle</div>
+      <div class="swatch-val">66 57 45</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #d97706"></div>
+      <div class="swatch-label">accent_brand</div>
+      <div class="swatch-val">#d97706</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(232, 221, 208)"></div>
+      <div class="swatch-label">text_primary</div>
+      <div class="swatch-val">232 221 208</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(160, 144, 124)"></div>
+      <div class="swatch-label">text_secondary</div>
+      <div class="swatch-val">160 144 124</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(24, 20, 16); border: 1px solid #554433"
+      ></div>
+      <div class="swatch-label">text_on_accent</div>
+      <div class="swatch-val">24 20 16</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #4ade80"></div>
+      <div class="swatch-label">semantic_success</div>
+      <div class="swatch-val">#4ade80</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #fbbf24"></div>
+      <div class="swatch-label">semantic_warning</div>
+      <div class="swatch-val">#fbbf24</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #f87171"></div>
+      <div class="swatch-label">semantic_error</div>
+      <div class="swatch-val">#f87171</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #7dd3fc"></div>
+      <div class="swatch-label">semantic_info</div>
+      <div class="swatch-val">#7dd3fc</div>
+    </div>
+  </div>
+
+  <!-- LIGHT -->
+  <div class="theme-col light-col">
+    <div class="theme-header">Warm Dark - Light</div>
+
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(218, 210, 196)"></div>
+      <div class="swatch-label">surface_sunken</div>
+      <div class="swatch-val">218 210 196</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(238, 232, 220)"></div>
+      <div class="swatch-label">surface_base</div>
+      <div class="swatch-val">238 232 220</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 250, 242); border: 1px solid #cebea6"
+      ></div>
+      <div class="swatch-label">surface_raised</div>
+      <div class="swatch-val">255 250 242</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(230, 223, 210)"></div>
+      <div class="swatch-label">surface_overlay</div>
+      <div class="swatch-val">230 223 210</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 250, 242); border: 1px solid #cebea6"
+      ></div>
+      <div class="swatch-label">surface_floating</div>
+      <div class="swatch-val">255 250 242</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(206, 196, 180)"></div>
+      <div class="swatch-label">border_subtle</div>
+      <div class="swatch-val">206 196 180</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #b45309"></div>
+      <div class="swatch-label">accent_brand</div>
+      <div class="swatch-val">#b45309</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(30, 24, 16); border: 1px solid #bba"
+      ></div>
+      <div class="swatch-label">text_primary</div>
+      <div class="swatch-val">30 24 16</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: rgb(100, 86, 66)"></div>
+      <div class="swatch-label">text_secondary</div>
+      <div class="swatch-val">100 86 66</div>
+    </div>
+    <div class="swatch-row">
+      <div
+        class="dot"
+        style="background: rgb(255, 250, 242); border: 1px solid #bba"
+      ></div>
+      <div class="swatch-label">text_on_accent</div>
+      <div class="swatch-val">255 250 242</div>
+    </div>
+    <div class="divrow"></div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #15803d"></div>
+      <div class="swatch-label">semantic_success</div>
+      <div class="swatch-val">#15803d</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #92400e"></div>
+      <div class="swatch-label">semantic_warning</div>
+      <div class="swatch-val">#92400e</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #b91c1c"></div>
+      <div class="swatch-label">semantic_error</div>
+      <div class="swatch-val">#b91c1c</div>
+    </div>
+    <div class="swatch-row">
+      <div class="dot" style="background: #0369a1"></div>
+      <div class="swatch-label">semantic_info</div>
+      <div class="swatch-val">#0369a1</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<h2 id="core-containers">🏗️ Core containers<a class="headerlink" href="#core-containers" title="Anchor link to this section">&para;</a></h2>
+<h3 id="main-window">Main window<a class="headerlink" href="#main-window" title="Anchor link to this section">&para;</a></h3>
+<div class="language-css highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">QMainWindow</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#20242b</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#e7ecf3</span><span class="p">;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="settings-panel">Settings panel<a class="headerlink" href="#settings-panel" title="Anchor link to this section">&para;</a></h3>
+<div class="language-css highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">QFrame</span><span class="p">#</span><span class="nn">settings_panel</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#2f3640</span><span class="p">;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#262b33</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="menu-container">Menu container<a class="headerlink" href="#menu-container" title="Anchor link to this section">&para;</a></h3>
+<div class="language-css highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">QFrame</span><span class="p">#</span><span class="nn">menu_container</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#1d222a</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="k">border-right</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#2f3640</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="interactive-controls">🎨 Interactive controls<a class="headerlink" href="#interactive-controls" title="Anchor link to this section">&para;</a></h2>
+<h3 id="hoverfocus-baseline">Hover/focus baseline<a class="headerlink" href="#hoverfocus-baseline" title="Anchor link to this section">&para;</a></h3>
+<div class="language-css highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">QPushButton</span><span class="p">:</span><span class="nd">hover</span><span class="o">,</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">QToolButton</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#4c5a6f</span><span class="p">;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="nt">QPushButton</span><span class="p">:</span><span class="nd">focus</span><span class="o">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nt">QLineEdit</span><span class="p">:</span><span class="nd">focus</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#3b82f6</span><span class="p">;</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="theme-selector-pattern">Theme selector pattern<a class="headerlink" href="#theme-selector-pattern" title="Anchor link to this section">&para;</a></h3>
+<div class="language-css highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">[</span><span class="nt">type</span><span class="o">=</span><span class="s2">"OptionSelector_Selector"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#3b82f6</span><span class="p">;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="settings-button-open-state">Settings button open state<a class="headerlink" href="#settings-button-open-state" title="Anchor link to this section">&para;</a></h3>
+<p>The settings button in the header receives a dynamic <code>open</code> property whose
+value is <code>"true"</code> when the settings panel is visible and <code>"false"</code> when it is
+hidden. Use this to give the button a distinct active appearance:</p>
+<div class="language-css highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">QPushButton</span><span class="p">#</span><span class="nn">settings_btn</span><span class="o">[</span><span class="nt">open</span><span class="o">=</span><span class="s2">"true"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--accent_brand</span><span class="p">);</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--accent_brand</span><span class="p">);</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">}</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nt">QPushButton</span><span class="p">#</span><span class="nn">settings_btn</span><span class="o">[</span><span class="nt">open</span><span class="o">=</span><span class="s2">"false"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">transparent</span><span class="p">;</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="best-practices">✅ Best practices<a class="headerlink" href="#best-practices" title="Anchor link to this section">&para;</a></h2>
+<ul>
+<li>Keep theme tokens centralized in config/theme files.</li>
+<li>Avoid hardcoding colors in widget code when possible.</li>
+<li>Prefer object names for targeted QSS rules.</li>
+<li>Keep dark/light variants symmetrical when possible.</li>
+<li>Validate styles on both Windows and Linux runtimes.</li>
+<li>Keep transitions/animations meaningful and unobtrusive.</li>
+</ul>
+<h2 id="related">➡️ Related<a class="headerlink" href="#related" title="Anchor link to this section">&para;</a></h2>
+<ul>
+<li><code>src/ezqt_app/services/ui/theme_service.py</code></li>
+<li><code>src/ezqt_app/widgets/core/settings_panel.py</code></li>
+<li><a data-preview="" href="../resources/">Qt resources pipeline</a> — how themes are compiled and loaded</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../icon-sets/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Icon Sets">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Icon Sets
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../development/" class="md-footer__link md-footer__link--next" aria-label="Next: Development">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Development
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Neuraaak - <a href="https://github.com/neuraaak/ezqt-app/blob/main/LICENSE">MIT License</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/neuraaak/ezqt-app" target="_blank" rel="noopener" title="GitHub Repository" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pypi.org/project/ezqt-app/" target="_blank" rel="noopener" title="PyPI Package" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.top","navigation.footer","navigation.indexes","search.suggest","search.highlight","search.share","content.code.copy","content.code.select","content.code.annotate","content.footnote.tooltips","content.tabs.link","content.tooltips","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="../../javascripts/vendor/tablesort.min.js"></script>
+      
+        <script src="../../javascripts/vendor/tablesort.number.min.js"></script>
+      
+        <script src="../../javascripts/tablesort.js"></script>
+      
+        <script src="../../javascripts/startup-demo.js"></script>
+      
+        <script src="../../javascripts/project-generator.js"></script>
+      
+    
+  </body>
+</html>
