@@ -42,7 +42,17 @@ uv run poe docs
 ```
 
 The coverage report is a documentation input. `docs-build` refreshes the
-architecture graph and the assets catalog, then builds the site in strict mode.
+architecture graph and the assets catalog, captures the application window, then
+builds the site in strict mode.
+
+The pictures of the window are not committed: `uv run poe docs-captures` runs
+`ezqt-app init` and `docs/examples/first_app/main.py`, and saves what Qt paints to
+`docs/assets/window/`. It also records the terminal session of the demo in
+`docs/examples/first_app/session.txt`, which is committed. The demo and the project
+generator come from `.scripts/dev/generate_docs_widgets.py`. After a change to the
+example, to the messages printed at startup or to the shipped configuration, run
+`docs-captures`, then `uv run poe docs-widgets`, and commit the session and the
+fragments in `includes/`.
 Release history is generated from commits by the documentation workflow;
 reference pages describe the current API and commands.
 

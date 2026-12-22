@@ -305,5 +305,5 @@ Each class covers: initialization, UI components, `value` property, `get_value`/
 
 ## ➡️ Related
 
-- [Coverage page](https://neuraaak.github.io/ezqt-app/coverage/)
+- [Coverage page](../coverage.md)
 - [Development guide](development.md)

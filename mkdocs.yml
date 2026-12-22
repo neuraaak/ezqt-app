@@ -23,21 +23,34 @@ validation:
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   palette:
-    - scheme: default
+    - media: "(prefers-color-scheme)"
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: indigo
       accent: indigo
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    - scheme: slate
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
       primary: indigo
       accent: indigo
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Switch to system preference
   features:
+    - announce.dismiss
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections
@@ -49,7 +62,9 @@ theme:
     - search.highlight
     - search.share
     - content.code.copy
+    - content.code.select
     - content.code.annotate
+    - content.footnote.tooltips
     - content.tabs.link
     - content.tooltips
     - toc.follow
@@ -57,8 +72,8 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-  # logo: assets/logo.png       # Uncomment when docs/assets/logo.png exists
-  # favicon: assets/favicon.ico  # Uncomment when docs/assets/favicon.ico exists
+  logo: assets/logo-min.png
+  favicon: assets/favicon.ico
 
 # ///////////////////////////////////////////////////////////////
 # NAVIGATION
@@ -67,6 +82,8 @@ theme:
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
+  - Concepts:
+      - concepts/index.md
   - User Guides:
       - guides/index.md
       - Modular UI: guides/modular-ui.md
@@ -77,8 +94,6 @@ nav:
       - Development: guides/development.md
       - Testing: guides/testing.md
       - Translation Dependencies: guides/dependencies.md
-  - Concepts:
-      - concepts/index.md
   - API Reference:
       - api/index.md
       - Asset Catalog: api/assets.md
@@ -156,6 +171,12 @@ markdown_extensions:
       repo_url_shorthand: true
       user: neuraaak
       repo: ezqt-app
+  # Hovering an internal link shows the section it points to.
+  - zensical.extensions.preview:
+      targets:
+        include:
+          - "*.md"
+          - "**/*.md"
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.smartsymbols
@@ -188,7 +209,18 @@ extra:
       name: PyPI Package
 
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/ez-base.css
+  - stylesheets/theme.css
+
+# Sortable tables, re-initialised on each page through document$ (instant
+# navigation). Only plain Markdown tables (no class) are made sortable.
+# tablesort 5.3.0 (MIT) is vendored so the site loads nothing from a CDN.
+extra_javascript:
+  - javascripts/vendor/tablesort.min.js
+  - javascripts/vendor/tablesort.number.min.js
+  - javascripts/tablesort.js
+  - javascripts/startup-demo.js
+  - javascripts/project-generator.js
 
 copyright: >
   Copyright &copy; 2026 Neuraaak -

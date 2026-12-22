@@ -29,11 +29,29 @@ Additional sources:
 
 ## 🎨 Theme previews
 
-The three built-in themes ship with a color palette preview.
+The three built-in themes exist in dark and light. Each one is shown on a real
+window, then with its color palette.
+
 Select a theme in the settings panel at runtime, or set `settings_panel.theme.default`
 in `bin/config/app.config.yaml`.
 
 ### Blue Gray
+
+=== "Dark"
+
+    <div class="ez-window ez-window--picture" markdown>
+
+    ![Application window in the Blue Gray theme, dark variant](../assets/window/theme-blue-gray-dark.png){ width="940" height="560" loading="lazy" }
+
+    </div>
+
+=== "Light"
+
+    <div class="ez-window ez-window--picture" markdown>
+
+    ![Application window in the Blue Gray theme, light variant](../assets/window/theme-blue-gray-light.png){ width="940" height="560" loading="lazy" }
+
+    </div>
 
 <div>
 --8<-- "src/ezqt_app/resources/themes/preview/blue-gray-preview.html"
@@ -41,11 +59,43 @@ in `bin/config/app.config.yaml`.
 
 ### GitHub Dark
 
+=== "Dark"
+
+    <div class="ez-window ez-window--picture" markdown>
+
+    ![Application window in the GitHub Dark theme, dark variant](../assets/window/theme-github-dark-dark.png){ width="940" height="560" loading="lazy" }
+
+    </div>
+
+=== "Light"
+
+    <div class="ez-window ez-window--picture" markdown>
+
+    ![Application window in the GitHub Dark theme, light variant](../assets/window/theme-github-dark-light.png){ width="940" height="560" loading="lazy" }
+
+    </div>
+
 <div>
 --8<-- "src/ezqt_app/resources/themes/preview/github-dark-preview.html"
 </div>
 
 ### Warm Dark
+
+=== "Dark"
+
+    <div class="ez-window ez-window--picture" markdown>
+
+    ![Application window in the Warm Dark theme, dark variant](../assets/window/theme-warm-dark-dark.png){ width="940" height="560" loading="lazy" }
+
+    </div>
+
+=== "Light"
+
+    <div class="ez-window ez-window--picture" markdown>
+
+    ![Application window in the Warm Dark theme, light variant](../assets/window/theme-warm-dark-light.png){ width="940" height="560" loading="lazy" }
+
+    </div>
 
 <div>
 --8<-- "src/ezqt_app/resources/themes/preview/warm-dark-preview.html"
