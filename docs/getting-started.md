@@ -113,6 +113,11 @@ python main.py
 
 You should see a desktop window with a collapsible sidebar menu and a settings panel.
 
+This longer script opens on a table of projects. The demo then opens the menu and
+the settings, and changes the theme:
+
+--8<-- "includes/startup-demo.md"
+
 ## 📝 Step 4 — Add pages
 
 Register named pages to make the sidebar functional:
@@ -144,11 +149,12 @@ application is fully operational and ready for customization.
 
 ## ➡️ Next steps
 
-- [User guides](https://neuraaak.github.io/ezqt-app/guides/) — theming, development workflow, testing
-- [API reference](https://neuraaak.github.io/ezqt-app/api/) — full service and widget documentation
-- [Examples](https://neuraaak.github.io/ezqt-app/examples/) — copy-paste snippets for common scenarios
-- [CLI reference](https://neuraaak.github.io/ezqt-app/cli/) — all `ezqt` commands and options
-- [QSS style guide](https://neuraaak.github.io/ezqt-app/guides/style-guide/) — theme and widget styling conventions
+- [Build your own project](examples/index.md#build-your-own-project) — generate the configuration and the startup code
+- [User guides](guides/index.md) — theming, development workflow, testing
+- [API reference](api/index.md) — full service and widget documentation
+- [Examples](examples/index.md) — copy-paste snippets for common scenarios
+- [CLI reference](cli/index.md) — all `ezqt` commands and options
+- [QSS style guide](guides/style-guide.md) — theme and widget styling conventions
 
 ---
 

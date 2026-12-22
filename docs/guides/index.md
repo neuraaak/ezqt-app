@@ -20,6 +20,7 @@ goal and assumes you have already completed [Getting Started](../getting-started
 ### For beginners
 
 - [Getting Started](../getting-started.md) — install, bootstrap, and first app
+- [Build your own project](../examples/index.md#build-your-own-project) — generate the configuration and the startup code
 - [Examples](../examples/index.md) — copy-paste snippets for common scenarios
 - [QSS style guide](style-guide.md) — theme and widget styling conventions
 

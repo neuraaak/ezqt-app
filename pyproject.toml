@@ -153,12 +153,15 @@ test-ci = "pytest --cov-fail-under=70"
 test-unit = "pytest tests/unit"
 test-smoke = "pytest tests/integration/test_generated_project.py --no-cov"
 test-fast = "pytest -n auto -m 'not slow'"
-docs = "zensical serve"
+docs = { sequence = [{ ref = "docs-captures" }, { cmd = "zensical serve" }] }
 docs-build = { sequence = [
     { ref = "graph" },
     { ref = "assets" },
+    { ref = "docs-captures" },
     { cmd = "zensical build --clean --strict" },
 ] }
+docs-captures = "python .scripts/dev/capture_docs_app.py"
+docs-widgets = "python .scripts/dev/generate_docs_widgets.py"
 docs-coverage = "pytest --cov=src/ezqt_app --cov-report=html:docs/coverage/report --cov-report=xml -q"
 graph = "python .scripts/dev/generate_architecture_graph.py"
 assets = "python .scripts/dev/generate_assets_catalog.py"
@@ -219,7 +222,9 @@ exclude = [
     # Documentation
     "docs",
     "examples",
+    "includes",
     "mkdocs.yml",
+    "overrides",
     "cliff.toml",
     # VCS & caches
     ".git",

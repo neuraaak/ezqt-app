@@ -15,6 +15,17 @@ from ezqt_app import EzQt_App
 window = EzQt_App().build()
 ```
 
+<div class="ez-window ez-window--picture" markdown>
+
+![Window with the menu on the left and the settings button at the top](../assets/window/theme-blue-gray-light.png#only-light){ width="940" height="560" loading="lazy" }
+![Window with the menu on the left and the settings button at the top](../assets/window/theme-blue-gray-dark.png#only-dark){ width="940" height="560" loading="lazy" }
+
+</div>
+
+The pictures of this page follow the light or dark mode of the site. The
+[project generator](../examples/index.md#build-your-own-project) writes the code and
+the configuration of each layout.
+
 ## 🎛️ Disabling components
 
 ### Disabling the left menu
@@ -24,12 +35,26 @@ window = EzQt_App().build()
 window = EzQt_App().no_menu().build()
 ```
 
+<div class="ez-window ez-window--picture" markdown>
+
+![Window without a menu](../assets/window/layout-no-menu-light.png#only-light){ width="940" height="560" loading="lazy" }
+![Window without a menu](../assets/window/layout-no-menu-dark.png#only-dark){ width="940" height="560" loading="lazy" }
+
+</div>
+
 ### Disabling the settings panel
 
 ```python
 # Application window without the right settings panel
 window = EzQt_App().no_settings_panel().build()
 ```
+
+<div class="ez-window ez-window--picture" markdown>
+
+![Window with a menu and no settings button](../assets/window/layout-no-settings-light.png#only-light){ width="940" height="560" loading="lazy" }
+![Window with a menu and no settings button](../assets/window/layout-no-settings-dark.png#only-dark){ width="940" height="560" loading="lazy" }
+
+</div>
 
 ### Combining options
 
@@ -43,6 +68,13 @@ window = (
     .build()
 )
 ```
+
+<div class="ez-window ez-window--picture" markdown>
+
+![Window with only the header, the page and the bottom bar](../assets/window/layout-content-light.png#only-light){ width="940" height="560" loading="lazy" }
+![Window with only the header, the page and the bottom bar](../assets/window/layout-content-dark.png#only-dark){ width="940" height="560" loading="lazy" }
+
+</div>
 
 ## 🏗️ Implementation details
 

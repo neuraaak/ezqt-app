@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{#- Dismissible announcement bar (theme feature announce.dismiss): once closed,
+    it stays hidden until this text changes. -#}
+{% block announce %}
+  New releases are listed in the
+  <a href="https://neuraaak.github.io/ezqt-app/latest/changelog/">changelog</a>.
+  Install or upgrade with <code>pip install -U ezqt-app</code>.
+{% endblock %}

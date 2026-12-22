@@ -1,4 +1,37 @@
-# EzQt-App
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="ez-hero" markdown>
+
+![](assets/logo-min.png){ .ez-hero__logo }
+
+# EzQt App
+
+A PySide6 desktop application with its menu, settings and themes, from one command.
+{ .ez-hero__tagline }
+
+[Get started](getting-started.md){ .md-button .md-button--primary }
+[Build your own project](examples/index.md#build-your-own-project){ .md-button }
+
+<div class="ez-hero__flow" markdown>
+
+1. [`ezqt-app init`](cli/index.md)
+2. [`add_menu("Home")`](getting-started.md#step-4-add-pages)
+3. [Your application](examples/index.md#build-your-own-project)
+
+</div>
+
+</div>
+
+--8<-- "includes/startup-demo.md"
+
+The terminal and the window are captured from a real run, each time this site is built.
+{ .ez-demo__caption }
+
+**EzQt App** — a PySide6 framework to bootstrap and structure desktop applications: a window with a side menu and a settings panel, themes, configuration files, translations and reusable services.
 
 [![PyPI version](https://img.shields.io/pypi/v/ezqt-app?style=flat&logo=pypi&logoColor=white&cacheSeconds=900)](https://pypi.org/project/ezqt-app/)
 [![Python versions](https://img.shields.io/pypi/pyversions/ezqt-app?style=flat&logo=python&logoColor=white&cacheSeconds=900)](https://pypi.org/project/ezqt-app/)
@@ -9,12 +42,11 @@
 [![uv](https://img.shields.io/badge/package%20manager-uv-DE5FE9?style=flat&logo=uv&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/uv)
 [![linter](https://img.shields.io/badge/linter-ruff-orange?style=flat&logo=ruff&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ruff)
 [![type checker](https://img.shields.io/badge/type%20checker-ty-orange?style=flat&logo=astral&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ty)
-
-![EzQt-App logo](https://raw.githubusercontent.com/neuraaak/ezqt-app/refs/heads/main/docs/assets/logo-min.png)
-
-**EzQt-App** is a PySide6 framework to bootstrap and structure desktop applications with a ready-to-use shell, configuration workflow, translation support, and reusable UI components.
+[![tests](https://img.shields.io/badge/tests-pytest-0A9EDC?style=flat&logo=pytest&logoColor=white&cacheSeconds=900)](https://github.com/pytest-dev/pytest)
 
 ## 🚀 Quick start
+
+Install from PyPI, then follow [Getting started](getting-started.md) to open your first window in a few minutes.
 
 === "uv"
 
@@ -28,93 +60,97 @@
     pip install ezqt-app
     ```
 
-=== "From source"
+Create the project files, then start the application they contain:
 
-    ```bash
-    git clone https://github.com/neuraaak/ezqt-app.git
-    cd ezqt_app && pip install .
-    ```
-
-Minimal application:
-
-```python
-import sys
-from ezqt_app import EzApplication, EzQt_App, init
-
-init()
-app = EzApplication(sys.argv)
-window = EzQt_App()
-window.show()
-sys.exit(app.exec())
+```bash
+ezqt-app init
+python main.py
 ```
+
+To choose the size, the theme and the language of the window, use the [project generator](examples/index.md#build-your-own-project).
 
 ## ✨ Key features
 
-- **Application bootstrap**: `init`, assets generation, and project setup workflows
-- **Modular services**: config, settings, runtime, translation, and UI service layers
-- **Hexagonal architecture**: `domain` contracts with `services` adapters and explicit boundaries
-- **Translation stack**: `.ts` loading + on-the-fly `.qm` compilation, `EzTranslator` Qt interceptor, non-blocking auto-translation with in-app progress indicator
-- **Built-in CLI**: `ezqt` commands for init, tests, docs, and utility workflows
-- **Test scopes**: unit, integration, and robustness test suites
+- **Ready-made window** — header, side menu, pages, settings panel and bottom bar, each [optional](guides/modular-ui.md)
+- **Themes** — three presets in dark and light, which users change in the settings panel
+- **Project setup** — `ezqt-app init` writes the configuration, themes, translations and Qt resources
+- **Configuration** — YAML files checked by a strict schema, saved with their comments
+- **Translations** — `.ts` files compiled on the fly, language change without restart, optional automatic translation
+- **Icons** — Lucide included, and [other icon sets](guides/icon-sets.md) on demand
+- **Services with explicit contracts** — [hexagonal architecture](architecture.md), typed API
 
 ## 📚 Documentation
 
-| Section                                                                 | Description                                          |
-| :---------------------------------------------------------------------- | :--------------------------------------------------- |
-| [Getting Started](https://neuraaak.github.io/ezqt-app/getting-started/) | Installation, bootstrap, and first app               |
-| [User Guides](https://neuraaak.github.io/ezqt-app/guides/)              | Development, testing, and styling guidance           |
-| [API Reference](https://neuraaak.github.io/ezqt-app/api/)               | Service- and architecture-oriented API documentation |
-| [CLI Reference](https://neuraaak.github.io/ezqt-app/cli/)               | Command-line utilities and command options           |
-| [Examples](https://neuraaak.github.io/ezqt-app/examples/)               | Practical usage snippets for common scenarios        |
-| [Concepts](https://neuraaak.github.io/ezqt-app/concepts/)               | Architecture rationale and design decisions          |
+<div class="grid cards" markdown>
 
-## 🎯 Main components
+- :material-rocket-launch: **[Getting started](getting-started.md)**
 
-EzQt-App is organized around architectural modules:
+    ---
 
-### Domain module
+    Install the package, create a project and open its window.
 
-- **`domain/ports`** — service contracts (protocols)
-- **`domain/models`** — typed domain models and constants
-- **`domain/results`** — typed initialization/result payloads
+- :material-lightbulb-on: **[Concepts](concepts/index.md)**
 
-### Services module
+    ---
 
-- **`services/bootstrap`** — initialization sequence and options
-- **`services/config`** — configuration load/save/path resolution
-- **`services/settings`** — mutable app/gui settings state
-- **`services/translation`** — language manager, helpers, auto-translation
-- **`services/ui`** — UI orchestration services (theme/menu/panel/window)
+    How the package is organized and why.
 
-### Widgets module
+- :material-map: **[User guides](guides/index.md)**
 
-- **`widgets/core`** — application containers (`EzApplication`, `SettingsPanel`, etc.)
-- **`widgets/extended`** — extended reusable controls
+    ---
 
-For detailed documentation, see [API Reference](https://neuraaak.github.io/ezqt-app/api/).
+    One page per task: window layout, themes, icons, resources, logs.
 
-## 🧪 Testing
+- :material-api: **[API reference](api/index.md)**
 
-| Metric      | Value                         |
-| :---------- | :---------------------------- |
-| Test types  | Unit, Integration, Robustness |
-| Runner      | `uv run poe test`             |
-| Output mode | Real-time streamed output     |
+    ---
 
-```bash
-uv run poe test
-uv run poe test-unit
-uv run poe test-ci
-```
+    Application, configuration, translation and UI services.
 
-See the [Testing Guide](https://neuraaak.github.io/ezqt-app/guides/testing/) for complete details.
+- :material-image-multiple: **[Asset catalog](api/assets.md)**
+
+    ---
+
+    Every bundled icon and image, with its Python name.
+
+- :material-console: **[CLI reference](cli/index.md)**
+
+    ---
+
+    The `ezqt-app` command: projects, assets, icons, translations.
+
+- :material-code-braces: **[Examples](examples/index.md)**
+
+    ---
+
+    A project generator and code to copy.
+
+- :material-graph: **[Architecture](architecture.md)**
+
+    ---
+
+    Import graph of the package, generated from code.
+
+- :material-shield-check: **[Coverage](coverage.md)**
+
+    ---
+
+    Test coverage report of the package.
+
+- :material-history: **[Changelog](changelog.md)**
+
+    ---
+
+    Released versions and their changes.
+
+</div>
 
 ## 📋 Requirements
 
-- **Python** >= 3.13
-- **PySide6** >= 6.11, < 7
-- **PyYAML / ruamel.yaml** — configuration management
+- Python >= 3.13
+- PySide6 >= 6.11, < 7
+- A graphical desktop session to display windows
 
 ## ⚖️ License
 
-MIT License — see [LICENSE](https://github.com/neuraaak/ezqt-app/blob/main/LICENSE) for details.
+[MIT](https://github.com/neuraaak/ezqt-app/blob/main/LICENSE)

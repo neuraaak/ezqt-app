@@ -18,6 +18,10 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "includes/**"
+      - "overrides/**"
+      - "src/**"
+      - ".scripts/dev/*docs_*.py"
       - "mkdocs.yml"
       - "pyproject.toml"
       - "uv.lock"
@@ -112,6 +116,10 @@ jobs:
 
       - name: Generate assets catalog
         run: uv run --frozen poe assets
+
+      # Not part of the repository: mike runs `zensical build` on its own.
+      - name: Capture the application window
+        run: uv run --frozen poe docs-captures
 
       - name: Generate changelog
         uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4

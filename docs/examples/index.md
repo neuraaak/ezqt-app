@@ -1,9 +1,16 @@
 # Examples
 
-Self-contained, copy-paste snippets for the most common **EzQt App** workflows.
+Generate the two files of a new project, or copy a snippet for a common **EzQt App** workflow.
 
 !!! tip
     All examples assume the package is installed: `pip install ezqt-app`
+
+## 🧩 Build your own project
+
+Choose the parts of the window and its options, then copy the two files. The
+defaults and the choices are the ones of the configuration shipped with the package.
+
+--8<-- "includes/project-generator.md"
 
 ## 🚀 Bootstrap and launch
 
@@ -71,7 +78,7 @@ from ezqt_app.shared.resources import AppIcons, AppImages
 
 init()
 
-icon_path = AppIcons.my_icon   # ":/icons/my-icon.png"
+icon_path = AppIcons.my_icon  # ":/icons/my-icon.png"
 logo_path = AppImages.my_logo  # ":/images/my-logo.png"
 ```
 

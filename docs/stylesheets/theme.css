@@ -1,0 +1,155 @@
+/* EzQt App theme: what differs from the other ez* sites (see ez-base.css). */
+
+:root {
+  --ez-primary: #2f5fb3;
+  --ez-secondary: #a8397f;
+  --ez-button: linear-gradient(100deg, #2f5fb3, #a8397f);
+  --ez-terminal-accent: #8db4ff;
+}
+
+[data-md-color-scheme="slate"] {
+  --ez-primary: #8db4ff;
+  --ez-secondary: #ff8fc7;
+}
+
+/* ---- Hero background ---- */
+
+/* Calls, configuration keys and commands of the framework around the title: the
+   last mask keeps them away from the text. */
+.ez-hero::before {
+  --lines:
+    "init()        EzApplication(sys.argv)        EzQt_App().build()        window.add_menu('Home', 'lucide:house')               \A"
+    "app.config.yaml        app_width: 1280        time_animation: 400        settings_panel:        theme:        language:      \A"
+    "window.refresh_theme()        change_language_by_code('fr')        window.set_app_icon(AppImages.logo)        window.show()  \A"
+    "ezqt-app init        ezqt-app build-assets        ezqt-app icons add mdi        EzQt_App().no_menu().build()                 \A"
+    "init()        EzApplication(sys.argv)        EzQt_App().build()        window.add_menu('Home', 'lucide:house')               \A"
+    "app.config.yaml        app_width: 1280        time_animation: 400        settings_panel:        theme:        language:      \A"
+    "window.refresh_theme()        change_language_by_code('fr')        window.set_app_icon(AppImages.logo)        window.show()  \A"
+    "ezqt-app init        ezqt-app build-assets        ezqt-app icons add mdi        EzQt_App().no_menu().build()                 ";
+  color: var(--ez-primary);
+  content: var(--lines);
+  content: var(--lines) / "";
+  font: 0.85rem/2.6 var(--md-code-font-family, monospace);
+  inset: 0.6rem auto auto 50%;
+  mask-image: linear-gradient(100deg, #0005 40%, #000 50%, #0005 60%),
+    radial-gradient(farthest-side, #000 65%, transparent),
+    radial-gradient(22rem 11rem at 50% 66%, #0000 55%, #000);
+  mask-composite: intersect;
+  mask-size: 300% 100%, 100% 100%, 100% 100%;
+  mask-position: 50% 0, 0 0, 0 0;
+  opacity: 0.7;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: pre;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ez-hero::before {
+    animation: ez-read 9s linear infinite;
+  }
+}
+
+@keyframes ez-read {
+  from { mask-position: 100% 0, 0 0, 0 0; }
+  to { mask-position: 0 0, 0 0, 0 0; }
+}
+
+/* ---- Demo ---- */
+
+/* The code on the left; the window and the terminal that opens it on the right. */
+@container (min-width: 45rem) {
+  .ez-demo__stage {
+    align-items: start;
+    grid-template: "code screen" auto "code terminal" 1fr / minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .ez-demo__code {
+    grid-area: code;
+  }
+
+  .ez-demo__screen {
+    grid-area: screen;
+  }
+
+  .ez-demo .ez-terminal {
+    grid-area: terminal;
+  }
+}
+
+.md-typeset .ez-demo__code pre > code {
+  font-size: 0.6rem;
+}
+
+.ez-demo__controls {
+  margin-top: 0.8rem;
+}
+
+/* The start of an application prints more than the window is tall. */
+.md-typeset .ez-terminal pre {
+  max-height: 13rem;
+  overflow: auto;
+}
+
+.ez-demo__command[data-running] {
+  background-color: color-mix(in srgb, var(--ez-terminal-accent) 18%, transparent);
+  border-color: var(--ez-terminal-accent);
+}
+
+.md-typeset .ez-demo__screen {
+  display: grid;
+}
+
+.ez-demo__title {
+  border-bottom: 0.05rem solid var(--ez-line);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.5rem 0.8rem;
+}
+
+/* All pictures share one cell, so that nothing moves between two of them. */
+.ez-frame {
+  grid-area: 2 / 1;
+}
+
+.ez-frame--pending {
+  visibility: hidden;
+}
+
+.md-typeset .ez-frame p {
+  line-height: 0;
+  margin: 0;
+}
+
+.md-typeset .ez-frame img {
+  height: auto;
+  width: 100%;
+}
+
+::highlight(ez-demo-pending) {
+  color: transparent;
+}
+
+/* ---- Pictures of the window in the guides ---- */
+
+.md-typeset .ez-window--picture {
+  margin: 1rem 0;
+}
+
+.md-typeset .ez-window--picture p {
+  line-height: 0;
+  margin: 0;
+}
+
+.md-typeset .ez-window--picture img {
+  height: auto;
+  width: 100%;
+}
+
+/* ---- Project generator ---- */
+
+/* Short choices: several of them fit on a row. */
+.ez-generator__options fieldset {
+  grid-column: auto;
+}

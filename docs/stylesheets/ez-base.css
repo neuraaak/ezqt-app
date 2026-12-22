@@ -1,0 +1,651 @@
+/* Shared styles of the ez* documentation sites: ezcompiler, ezxl, ezplog, eztuf.
+
+   This file is the same in every repository: change it in all of them. The
+   colours, the background of the hero and the parts of a single project are in
+   theme.css, which has to define:
+     --ez-primary, --ez-secondary   title gradient, accents, controls
+     --ez-button                    background of the main button (white text)
+     --ez-terminal-accent           prompt and current command, on dark */
+
+:root {
+  --ez-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ez-line: color-mix(in srgb, var(--md-default-fg-color) 14%, transparent);
+  --ez-shadow: 0 0.1rem 0.2rem #0000000d, 0 0.8rem 2rem -0.6rem #0000002e;
+}
+
+[data-md-color-scheme="slate"] {
+  --ez-line: color-mix(in srgb, var(--md-default-fg-color) 18%, transparent);
+  --ez-shadow: 0 0 0 0.05rem #ffffff0a, 0 1rem 2.4rem -0.6rem #000000b3;
+}
+
+/* ---- Home page hero ---- */
+
+/* The header reaches both edges of the window, past the content column. */
+.md-container:has(.ez-hero) {
+  overflow-x: clip;
+}
+
+/* It also touches the navigation: no space is left above it. */
+.md-main__inner:has(.ez-hero) {
+  margin-top: 0;
+}
+
+.md-content__inner:has(.ez-hero) {
+  padding-top: 0;
+}
+
+.md-content__inner:has(.ez-hero)::before {
+  display: none;
+}
+
+.ez-hero {
+  background:
+    radial-gradient(40rem 20rem at 22% 0, color-mix(in srgb, var(--ez-primary) 26%, transparent), transparent),
+    radial-gradient(40rem 20rem at 78% 10%, color-mix(in srgb, var(--ez-secondary) 24%, transparent), transparent);
+  isolation: isolate;
+  margin: 0 calc(50% - 50vw) 2rem;
+  overflow: hidden;
+  padding: 3rem max(0.8rem, 50vw - 50%) 3.6rem;
+  position: relative;
+  text-align: center;
+}
+
+.md-typeset .ez-hero h1 {
+  background-image: linear-gradient(100deg, var(--ez-primary), var(--ez-secondary));
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(2.6rem, 9vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.md-typeset .ez-hero h1 .headerlink {
+  display: none;
+}
+
+.ez-hero__logo {
+  height: 5rem;
+}
+
+.md-typeset .ez-hero__tagline {
+  font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+  margin: 0.6rem auto 1.4rem;
+  max-width: 40rem;
+  text-wrap: balance;
+}
+
+/* The steps the library covers; each one links to its guide. */
+.md-typeset .ez-hero__flow ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.2rem;
+  justify-content: center;
+  list-style: none;
+  margin: 1.8rem 0 0;
+}
+
+[dir] .md-typeset .ez-hero__flow li {
+  margin: 0;
+  position: relative;
+}
+
+.ez-hero__flow li + li::before {
+  background: linear-gradient(90deg, var(--ez-primary), var(--ez-secondary));
+  clip-path: polygon(0 40%, 70% 40%, 70% 0, 100% 50%, 70% 100%, 70% 60%, 0 60%);
+  content: "";
+  height: 0.6rem;
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  top: calc(50% - 0.3rem);
+  width: 1.2rem;
+}
+
+/* A wrapped row would start with an arrow: stack the steps instead. */
+@media (max-width: 44.9375em) {
+  .md-typeset .ez-hero__flow ol {
+    align-items: center;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .ez-hero__flow li + li::before {
+    bottom: calc(100% + 0.5rem);
+    right: calc(50% - 0.6rem);
+    rotate: 90deg;
+    top: auto;
+  }
+}
+
+.md-typeset .ez-hero__flow a {
+  background-color: var(--md-default-bg-color);
+  border: 0.05rem solid var(--ez-line);
+  border-radius: 0.4rem;
+  box-shadow: var(--ez-shadow);
+  color: var(--md-default-fg-color);
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  transition: border-color 0.2s, transform 0.2s var(--ez-ease);
+}
+
+.md-typeset .ez-hero__flow a:is(:hover, :focus-visible) {
+  border-color: var(--ez-secondary);
+  transform: translateY(-0.1rem);
+}
+
+.md-typeset .ez-hero__flow code {
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+
+.md-typeset .ez-hero .md-button--primary {
+  background: var(--ez-button);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Buttons and steps keep the link preview, without its icon. */
+.md-typeset :is(.md-button, .ez-hero__flow a)[data-preview]::after {
+  display: none;
+}
+
+/* ---- Window chrome shared by both widgets ---- */
+
+.md-typeset .ez-window {
+  background-color: var(--md-default-bg-color);
+  border: 0.05rem solid var(--ez-line);
+  border-radius: 0.5rem;
+  box-shadow: var(--ez-shadow);
+  display: block;
+  margin: 0;
+  max-width: none;
+  overflow: hidden;
+  text-align: left;
+  width: auto;
+}
+
+.md-typeset .ez-window :is(.highlight, pre) {
+  margin: 0;
+}
+
+.md-typeset .ez-window figcaption,
+.md-typeset .ez-window .highlight .filename {
+  background-color: transparent;
+  border-bottom: 0.05rem solid var(--ez-line);
+  border-radius: 0;
+  color: var(--md-default-fg-color--light);
+  display: block;
+  font-size: 0.62rem;
+  font-style: normal;
+  font-weight: 600;
+  margin: 0;
+  max-width: none;
+  padding: 0.5rem 0.8rem;
+}
+
+.md-typeset .ez-window pre,
+.md-typeset .ez-window pre > code {
+  background-color: transparent;
+  border-radius: 0;
+}
+
+/* ---- Terminal: dark in both themes, as the colours were printed for it ---- */
+
+.md-typeset .ez-window.ez-terminal {
+  background-color: #1b1826;
+  border-color: #ffffff1f;
+}
+
+.md-typeset .ez-window.ez-terminal figcaption {
+  border-color: #ffffff1f;
+  color: #b9b4cc;
+}
+
+.ez-terminal figcaption::before {
+  background: radial-gradient(circle at 0.2rem, #ff5f57 0.2rem, transparent 0.22rem),
+    radial-gradient(circle at 0.8rem, #febc2e 0.2rem, transparent 0.22rem),
+    radial-gradient(circle at 1.4rem, #28c840 0.2rem, transparent 0.22rem);
+  content: "";
+  display: inline-block;
+  height: 0.4rem;
+  margin-right: 0.7rem;
+  vertical-align: middle;
+  width: 1.6rem;
+}
+
+.md-typeset .ez-terminal pre {
+  color: #e4e1ee;
+  font-size: 0.6rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  padding: 0.6rem 0;
+}
+
+.ez-terminal pre > span,
+.ez-demo__output > span {
+  display: block;
+}
+
+.ez-terminal pre > span {
+  min-width: max-content;
+  padding: 0 0.8rem;
+}
+
+.ez-demo__output > span {
+  min-height: 1.6em;
+}
+
+/* ---- Animated demo ---- */
+
+.md-typeset .ez-demo {
+  container-type: inline-size;
+  margin: 1.2rem 0 0;
+}
+
+.md-typeset .ez-demo__caption {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  margin: 0.8rem 0 2.4rem;
+  text-align: center;
+}
+
+.ez-demo__stage,
+.ez-demo__column {
+  align-content: start;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 45rem) {
+  .ez-demo__stage {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+}
+
+.md-typeset .ez-demo__column pre > code {
+  font-size: 0.6rem;
+}
+
+.md-typeset .ez-demo kbd {
+  all: unset;
+  font-weight: 700;
+}
+
+.ez-demo__prompt {
+  color: var(--ez-terminal-accent);
+}
+
+.ez-terminal pre > .ez-demo__command {
+  padding-left: 0.65rem;
+  border-left: 0.15rem solid transparent;
+  transition: background-color 0.4s, border-color 0.4s;
+}
+
+.ez-demo__command[data-state="running"] {
+  background-color: color-mix(in srgb, var(--ez-terminal-accent) 18%, transparent);
+  border-color: var(--ez-terminal-accent);
+}
+
+.ez-demo__command[data-state="pending"] {
+  visibility: hidden;
+}
+
+/* The command is always complete in the page; only its display is cut. */
+.md-typeset .ez-demo__command[data-state="typing"] kbd {
+  border-right: 0.5ch solid var(--ez-terminal-accent);
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  width: calc(var(--typed) * 1ch);
+}
+
+.ez-demo [data-command] {
+  transition: transform 0.5s var(--ez-ease), border-color 0.4s, box-shadow 0.5s;
+}
+
+.ez-demo [data-command] > * {
+  transition: opacity 0.5s;
+}
+
+/* Not produced yet: only its place is drawn. */
+.md-typeset .ez-window--pending {
+  background-color: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  transform: scale(0.98);
+}
+
+.ez-window--pending > * {
+  opacity: 0;
+}
+
+.md-typeset .ez-window--new {
+  border-color: var(--ez-secondary);
+}
+
+.ez-demo__controls {
+  align-items: center;
+  column-gap: 0.8rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.md-typeset .ez-demo__controls .md-button {
+  font-size: 0.64rem;
+  grid-row: span 2;
+  min-width: 4.6rem;
+  padding: 0.35em 1em;
+}
+
+.ez-demo__controls input {
+  accent-color: var(--ez-secondary);
+  cursor: pointer;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+/* One chapter per step, as wide as its share of the slider above. */
+.ez-demo__chapters {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.ez-demo__chapters button {
+  border-top: 0.1rem solid var(--ez-line);
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+  flex-basis: 0;
+  font-size: 0.6rem;
+  min-height: 1.3rem;
+  min-width: fit-content;
+  padding: 0.2rem 0.1rem;
+  text-align: left;
+}
+
+.ez-demo__chapters button:is([aria-current], :hover) {
+  border-color: var(--ez-secondary);
+  color: var(--md-default-fg-color);
+}
+
+.ez-demo__controls :focus-visible {
+  outline: 0.1rem solid var(--ez-secondary);
+  outline-offset: 0.1rem;
+}
+
+@container (max-width: 30rem) {
+  .ez-demo__chapters {
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    margin-top: 0.4rem;
+  }
+
+  .md-typeset .ez-demo__controls .md-button {
+    grid-row: auto;
+  }
+}
+
+/* ---- Code generator ---- */
+
+.ez-generator {
+  container-type: inline-size;
+}
+
+.ez-generator form {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.ez-generator fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.ez-generator :is(legend, .ez-text > span) {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.64rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  padding: 0;
+}
+
+.md-typeset .ez-generator [hidden] {
+  display: none;
+}
+
+.ez-generator__groups {
+  border: 0.05rem solid var(--ez-line);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.md-typeset .ez-generator details {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: inherit;
+  margin: 0;
+  padding: 0 0.9rem;
+}
+
+.md-typeset .ez-generator details + details {
+  border-top: 0.05rem solid var(--ez-line);
+}
+
+.md-typeset .ez-generator details > summary {
+  background: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin: 0 -0.9rem !important;
+  padding: 0.6rem 2rem 0.6rem 0.9rem;
+}
+
+.md-typeset .ez-generator summary::before {
+  display: none;
+}
+
+.md-typeset .ez-generator summary::after {
+  right: 0.8rem;
+  top: 0.65rem;
+}
+
+.ez-generator__options {
+  align-items: end;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  padding: 0.2rem 0 1rem;
+}
+
+.ez-generator__options fieldset {
+  grid-column: 1 / -1;
+}
+
+/* Segmented control: the radios stay in place, invisible, for the keyboard. */
+.ez-choices {
+  background-color: var(--md-code-bg-color);
+  border-radius: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+  padding: 0.15rem;
+}
+
+.ez-choices label {
+  flex: 1 1 auto;
+  position: relative;
+}
+
+.ez-choices input {
+  cursor: pointer;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+}
+
+.ez-choices span {
+  border-radius: 0.3rem;
+  display: block;
+  font-size: 0.66rem;
+  padding: 0.35rem 0.5rem;
+  text-align: center;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.ez-choices :checked + span {
+  background-color: var(--md-default-bg-color);
+  box-shadow: 0 0 0 0.05rem var(--ez-line), 0 0.1rem 0.3rem #00000024;
+  font-weight: 600;
+}
+
+.ez-generator :focus-visible,
+.ez-choices :focus-visible + span {
+  outline: 0.1rem solid var(--ez-secondary);
+  outline-offset: 0.05rem;
+}
+
+/* Use cases: the same control, as cards. */
+.ez-generator__cases .ez-choices {
+  background-color: transparent;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+}
+
+@container (min-width: 45rem) {
+  .ez-generator__cases .ez-choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ez-generator__cases .ez-choices span {
+  border: 0.05rem solid var(--ez-line);
+  border-radius: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  height: 100%;
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ez-ease);
+}
+
+.ez-generator__cases label:hover span {
+  box-shadow: var(--ez-shadow);
+  transform: translateY(-0.1rem);
+}
+
+.ez-generator__cases .ez-choices :checked + span {
+  background-color: color-mix(in srgb, var(--ez-primary) 10%, transparent);
+  border-color: var(--ez-primary);
+  box-shadow: 0 0 0 0.05rem var(--ez-primary);
+}
+
+.md-typeset .ez-choices small {
+  color: var(--md-default-fg-color--light);
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 400;
+  margin-top: 0.2rem;
+  opacity: 1;
+}
+
+.ez-text > span {
+  display: block;
+}
+
+.ez-text input {
+  background-color: var(--md-default-bg-color);
+  border: 0.05rem solid var(--md-default-fg-color--light);
+  border-radius: 0.4rem;
+  color: var(--md-default-fg-color);
+  font: 0.66rem var(--md-code-font-family, monospace);
+  padding: 0.5rem 0.6rem;
+  width: 100%;
+}
+
+.ez-text input::placeholder {
+  color: var(--md-default-fg-color--light);
+}
+
+.ez-switch {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row-reverse;
+  font-size: 0.66rem;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding: 0.35rem 0;
+}
+
+.ez-switch input {
+  appearance: none;
+  background-color: var(--md-default-fg-color--light);
+  border-radius: 1rem;
+  cursor: pointer;
+  flex: none;
+  height: 1rem;
+  margin: 0;
+  transition: background-color 0.2s;
+  width: 1.8rem;
+}
+
+.ez-switch input::before {
+  background-color: #fff;
+  border-radius: 50%;
+  content: "";
+  display: block;
+  height: 0.7rem;
+  margin: 0.15rem;
+  transition: transform 0.25s var(--ez-ease);
+  width: 0.7rem;
+}
+
+.ez-switch input:checked {
+  background-color: var(--ez-primary);
+}
+
+.ez-switch input:checked::before {
+  transform: translateX(0.8rem);
+}
+
+.ez-generator__result {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Inline elements cannot be transformed, and tokens glide to their place. */
+.ez-generator [data-token] {
+  display: inline-block;
+}
+
+.md-typeset .ez-generator__notes {
+  border-left: 0.15rem solid var(--ez-secondary);
+  font-size: 0.7rem;
+  margin: 0;
+  padding-left: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ez-hero *,
+  .ez-generator *,
+  .ez-generator ::before {
+    transition: none !important;
+  }
+}
