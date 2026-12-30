@@ -135,7 +135,9 @@ def test_publish_requires_checkout_at_release_tag(tmp_path, tag_kind, matching):
 
 
 def test_publish_checks_tag_before_building_for_every_create_run():
-    workflow = yaml.safe_load((WORKFLOWS / "03-publish.yml").read_text())
+    workflow = yaml.safe_load(
+        (WORKFLOWS / "03-publish.yml").read_text(encoding="utf-8")
+    )
     steps = workflow["jobs"]["validate"]["steps"]
     gate = next(
         step for step in steps if step.get("name") == "Verify release tag commit"
@@ -164,8 +166,12 @@ def test_ci_result_requires_every_blocking_job():
 
 
 def test_publish_dispatch_owns_docs_and_attestations():
-    orchestrator = yaml.safe_load((WORKFLOWS / "02-tag-sync.yml").read_text())
-    publisher = yaml.safe_load((WORKFLOWS / "03-publish.yml").read_text())
+    orchestrator = yaml.safe_load(
+        (WORKFLOWS / "02-tag-sync.yml").read_text(encoding="utf-8")
+    )
+    publisher = yaml.safe_load(
+        (WORKFLOWS / "03-publish.yml").read_text(encoding="utf-8")
+    )
     dispatch = orchestrator["jobs"]["publish"]
     assert dispatch["permissions"] == {"actions": "write"}
     assert '--ref "$TARGET_REF"' in dispatch["steps"][0]["run"]
