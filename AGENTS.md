@@ -139,8 +139,8 @@ Update usage in place rather than adding migration narratives to reference pages
 
 The release chain is `00-install-deps` → `01-ci` → `02-tag-sync` → `03-publish` →
 `04-docs`. Keep local commands and CI tasks aligned. The CI test matrix covers
-Python 3.13, 3.14 and 3.15 with headless Qt runtime dependencies.
-Windows and macOS run generated-project Qt smoke tests on 3.13 and 3.15.
+Python 3.13, 3.14 and 3.15 on Ubuntu and Windows, with headless Qt.
+`06-macos` runs the same suite on macOS for pull requests, without blocking.
 
 Release tags are immutable. Publish/deploy gates use the `tag_action` input;
 manual runs default to preview. PyPI uses OIDC with the `03-publish.yml` trusted

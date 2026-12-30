@@ -146,18 +146,21 @@ def test_publish_checks_tag_before_building_for_every_create_run():
     )
 
 
-def test_ci_covers_python_floor_latest_and_desktop_smoke():
-    workflow = yaml.safe_load((WORKFLOWS / "01-ci.yml").read_text())
-    full = workflow["jobs"]["test"]
-    assert full["strategy"]["matrix"]["python"] == ["3.13", "3.14", "3.15"]
-    smoke = workflow["jobs"]["desktop-smoke"]
-    assert set(smoke["strategy"]["matrix"]["os"]) == {"windows-2025", "macos-15"}
-    assert smoke["strategy"]["matrix"]["python"] == ["3.13", "3.15"]
-    assert set(smoke["needs"]) == {"quality", "type-check"}
-    assert smoke["env"]["QT_QPA_PLATFORM"] == "offscreen"
-    assert any(
-        step.get("run") == "uv run --frozen poe test-smoke" for step in smoke["steps"]
-    )
+def test_ci_covers_every_python_on_every_desktop_platform():
+    gate = yaml.safe_load((WORKFLOWS / "01-ci.yml").read_text(encoding="utf-8"))
+    macos = yaml.safe_load((WORKFLOWS / "06-macos.yml").read_text(encoding="utf-8"))
+    jobs = gate["jobs"]
+    assert jobs["test"]["strategy"]["matrix"]["os"] == ["ubuntu-24.04", "windows-2025"]
+    assert macos["jobs"]["test"]["strategy"]["matrix"]["os"] == ["macos-15"]
+    for job in (jobs["test"], macos["jobs"]["test"]):
+        assert job["strategy"]["matrix"]["python"] == ["3.13", "3.14", "3.15"]
+        assert job["env"]["QT_QPA_PLATFORM"] == "offscreen"
+
+
+def test_ci_result_requires_every_blocking_job():
+    jobs = yaml.safe_load((WORKFLOWS / "01-ci.yml").read_text(encoding="utf-8"))["jobs"]
+    assert jobs["result"]["if"] == "always()"
+    assert set(jobs["result"]["needs"]) == set(jobs) - {"install-deps", "result"}
 
 
 def test_publish_dispatch_owns_docs_and_attestations():
