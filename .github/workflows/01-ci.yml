@@ -1,10 +1,10 @@
 name: 01 · CI
 
-# Quality gate: quality/type-check run first and block the test matrix; security
-# runs in parallel and deliberately gates nothing (it reads an external advisory
-# feed, so it can turn red without the code changing). Runs on PRs, and as the
-# release gate via workflow_call from 02-tag-sync (no bare `push` trigger → one
-# CI run per change, no double runs).
+# Quality gate: quality/type-check run first and block the test matrix. Security
+# runs in parallel and blocks merges and releases too: a known CVE must be fixed
+# before anything ships, even if the change did not introduce it. Runs on PRs,
+# and as the release gate via workflow_call from 02-tag-sync (no bare `push`
+# trigger → one CI run per change, no double runs).
 #
 # No `paths:` filter: the fleet pipeline reads the same in every repo, and a
 # filtered trigger would hide a break the moment a check grows past src/tests.
@@ -84,18 +84,21 @@ jobs:
       # here — if one ever has to be, document impact and exit condition.
       - run: uv run --frozen poe security
 
+  # Every supported Python on Ubuntu and Windows. macOS runs in 06, outside the
+  # gate.
   test:
-    name: Tests (Python ${{ matrix.python }})
+    name: Tests (Python ${{ matrix.python }}, ${{ matrix.os }})
     env:
       QT_QPA_PLATFORM: offscreen
     needs: [quality, type-check]
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-24.04, windows-2025]
         python: ["3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -105,6 +108,7 @@ jobs:
           enable-cache: true
       - run: uv sync --frozen --group dev
       - name: Install Qt runtime libraries
+        if: runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libegl1 libopengl0 libgl1 libxkbcommon0 libdbus-1-3
       # `poe test-ci` carries the coverage threshold, which is deliberately
       # not in addopts: a partial local run must not exit with code 1.
@@ -112,32 +116,35 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: coverage-report-${{ matrix.python }}
+          name: coverage-report-${{ matrix.os }}-${{ matrix.python }}
           path: |
             coverage.xml
             htmlcov/
           retention-days: 7
 
-
-  desktop-smoke:
-    name: Qt smoke (${{ matrix.os }}, Python ${{ matrix.python }})
-    needs: [quality, type-check]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
-    env:
-      QT_QPA_PLATFORM: offscreen
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2025, macos-15]
-        python: ["3.13", "3.15"]
+  # Single required check for the branch rules: it gathers every blocking job,
+  # so the matrix can change without touching the GitHub settings. macOS (06)
+  # stays out of it. `always()` is needed: a skipped required check would count
+  # as passed.
+  result:
+    name: CI result
+    if: always()
+    needs: [quality, type-check, security, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          python-version: ${{ matrix.python }}
-          enable-cache: true
-      - run: uv sync --frozen --group dev
-      - run: uv run --frozen poe test-smoke
+      - name: Require all blocking checks to succeed
+        env:
+          CHECK_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          results = json.loads(os.environ["CHECK_RESULTS"])
+          failed = [name for name, check in results.items() if check["result"] != "success"]
+          if failed:
+              raise SystemExit("Blocking checks did not succeed: " + ", ".join(failed))
+          print("All blocking checks passed")
+          PY

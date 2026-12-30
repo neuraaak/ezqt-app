@@ -69,12 +69,10 @@ uv run pytest -m qt tests/unit/
 
 Tests default to Qt's offscreen platform, so a desktop is not required. Set
 `QT_QPA_PLATFORM` explicitly to override it when checking a display integration.
-CI runs the full suite on Ubuntu with Python 3.13, 3.14 and 3.15, installing
-the Linux Qt runtime libraries first. Windows 2025 and macOS 15 runners run the
-generated-project Qt smoke test on Python 3.13 and 3.15 (the floor and latest
-supported minor). Run that same smoke check locally with `uv run poe test-smoke`.
-Desktop smoke coverage supplements Linux tests; it does not assert that every
-platform-specific interaction is covered.
+CI runs the full suite on Ubuntu and Windows with Python 3.13, 3.14 and 3.15,
+installing the Qt runtime libraries first on Linux. macOS runs it on pull
+requests only, without blocking the merge. `uv run poe test-smoke` runs the
+generated-project check alone.
 
 Startup preserves an explicitly configured `QT_QPA_PLATFORM`, including
 `offscreen`; platform defaults apply only when the variable is absent.
