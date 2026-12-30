@@ -1733,8 +1733,8 @@ fragments in <code>includes/</code>.
 Release history is generated from commits by the documentation workflow;
 reference pages describe the current API and commands.</p>
 <h2 id="ci-and-release">CI and release<a class="headerlink" href="#ci-and-release" title="Anchor link to this section">&para;</a></h2>
-<p>The numbered workflows run the same Poe tasks and test Python 3.13, 3.14 and 3.15. Windows and macOS also run Qt startup
-smoke checks on Python 3.13 and 3.15.
+<p>The numbered workflows run the same Poe tasks and test Python 3.13, 3.14 and 3.15 on
+Ubuntu and Windows. The same suite runs on macOS for pull requests, without blocking.
 Release tags are immutable. Configure the PyPI trusted publisher for
 <code>03-publish.yml</code> and the <code>pypi</code> environment before publishing.</p>
 <p>To recover a failed PyPI upload, dispatch <code>03-publish.yml</code> with the immutable

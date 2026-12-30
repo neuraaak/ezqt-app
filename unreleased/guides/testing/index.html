@@ -2481,12 +2481,10 @@ do not apply that gate. Run pytest directly to target a scope or a marker:</p>
 <h3 id="headless-qt-tests">Headless Qt tests<a class="headerlink" href="#headless-qt-tests" title="Anchor link to this section">&para;</a></h3>
 <p>Tests default to Qt's offscreen platform, so a desktop is not required. Set
 <code>QT_QPA_PLATFORM</code> explicitly to override it when checking a display integration.
-CI runs the full suite on Ubuntu with Python 3.13, 3.14 and 3.15, installing
-the Linux Qt runtime libraries first. Windows 2025 and macOS 15 runners run the
-generated-project Qt smoke test on Python 3.13 and 3.15 (the floor and latest
-supported minor). Run that same smoke check locally with <code>uv run poe test-smoke</code>.
-Desktop smoke coverage supplements Linux tests; it does not assert that every
-platform-specific interaction is covered.</p>
+CI runs the full suite on Ubuntu and Windows with Python 3.13, 3.14 and 3.15,
+installing the Qt runtime libraries first on Linux. macOS runs it on pull
+requests only, without blocking the merge. <code>uv run poe test-smoke</code> runs the
+generated-project check alone.</p>
 <p>Startup preserves an explicitly configured <code>QT_QPA_PLATFORM</code>, including
 <code>offscreen</code>; platform defaults apply only when the variable is absent.</p>
 <p>The integration suite runs <code>ezqt-app init</code> in a temporary project and executes
