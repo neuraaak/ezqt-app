@@ -6,7 +6,7 @@ hide:
 
 <div class="ez-hero" markdown>
 
-![](assets/logo-min.png){ .ez-hero__logo }
+![](assets/logo.svg){ .ez-hero__logo width="128" }
 
 # EzQt App
 
