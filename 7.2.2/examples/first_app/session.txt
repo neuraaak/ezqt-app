@@ -1,0 +1,39 @@
+$ ezqt-app init
+Initializing EzQt_App project...
++ [Initializer] Generated assets directories: 7 directories
++ [Initializer] Generated YAML config files (3).
++ [Initializer] Generated QSS theme files.
++ [Initializer] Generated translation files.
++ [Initializer] Generated QRC file from bin folder content.
++ [Initializer] Generated binaries definitions from QRC file.
++ [Initializer] Generated main.py file.
+Project initialization completed!
+$ python main.py
+~ [Initializer] Starting EzQt_App Initialization Sequence
+...
+~ [Initializer] QSS theme files already exist.
++ [Initializer] Generated translation files.
+...
+~ [Initializer] Initialization completed successfully!
++ [System] Font loaded from Package: DejaVuSans-Bold.
++ [System] Font loaded from Package: DejaVuSans-BoldOblique.
++ [System] Font loaded from Package: DejaVuSans-Oblique.
++ [System] Font loaded from Package: DejaVuSans.
++ [System] Loaded application settings.
+...
+   ┌───────────────────────────────────────────────┐
+   |- name: MyApplication
+   |- description: This is an example description
+   |- app_width: 1280
+   |- app_min_width: 940
+   |- app_height: 720
+   |- app_min_height: 560
+   |- menu_panel_shrinked_width: 60
+   |- menu_panel_extended_width: 240
+   |- settings_panel_width: 240
+   |- time_animation: 400
+   |- debug_printer: False
+   |- settings_storage_root: settings_panel
+   |- config_version: 1
+   └───────────────────────────────────────────────┘
+...
