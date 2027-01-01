@@ -72,8 +72,8 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-  logo: assets/logo.svg
-  favicon: assets/favicon.ico
+  logo: assets/branding/logo.svg
+  favicon: assets/branding/favicon.ico
 
 # ///////////////////////////////////////////////////////////////
 # NAVIGATION
