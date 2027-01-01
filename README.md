@@ -10,7 +10,7 @@
 [![linter](https://img.shields.io/badge/linter-ruff-orange?style=flat&logo=ruff&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ruff)
 [![type checker](https://img.shields.io/badge/type%20checker-ty-orange?style=flat&logo=astral&logoColor=white&cacheSeconds=900)](https://github.com/astral-sh/ty)
 
-![Logo](docs/assets/logo-min.png)
+<img src="https://raw.githubusercontent.com/neuraaak/ezqt-app/main/docs/assets/logo.svg" alt="EzQt-App logo" width="128">
 
 **EzQt-App** is a PySide6 framework to bootstrap and structure desktop applications with a ready-to-use shell, configuration workflow, translation support, and reusable UI components.
 
