@@ -14,7 +14,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ezqt-app"
-version = "7.2.1"
+version = "7.2.2"
 description = "Lightweight framework based on PySide6 to quickly build modern desktop applications, with integrated resource, theme, and reusable component management."
 readme = "README.md"
 requires-python = ">=3.13"
@@ -153,8 +153,10 @@ test-ci = "pytest --cov-fail-under=70"
 test-unit = "pytest tests/unit"
 test-smoke = "pytest tests/integration/test_generated_project.py --no-cov"
 test-fast = "pytest -n auto -m 'not slow'"
-docs = { sequence = [{ ref = "docs-captures" }, { cmd = "zensical serve" }] }
+docs-assets = '''python -c "import shutil; shutil.copytree('assets/branding', 'docs/assets/branding', dirs_exist_ok=True)"'''
+docs = { sequence = [{ ref = "docs-assets" }, { ref = "docs-captures" }, { cmd = "zensical serve" }] }
 docs-build = { sequence = [
+    { ref = "docs-assets" },
     { ref = "graph" },
     { ref = "assets" },
     { ref = "docs-captures" },

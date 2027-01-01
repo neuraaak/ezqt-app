@@ -275,6 +275,7 @@ user_settings/
 .docs-audit/
 
 # Generated documentation coverage input
+/docs/assets/branding/
 docs/coverage/report/
 # Captured from the application by `poe docs-captures` before each docs build.
 docs/assets/window/
